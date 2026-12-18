@@ -1,0 +1,42 @@
+{
+  "_note": "Fowler/Google k23 #9: a timeline.building_z és a Blender Grow node-csoport közös esetei. Ház: talp 100 m, magasság 10 m; z a csúcs eredeti magassága, expect a kinövés közbeni. A sor `eave` (eresz, alapból 110: az egész ház fal) és `slope_top` (a lejtő felső pontja a talp fölött, alapból 0; Fowler/Google k24 #2 előtt `plinth`) mezője a k24 (#253) óta: előbb a fal nő ki, a tető utána; a gyorsan induló görbén a kinövés 10%-ánál a fal 0,19/0,6-od része áll, félidőben a fal kész és a tető 0,35/0,6-od része. A nem-Blender teszt a building_z-n, a blender-jelölt a node-on futtatja.",
+  "cases": [
+    {"name": "a ház a talajtól nyúlik fel", "row": {"year": 1830.0}, "now": 1819.2,
+     "z": [110.0, 104.0, 100.0], "expect": [103.16667, 101.26667, 100.0]},
+    {"name": "előbb a fal, a tető a fal tetején", "row": {"year": 1830.0, "eave": 106.0},
+     "now": 1819.2, "z": [110.0, 106.0, 104.0], "expect": [101.9, 101.9, 101.26667]},
+    {"name": "a fal kész, a tető emelkedik", "row": {"year": 1830.0, "eave": 106.0,
+     "slope_top": 2.0}, "now": 1824.0, "z": [110.0, 106.0, 104.0],
+     "expect": [108.33333, 106.0, 104.0]},
+    {"name": "a műemlék a földből emelkedik", "row": {"year": 1830.0, "rise": true},
+     "now": 1824.0, "z": [110.0, 104.0], "expect": [105.0, 99.0]},
+    {"name": "a kiemelkedő műemlék alja a talp alatt lapul (k29, Andris 2026-11-06: „a templom végénél egy rész kilóg a földből kiemelkedés közben”; RISE_BURY_M)",
+     "row": {"year": 1830.0, "rise": true}, "now": 1824.0, "z": [101.0, 100.0],
+     "expect": [98.0, 98.0]},
+    {"name": "saját kinövési idő", "row": {"year": 1830.0, "grow": 1.0}, "now": 1829.1,
+     "z": [110.0], "expect": [103.16667]},
+    {"name": "újjáépülés saját idővel a romfal fölé", "row": {"year": 1700.0, "gone": 1800.0,
+     "rebuild": 1830.0, "regrow": 1.0}, "now": 1829.1, "z": [110.0, 104.0],
+     "expect": [103.16667, 102.0]},
+    {"name": "a romfal áll", "row": {"year": 1700.0, "gone": 1800.0, "rebuild": 1830.0,
+     "regrow": 1.0}, "now": 1810.0, "z": [110.0], "expect": [102.0]},
+    {"name": "az elhagyott ház saját idővel süllyed", "row": {"year": 1700.0, "gone": 1800.0,
+     "rebuild": 1900.0, "abandoned": true, "sink": 2.0}, "now": 1801.8, "z": [110.0],
+     "expect": [103.16667]}
+  ],
+  "_lid_note": "k24 (#253): látszanak-e a tetőlapok (timeline.lid_shown; a node-ban a ROOF_MAT lapok törlése). Ház: talp 100 m, magasság 10 m.",
+  "lid_cases": [
+    {"name": "a kinövés elején csak a fal", "row": {"year": 1830.0, "eave": 106.0,
+     "slope_top": 2.0}, "now": 1819.2, "expect": false},
+    {"name": "a fal 1 m-rel a lejtő fölött: a tető látszik", "row": {"year": 1830.0,
+     "eave": 106.0, "slope_top": 2.0}, "now": 1821.0, "expect": true},
+    {"name": "a kész ház teteje", "row": {"year": 1830.0, "eave": 106.0, "slope_top": 2.0},
+     "now": 1831.0, "expect": true},
+    {"name": "a műemlék teteje végig látszik", "row": {"year": 1830.0, "eave": 106.0,
+     "slope_top": 2.0, "rise": true}, "now": 1819.2, "expect": true},
+    {"name": "a romon nincs tető", "row": {"year": 1700.0, "gone": 1800.0, "rebuild": 1830.0,
+     "regrow": 1.0, "eave": 106.0}, "now": 1810.0, "expect": false},
+    {"name": "a még el nem kezdett ház", "row": {"year": 1830.0, "eave": 106.0}, "now": 1810.0,
+     "expect": false}
+  ]
+}

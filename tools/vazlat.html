@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vázlat</title>
+<style>
+:root { --hatter:#16181a; --lap:#1f2225; --vonal:#34383c; --szoveg:#ece9e2; --halk:#a3a59f; --jel:#e0824f; --jel-sotet:#3a2a21; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+html, body { height:100%; margin:0; }
+body { background:var(--hatter); color:var(--szoveg); font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  display:grid; grid-template:auto minmax(0,1fr) auto / minmax(0,1fr) 320px; overflow:hidden; }
+button, textarea, select { font:inherit; color:inherit; }
+button { background:var(--lap); border:1px solid var(--vonal); border-radius:6px; padding:6px 12px; cursor:pointer; }
+button:hover { border-color:var(--halk); }
+button[aria-pressed=true] { background:var(--jel-sotet); border-color:var(--jel); }
+:focus-visible { outline:2px solid var(--jel); outline-offset:2px; }
+header { grid-column:1/-1; display:flex; align-items:center; gap:14px; padding:10px 16px; border-bottom:1px solid var(--vonal); }
+header h1 { font-size:17px; font-weight:600; margin:0; }
+header .vazlat { background:var(--jel); color:#1b120c; font-weight:700; padding:2px 10px; border-radius:4px; }
+header .halk, .halk { color:var(--halk); }
+header .igazitas { margin-left:auto; display:flex; gap:6px; align-items:center; }
+#szinpad { position:relative; min-width:0; min-height:0; }
+#szinpad canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+#toltes { position:absolute; inset:0; display:grid; place-content:center; text-align:center; background:var(--hatter); gap:10px; padding:24px; }
+aside { border-left:1px solid var(--vonal); display:flex; flex-direction:column; min-height:0; padding:14px; gap:10px; }
+aside h2 { font-size:15px; margin:0; }
+aside textarea { width:100%; min-height:74px; resize:vertical; background:var(--lap); border:1px solid var(--vonal); border-radius:6px; padding:8px; }
+aside .sor { display:flex; gap:8px; flex-wrap:wrap; }
+#lista { list-style:none; margin:0; padding:0; overflow:auto; flex:1; min-height:0; }
+#lista li { border-top:1px solid var(--vonal); padding:8px 0; display:grid; grid-template-columns:1fr auto; gap:4px 8px; }
+#lista .ugras { grid-column:1; text-align:left; background:none; border:0; padding:0; color:var(--jel); font-variant-numeric:tabular-nums; }
+#lista .ugras:hover { text-decoration:underline; }
+#lista .torol { background:none; border:0; padding:0 4px; color:var(--halk); }
+#lista p { grid-column:1/-1; margin:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+footer { grid-column:1/-1; border-top:1px solid var(--vonal); padding:10px 16px 14px; display:grid; gap:8px; }
+#most { min-height:22px; color:var(--halk); display:flex; gap:6px 18px; flex-wrap:wrap; }
+#most b { color:var(--szoveg); font-weight:600; }
+.fejezetek { position:relative; height:30px; }
+.fejezetek button { position:absolute; top:0; height:30px; padding:0 6px; border-radius:0; border-width:0 0 0 2px; border-color:var(--halk);
+  background:var(--lap); font-size:13px; text-align:left; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.fejezetek button:hover, .fejezetek button.most { background:var(--jel-sotet); border-color:var(--jel); }
+.fejezetek i { position:absolute; bottom:0; width:2px; height:8px; background:var(--halk); pointer-events:none; }
+.fejezetek s { position:absolute; top:-3px; width:8px; height:8px; margin-left:-4px; border-radius:50%; background:var(--jel); pointer-events:none; }
+#csuszka { width:100%; margin:0; accent-color:var(--jel); height:20px; }
+.gombok { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+#lejatszas { min-width:104px; background:var(--jel); color:#1b120c; border-color:var(--jel); font-weight:600; }
+#ido { font-variant-numeric:tabular-nums; margin-left:6px; min-width:132px; }
+.gombok .sebesseg { margin-left:auto; display:flex; gap:4px; align-items:center; }
+/* #t=90.5&kep&valtozat=1: csak a filmkép (tools/vazlat_osszevetes.py, tools/vazlat_video.py) */
+body.csak-kep { display:block; } body.csak-kep > :not(#szinpad) { display:none; } body.csak-kep #szinpad { height:100%; } body.csak-kep #toltes > * { display:none; }
+@media (max-width:900px) {
+  body { grid-template:auto minmax(220px,1fr) auto minmax(180px,30vh) / minmax(0,1fr); }
+  aside { grid-row:4; border-left:0; border-top:1px solid var(--vonal); }
+}
+</style>
+</head>
+<body>
+<header>
+  <span class="vazlat">Vázlat</span><h1 id="cim"></h1>
+  <span class="halk">A kamera és az időzítés a filmtervet követi. A látvány egyszerűsített.</span>
+  <div class="igazitas" id="igazitas" hidden><span class="halk">Egymás mellett:</span>
+    <button data-mod="ido" aria-pressed="false">azonos idő</button>
+    <button data-mod="fejezet" aria-pressed="true">azonos fejezet</button></div>
+</header>
+<div id="szinpad"><canvas id="kep"></canvas><canvas id="felirat"></canvas>
+  <div id="toltes" role="status"><strong>A vázlat betöltődik…</strong><span id="lepes" class="halk"></span></div></div>
+<aside>
+  <h2>Megjegyzések</h2>
+  <label class="halk" for="uj" id="uj_cimke">Állítsd meg a filmet, majd írd le, min változtatnál.</label>
+  <textarea id="uj" placeholder="Mi legyen itt másképp?"></textarea>
+  <div class="sor"><button id="felvesz">Megjegyzés mentése</button><button id="masol">Másolás</button></div>
+  <span id="uzenet" class="halk" role="status"></span>
+  <ul id="lista"></ul>
+</aside>
+<footer>
+  <div id="most"></div>
+  <div id="savok"></div>
+  <input id="csuszka" type="range" min="0" value="0" step="1" aria-label="A film ideje">
+  <div class="gombok">
+    <button id="lejatszas" title="Szóköz">Lejátszás</button>
+    <button data-fejezet="-1" title="Fel nyíl">Előző fejezet</button>
+    <button data-kocka="-1" title="Balra nyíl">Egy kocka vissza</button>
+    <button data-kocka="1" title="Jobbra nyíl">Egy kocka előre</button>
+    <button data-fejezet="1" title="Le nyíl">Következő fejezet</button>
+    <span id="ido"></span>
+    <span class="sebesseg"><span class="halk">Sebesség</span>
+      <button data-seb="0.5">0,5×</button><button data-seb="1" aria-pressed="true">1×</button>
+      <button data-seb="2">2×</button><button data-seb="4">4×</button></span>
+  </div>
+</footer>
+<!--/*TOMBOK*/-->
+<script>/*THREE*/</script>
+<script>
+'use strict';
+const ADAT = /*DATA*/null;
+const LATVANY = ADAT.latvany, glf = x => Number(x).toFixed(4), gl3 = c => `vec3(${c.map(glf)})`;  // a Blenderrel közös színek és méretek (citylapse/looks.py)
+const $ = id => document.getElementById(id);
+const T0 = performance.now();
+const HOL = new URLSearchParams(location.hash.slice(1)), csakKep = HOL.has('kep');  // csak ami a kész filmen is ott lesz
+
+// --- a tömbök kibontása (tömörítve az oldalban, internet nélkül) ---
+const kesz = new Map();
+const TIPUS = {B: Uint8Array, H: Uint16Array, h: Int16Array, f: Float32Array};
+function nyers(kulcs) {
+  if (!kesz.has(kulcs)) kesz.set(kulcs, (async () => {
+    const el = $('t-' + kulcs), s = atob(el.textContent), be = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) be[i] = s.charCodeAt(i);
+    el.remove();
+    return new Response(new Blob([be]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  })());
+  return kesz.get(kulcs);
+}
+const tomb = async (kulcs, t) => new TIPUS[t](await nyers(kulcs));
+
+// --- árnyalók ---
+const KOZOS = `
+precision highp float; precision highp int;
+uniform float uEv, uTuz, uEj, uSzurke; uniform vec4 uHatar1, uHatar2; uniform vec3 uTompit;
+uniform vec3 uPara; uniform sampler2D tHatar; uniform vec4 uHatarK;
+const vec3 NAP = vec3(-.520,-.620,.588);
+vec3 lin(vec3 c){ return mix(c/12.92, pow((c+.055)/1.055, vec3(2.4)), step(.04045, c)); }
+vec3 srgb(vec3 c){ c=clamp(c,0.,1.); return mix(c*12.92, 1.055*pow(c,vec3(1./2.4))-.055, step(.0031308, c)); }
+vec3 bont(float p){ return vec3(floor(p/65536.), floor(mod(p,65536.)/256.), mod(p,256.))/255.; }
+float szint(vec3 c){ return dot(c, vec3(.2126,.7152,.0722)); }
+// a városon kívüli táj tompítása: a blender/scenekit/boundary.py képlete
+vec3 tompit(vec3 c, vec2 p, float tav){
+  if (uTompit.x <= 0.) return c;
+  vec2 uv = vec2((p.x-uHatarK.x)/(uHatarK.z-uHatarK.x), (uHatarK.w-p.y)/(uHatarK.w-uHatarK.y));
+  vec2 f = texture(tHatar, uv).rg;
+  float k = smoothstep(0., uHatar1.y, (f.r-uEv)/max(f.g, uHatar1.x))*clamp((uEv-uHatar2.x)/uHatar2.y,0.,1.)*smoothstep(uHatar1.z, uHatar1.w, tav);
+  return mix(c, mix(c, vec3(szint(c)), uTompit.z)*uTompit.y, k*uTompit.x);
+}
+vec3 feny(vec3 szin, vec3 n, float tav){
+  float nap = max(dot(n, NAP), 0.);
+  vec3 fenyek = vec3(.30,.33,.37) + vec3(1.02,.90,.74)*nap;
+  fenyek = mix(fenyek, vec3(.035,.045,.075) + .03*nap, uEj);
+  vec3 c = szin*fenyek;
+  return mix(c, vec3(.60,.63,.62)*mix(1.,.06,uEj), uPara.z*smoothstep(uPara.x, uPara.y, tav));
+}`;
+const HAZ_V = `
+in float azon; uniform sampler2D tHaz; uniform vec2 uFa;
+flat out vec3 vSzin; flat out float vKiemelt; out vec3 vHely;
+void main(){
+  int id = int(azon/4.), resz = int(azon) - id*4;
+  ivec2 t = ivec2((id%512)*4, id/512);
+  vec4 a = texelFetch(tHaz,t,0), b = texelFetch(tHaz,t+ivec2(1,0),0), c = texelFetch(tHaz,t+ivec2(2,0),0), d = texelFetch(tHaz,t+ivec2(3,0),0);
+  int j = int(a.w); bool fal = (j&1)!=0, emel = (j&2)!=0, eg = (j&8)!=0;
+  float most = eg ? uTuz : uEv;
+  bool ujra = most >= b.y;
+  float epult = ujra ? b.z : b.x, ido = ujra ? c.x : b.w;
+  float g = clamp((most-(epult-ido))/ido, 0., 1.);
+  if (!fal && ujra) g = max(g, clamp(1.-(most-b.y)/c.y, 0., 1.));
+  bool rom = fal && ujra;
+  vec3 p = position; float talp = a.x, z = p.z, ki;
+  float l = 1.-(1.-g)*(1.-g), falak = clamp(l/.6,0.,1.), teto = clamp((l-.4)/.6,0.,1.);
+  if (emel) ki = max(z-(1.-g)*a.y, talp-2.);
+  else ki = talp + (min(z,a.z)-talp)*falak + max(z-a.z,0.)*teto;
+  if (rom) ki = max(ki, min(z, talp+.2*a.y));
+  bool rejt = g < .001 && !rom;
+  if (resz > 0 && ((rom && g < .2) || (!emel && falak < 1. && (a.z-talp)*falak < 1.))) rejt = true;
+  p.z = ki; vHely = p;
+  bool fa = most < c.z && (j&4)==0;
+  float szin = resz==0 ? (fa ? uFa.x : d.y) : resz==1 ? (fa ? uFa.y : d.x) : d.z;
+  vec3 s = lin(bont(szin));
+  if (rom && g < .2) s = vec3(.10,.085,.07);
+  vKiemelt = (j&4)!=0 ? 1. : 0.;
+  if (vKiemelt < .5) { s = tompit(s, p.xy, distance(cameraPosition, p)); s = mix(s, vec3(szint(s)), uSzurke); }
+  vSzin = s;
+  gl_Position = rejt ? vec4(2.,2.,2.,1.) : projectionMatrix*viewMatrix*vec4(p,1.);
+}`;
+const LAP_F = `
+flat in vec3 vSzin; flat in float vKiemelt; in vec3 vHely; out vec4 ki;
+void main(){
+  vec3 n = normalize(cross(dFdx(vHely), dFdy(vHely)));
+  if (dot(n, cameraPosition-vHely) < 0.) n = -n;
+  vec3 c = vKiemelt > 1.5 ? vSzin : feny(vSzin, n, distance(cameraPosition, vHely));
+  if (vKiemelt > .5 && vKiemelt < 1.5) c += vSzin*.05*(1.-uEj);
+  ki = vec4(srgb(c), 1.);
+}`;
+const TEST_V = `
+in vec3 szin; in float talp; uniform float uSzint, uIzzik, uSajat; flat out vec3 vSzin; flat out float vKiemelt; out vec3 vHely;
+void main(){
+  vec3 p = position; p.z = talp + (p.z-talp)*uSzint; vKiemelt = uIzzik;
+  vSzin = uIzzik > .5 ? szin : mix(szin, vec3(szint(szin)), uSajat < 0. ? uSzurke : uSajat);  // a kiemelt szerkezet a saját szürkeségével
+  vec4 w = modelMatrix*vec4(p,1.); vHely = w.xyz; gl_Position = projectionMatrix*viewMatrix*w;
+}`;
+const TEREP_V = `
+uniform sampler2D tMag; uniform vec4 uRacs; out vec3 vHely;
+void main(){
+  ivec2 ij = ivec2(position.xy);
+  vHely = vec3(uRacs.xy + position.xy*uRacs.z, texelFetch(tMag, ij, 0).r);
+  vec3 p = vHely; p.z -= position.z;
+  gl_Position = projectionMatrix*viewMatrix*vec4(p,1.);
+}`;
+const TEREP_F = `
+in vec3 vHely; out vec4 ki;
+uniform sampler2D tMag, tNorm, tMocs, tSzin, tUt, tTo, tVaros, tUdvar;
+uniform vec4 uRacs, uKint, uBent, uMocs, uMocs2, uSziget; uniform vec3 uTavol; uniform float uKod[5];
+uniform float uReteg; uniform vec2 uFoltok; uniform vec2 uMeret; uniform vec4 uVan; uniform float uVanUdvar;
+vec2 uvk(vec4 k){ return vec2((vHely.x-k.x)/(k.z-k.x), (k.w-vHely.y)/(k.w-k.y)); }
+bool benne(vec2 u){ return all(greaterThan(u,vec2(0.)))&&all(lessThan(u,vec2(1.))); }
+float latszik(float kod, float uszas){ return kod < .5 ? 0. : clamp((uReteg-(uKod[0]+(kod-uKod[2])*uKod[1]))/uszas,0.,1.); }
+float kod4(sampler2D t, vec2 uv, int cs, float uszas, float finom){
+  ivec2 m = textureSize(t,0); vec2 p = uv*vec2(m)-.5; ivec2 i = ivec2(floor(p)); vec2 f = p-vec2(i); float s[4];
+  for(int k=0;k<4;k++) { vec4 x = texelFetch(t, clamp(i+ivec2(k&1,k>>1), ivec2(0), m-1),0); float kod = floor(x[cs]*255.+.5); s[k] = latszik(kod < .5 ? 0. : kod + finom*x.b*255./256., uszas); }
+  return mix(mix(s[0],s[1],f.x), mix(s[2],s[3],f.x), f.y);
+}
+// a Blender zajtextúrája (Perlin, 2 részlet), hogy a mocsár tavai a film helyén legyenek
+uint keveres(uvec3 k){ uint a = 0xdeadbeefu+25u, b = a, c = a; a += k.x; b += k.y; c += k.z;
+  #define F(x,k) (((x)<<(k))|((x)>>(32-(k))))
+  c^=b; c-=F(b,14); a^=c; a-=F(c,11); b^=a; b-=F(a,25); c^=b; c-=F(b,16); a^=c; a-=F(c,4); b^=a; b-=F(a,14); c^=b; c-=F(b,24); return c; }
+float racspont(ivec3 i, vec3 f){ uint h = keveres(uvec3(i))&15u; float u = h<8u?f.x:f.y, v = h<4u?f.y:(h==12u||h==14u)?f.x:f.z;
+  return ((h&1u)!=0u?-u:u)+((h&2u)!=0u?-v:v); }
+float perlin(vec3 p){ ivec3 i = ivec3(floor(p)); vec3 f = fract(p), w = f*f*f*(f*(f*6.-15.)+10.); float s[2];
+  for(int z=0;z<2;z++) s[z] = mix(mix(racspont(i+ivec3(0,0,z),f-vec3(0,0,z)), racspont(i+ivec3(1,0,z),f-vec3(1,0,z)),w.x),
+    mix(racspont(i+ivec3(0,1,z),f-vec3(0,1,z)), racspont(i+ivec3(1,1,z),f-vec3(1,1,z)),w.x),w.y);
+  return .982*mix(s[0],s[1],w.z); }
+float zaj(vec3 p){ return .5+.5*(perlin(p)+.5*perlin(p*2.)+.25*perlin(p*4.))/1.75; }
+void main(){
+  vec2 g = (vHely.xy-uRacs.xy)/uRacs.z, uvm = (g+.5)/uMeret;
+  vec2 nn = texture(tNorm, uvm).rg*2.-1.; vec3 n = vec3(nn, sqrt(max(1.-dot(nn,nn),0.)));
+  float tav = distance(cameraPosition, vHely);
+  vec3 c = vec3(.16,.22,.08); float viz = 0.;
+  vec2 uk = uvk(uKint), ub = uvk(uBent);
+  bool bent = uVan.w > .5 && benne(ub);
+  if (uVan.x > .5) c = lin(texture(tSzin, uk).rgb);
+  float messze = 1.-(1.-uTavol.z)*smoothstep(uTavol.x, uTavol.y, tav);
+  vec4 v = bent ? texture(tVaros, ub) : vec4(0.);
+  if (uVanUdvar > .5 && benne(ub)) { vec4 u = texture(tUdvar, ub); c = mix(c, mix(lin(vec3(.651,.604,.455)), lin(vec3(.628,.604,.557)), u.a), smoothstep(.4,.6,u.r)*kod4(tUdvar, ub, 1, uKod[4], 1.)); }
+  if (uVan.y > .5) {
+    vec4 u = texture(tUt, uk); viz = u.a;
+    if (!bent) c = mix(c, mix(lin(vec3(.68,.62,.50)), lin(vec3(.40,.375,.345)), u.b), smoothstep(.2,.7,u.r)*kod4(tUt, uk, 1, uKod[3], 0.)*messze);
+  }
+  if (bent) c = mix(c, mix(lin(vec3(.70,.66,.57)), lin(vec3(.40,.375,.345)), v.b), smoothstep(.2,.7,v.r)*kod4(tVaros, ub, 1, uKod[3], 0.)*messze);
+  if (uVan.z > .5) { vec4 t = texture(tTo, uk); viz = max(viz, t.r*kod4(tTo, uk, 1, uKod[3], 0.)); }
+  c = mix(c, ${gl3(LATVANY.viz)}, smoothstep(.3,.7,viz));
+  if (uMocs2.y > 0.) {
+    float m = texture(tMocs, uvm).r, d = distance(vHely.xy, uSziget.xy);
+    float el = uMocs2.x + uMocs2.z*(1.-smoothstep(uSziget.z-uSziget.w, uSziget.z, d));
+    float ero = (1.-smoothstep(el-.8, el, m))*uMocs2.y*(1.-smoothstep(uMocs.z, uMocs.z+uMocs.w, distance(vHely.xy, uMocs.xy)));
+    float tocsa = ero > 0. ? mix(smoothstep(.5,.6, zaj(vHely*.004)), 1., smoothstep(uFoltok.x, uFoltok.y, tav)) : 0.;
+    c = mix(c, mix(${gl3(LATVANY.nad)}, ${gl3(LATVANY.toka)}, tocsa), ero);
+  }
+  c = tompit(c, vHely.xy, tav); c = mix(c, vec3(szint(c)), uSzurke);
+  ki = vec4(srgb(feny(c, n, tav)), 1.);
+}`;
+const LANG_V = `
+in vec4 hely; in vec2 ev; uniform float uKocka; out vec2 vP; flat out float vEro;
+void main(){
+  float e = (uTuz-ev.x)/max(ev.y-ev.x,1e-4);
+  vEro = min(clamp(e/.03,0.,1.), clamp((1.3-e)/.3,0.,1.));
+  float s = hely.w*(.85+.15*sin(uKocka*.9+hely.x))*vEro*2.2;
+  vec3 jobb = vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]);
+  vec3 p = hely.xyz + jobb*position.x*s*.6 + vec3(0,0,1)*position.y*s; vP = position.xy;
+  gl_Position = vEro <= 0. ? vec4(2.,2.,2.,1.) : projectionMatrix*viewMatrix*vec4(p,1.);
+}`;
+const LANG_F = `
+in vec2 vP; flat in float vEro; out vec4 ki;
+void main(){
+  float szel = 1.-abs(vP.x)/(.5*(1.-vP.y)*sqrt(vP.y+.12)*2.+.02); if (szel <= 0.) discard;
+  ki = vec4(mix(vec3(1.,.28,.04), vec3(1.,.88,.42), clamp(szel*1.1-vP.y*.6,0.,1.)), min(szel*3.,.92));
+}`;
+
+const FA_V = `
+in vec3 szin; in vec4 hely; in vec2 fajta; in vec4 ido; uniform float uReteg, uMocsarFak, uUszas; uniform float uLombos;
+flat out vec3 vSzin; flat out float vKiemelt; out vec3 vHely;
+void main(){
+  float m = max(min(uReteg-ido.x, ido.y-uReteg), min(uReteg-ido.z, ido.w-uReteg));
+  float l = fajta.x == uLombos ? clamp(m/uUszas,0.,1.)*(fajta.y > .5 ? uMocsarFak : 1.) : 0.;
+  vec3 p = hely.xyz + position*hely.w*l; vHely = p; vKiemelt = 0.;
+  vec3 s = l > .01 ? tompit(szin, p.xy, distance(cameraPosition, p)) : szin; vSzin = mix(s, vec3(szint(s)), uSzurke);
+  gl_Position = l < .01 ? vec4(2.,2.,2.,1.) : projectionMatrix*viewMatrix*vec4(p,1.);
+}`;
+// a láng halvány derengése a közvetlen környezetén
+const DERENG_V = LANG_V.replace('*2.2', '*3.4').replace('position.x*s*.6 + vec3(0,0,1)*position.y*s', 'position.x*s + vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1])*(position.y*2.-1.)*s');
+const DERENG_F = `
+in vec2 vP; flat in float vEro; out vec4 ki;
+void main(){ float r = length(vec2(vP.x, vP.y*2.-1.)); if (r >= 1.) discard; ki = vec4(1.,.42,.10, .20*(1.-r)*(1.-r)*vEro*(.35+.65*uEj)); }`;
+// füst: házanként 5 pamacs (blender/scenekit/effects.py burning_node_group)
+const FUST_V = `
+in vec4 hely; in vec4 ev; uniform float uKocka; out vec2 vP; flat out float vEro;
+void main(){
+  float e = (uTuz-ev.y)/max(ev.z-ev.y,1e-4), el = min(clamp(e/.05,0.,1.), clamp((2.4-e)/1.4,0.,1.)), u = fract(ev.x + uKocka/${glf(LATVANY.fust.ciklus)});
+  float s = hely.w*(.7+u*3.4)*(1.-clamp((u-.65)/.35,0.,1.))*el; vEro = el <= .01 ? 0. : 1.; vP = vec2(position.x, position.y*2.-1.);
+  vec3 p = hely.xyz + ${gl3([LATVANY.fust.sodrodas, LATVANY.fust.sodrodas*.4, LATVANY.fust.emelkedes])}*u + s*(vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0])*vP.x + vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1])*vP.y);
+  gl_Position = vEro <= 0. ? vec4(2.,2.,2.,1.) : projectionMatrix*viewMatrix*vec4(p,1.);
+}`;
+const FUST_F = `
+in vec2 vP; flat in float vEro; out vec4 ki;
+void main(){ float r = dot(vP,vP); if (r >= 1.) discard; ki = vec4(srgb(${gl3(LATVANY.fust.szin)}*mix(1.,.12,uEj)), ${glf(LATVANY.fust.alfa)}*sqrt(1.-r)); }`;
+// robbanás (citylapse/blast.py): lágy szélű por a pamacsokon és a porgyűrűn, fehéres villanás
+const POR_V = `
+out vec3 vN; out vec3 vHely;
+void main(){ vN = mat3(modelMatrix)*normal; vec4 w = modelMatrix*vec4(position,1.); vHely = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`;
+const POR_F = `
+uniform float uEro, uVillan; in vec3 vN; in vec3 vHely; out vec4 ki;
+void main(){
+  vec3 n = normalize(vN), v = cameraPosition-vHely; float szembe = abs(dot(n, normalize(v)));
+  vec3 c = feny(${gl3(LATVANY.por)}, n, length(v)); c = mix(c, vec3(szint(c)), uSzurke);
+  ki = uVillan > .5 ? vec4(${gl3(LATVANY.villanas)}, smoothstep(0.,.8,szembe)) : vec4(srgb(c), szembe*uEro);
+}`;
+
+// --- a kép felépítése ---
+let rajzolo;
+const megosztott = new Map();  // közös rétegek: két változat egyszer tölti a videokártyára
+async function egyszer(kulcs, epit) { if (!megosztott.has(kulcs)) megosztott.set(kulcs, epit()); return megosztott.get(kulcs); }
+function adatkep(adat, w, h, alak, tipus, sima, mip) {
+  const t = new THREE.DataTexture(adat, w, h, alak, tipus);
+  t.minFilter = mip ? THREE.LinearMipmapLinearFilter : sima ? THREE.LinearFilter : THREE.NearestFilter;
+  t.magFilter = sima ? THREE.LinearFilter : THREE.NearestFilter;
+  t.generateMipmaps = !!mip; t.anisotropy = mip ? 8 : 1; t.needsUpdate = true; return t;
+}
+const ures = () => adatkep(new Uint8Array(4), 1, 1, THREE.RGBAFormat, THREE.UnsignedByteType);
+const reteg = r => r ? egyszer(r.adat, async () => adatkep(await tomb(r.adat, 'B'), r.w, r.h, THREE.RGBAFormat, THREE.UnsignedByteType, true, true)) : ures();
+const lebego = (adat, w, h, ket) => { const t = adatkep(adat, w, h, ket ? THREE.RGFormat : THREE.RedFormat, THREE.FloatType, true); t.internalFormat = ket ? 'RG32F' : 'R32F'; return t; };
+const anyag = (v, f, uniforms, mas) => new THREE.ShaderMaterial({glslVersion: THREE.GLSL3, vertexShader: KOZOS + v,
+  fragmentShader: KOZOS + f, uniforms, side: THREE.DoubleSide, ...mas});
+const e = v => ({value: v});
+
+function racs(nx, ny, lepes, lyuk) {  // rácsháló lyukkal a közepén; a lyuk és a szélek mentén szoknya
+  const P = [], I = [], hol = new Map();
+  const cs = (i, j, le) => { const k = (j*nx+i)*2 + (le ? 1 : 0); if (!hol.has(k)) { hol.set(k, P.length/3); P.push(i, j, le ? 60 : 0); } return hol.get(k); };
+  const [i0, j0, i1, j1] = lyuk.ki ? [0, 0, nx-1, ny-1] : lyuk.be;
+  for (let j = j0; j < j1; j += lepes) for (let i = i0; i < i1; i += lepes) {
+    if (lyuk.ki && i >= lyuk.ki[0] && i < lyuk.ki[2] && j >= lyuk.ki[1] && j < lyuk.ki[3]) continue;
+    const a = Math.min(i+lepes, i1), b = Math.min(j+lepes, j1);
+    I.push(cs(i,j), cs(a,j), cs(a,b), cs(i,j), cs(a,b), cs(i,b));
+  }
+  if (lyuk.be) {
+    const fal = (a, b, c, d) => I.push(cs(a,b), cs(c,d), cs(c,d,1), cs(a,b), cs(c,d,1), cs(a,b,1));
+    for (let i = i0; i < i1; i += lepes) { fal(i,j0,i+lepes,j0); fal(i,j1,i+lepes,j1); }
+    for (let j = j0; j < j1; j += lepes) { fal(i0,j,i0,j+lepes); fal(i1,j,i1,j+lepes); }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P), 3)); g.setIndex(I); return g;
+}
+
+async function terepHalok(t) {
+  const z = await tomb(t.z, 'H'), mag = new Float32Array(z.length);
+  for (let i = 0; i < z.length; i++) mag[i] = t.alap + z[i]*t.lepes;
+  const N = new Uint8Array(z.length*4), {nx, ny, step} = t;
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const k = j*nx+i, l = i ? k-1 : k, r = i < nx-1 ? k+1 : k, d = j ? k-nx : k, u = j < ny-1 ? k+nx : k;
+    const x = (mag[l]-mag[r])/(step*(r-l)), y = (mag[d]-mag[u])/(step*(u-d)/nx), h = 127.5/Math.sqrt(x*x+y*y+1);
+    N[4*k] = 127.5 + x*h; N[4*k+1] = 127.5 + y*h; N[4*k+3] = 255;
+  }
+  const be = t.belso || [t.x0, t.y0, t.x0+nx*step, t.y0+ny*step], LEP = 5;
+  const racsra = (v, n) => Math.max(0, Math.min(Math.floor((n-1)/LEP)*LEP, Math.round(v/LEP)*LEP));
+  const b = [racsra((be[0]-t.x0)/step, nx), racsra((be[1]-t.y0)/step, ny), racsra((be[2]-t.x0)/step, nx), racsra((be[3]-t.y0)/step, ny)];
+  return {mag: lebego(mag, nx, ny), norm: adatkep(N, nx, ny, THREE.RGBAFormat, THREE.UnsignedByteType, true, true),
+    halok: [racs(nx, ny, 1, {be: b}), racs(nx, ny, LEP, {ki: b})]};
+}
+
+async function hazHalo(h) {
+  const [ertek, kozep, gyuru, gydb, gyz, pont, lap, lapdb, resz, lappont] = await Promise.all(
+    [['ertek','f'],['kozep','f'],['gyuru','H'],['gyuru_db','H'],['gyuru_z','f'],['pont','h'],['lap','H'],['lap_db','H'],['lap_resz','B'],['lap_pont','h']]
+      .map(([n, t]) => tomb(h[n], t)));
+  const n = gyuru.length, P = new Float32Array((pont.length + lappont.length/3)*3), A = new Float32Array(P.length/3), I = [];
+  let v = 0, gi = 0, pi = 0, li = 0, qi = 0;
+  for (let k = 0; k < n; k++) {
+    const x = kozep[2*k], y = kozep[2*k+1], talp = ertek[16*k];
+    for (let r = 0; r < gyuru[k]; r++, gi++) {
+      const m = gydb[gi], v0 = v;
+      for (let i = 0; i < m; i++, pi += 2) for (const z of [gyz[2*gi], gyz[2*gi+1]]) {
+        P[3*v] = x + pont[pi]/50; P[3*v+1] = y + pont[pi+1]/50; P[3*v+2] = talp + z; A[v++] = 4*k;
+      }
+      for (let i = 0; i < m; i++) { const a = v0+2*i, b = v0+2*((i+1)%m); I.push(a, b, b+1, a, b+1, a+1); }
+    }
+    for (let r = 0; r < lap[k]; r++, li++) {
+      const m = lapdb[li], v0 = v, sik = [];
+      for (let i = 0; i < m; i++, qi += 3) {
+        P[3*v] = x + lappont[qi]/50; P[3*v+1] = y + lappont[qi+1]/50; P[3*v+2] = talp + lappont[qi+2]/50; A[v++] = 4*k + resz[li];
+        sik.push(new THREE.Vector2(lappont[qi], lappont[qi+1]));
+      }
+      if (m > 4 && resz[li] === 1) for (const t of THREE.ShapeUtils.triangulateShape(sik, [])) I.push(v0+t[0], v0+t[1], v0+t[2]);
+      else for (let i = 1; i < m-1; i++) I.push(v0, v0+i, v0+i+1);
+    }
+  }
+  const sor = Math.ceil(n/512), T = new Float32Array(2048*sor*4); T.set(ertek);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('azon', new THREE.BufferAttribute(A, 1));
+  g.setIndex(new THREE.BufferAttribute(new Uint32Array(I), 1));
+  const t = adatkep(T, 2048, sor, THREE.RGBAFormat, THREE.FloatType); t.internalFormat = 'RGBA32F';
+  return {halo: g, adat: t};
+}
+
+function faHalo(lombos) {  // egységnyi fa: fenyő (kúp), lombos (gömbölyű lomb és törzs) – terrain.py build_trees
+  const P = [], S = [], lap = (g, szin, mag, nyom = 1) => { g = g.index ? g.toNonIndexed() : g; const q = g.attributes.position; for (let i = 0; i < q.count; i++) { P.push(q.getX(i), q.getY(i), q.getZ(i)*nyom + mag); S.push(...szin); } };
+  if (lombos) { lap(new THREE.IcosahedronGeometry(3.6, 0), [.12,.27,.10], 6, .85); lap(new THREE.CylinderGeometry(.5, .5, 4, 3, 1, true).rotateX(Math.PI/2), [.30,.20,.12], 2); }
+  else lap(new THREE.ConeGeometry(3, 9, 6, 1, true).rotateX(Math.PI/2), [.12,.27,.10], 4);
+  const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P), 3)); g.setAttribute('szin', new THREE.BufferAttribute(new Float32Array(S), 3)); return g;
+}
+
+class Valtozat {
+  async epit(d) {
+    this.d = d; this.szinter = new THREE.Scene(); this.kamera = new THREE.PerspectiveCamera(d.kamera.fov, d.kamera.arany, 1, 90000);
+    this.kamera.up.set(0, 0, 1);
+    const [sorok, feny, nagyitas, tabla, cimkek] = await Promise.all([tomb(d.sorok,'H'), tomb(d.feny,'f'), tomb(d.nagyitas,'f'), tomb(d.tabla,'f'), tomb(d.cimke_sorok,'f')]);
+    Object.assign(this, {sorok, feny, nagyitas, tabla, o: Object.fromEntries(d.oszlopok.map((n, i) => [n, i]))});
+    this.szoveg = Object.fromEntries(await Promise.all(Object.entries(d.szovegek).map(async ([k, v]) => [k, await tomb(v, 'H')])));
+    this.cimkek = new Map();
+    for (let i = 0; i < cimkek.length; i += 5) { const s = cimkek[i]; if (!this.cimkek.has(s)) this.cimkek.set(s, []); this.cimkek.get(s).push(cimkek.subarray(i+1, i+5)); }
+    const t = d.terep, hk = t.hatar;
+    const K = this.kozos = {uEv: e(0), uTuz: e(0), uEj: e(0), uSzurke: e(0), uHatar1: e(new THREE.Vector4(...(hk ? [hk.sik, hk.puha, ...hk.kozel] : [1,1,0,1]))), uHatar2: e(new THREE.Vector4(...(hk ? hk.tol : [0,1]), 0, 0)), uTompit: e(new THREE.Vector3(...(hk ? hk.tompit : [0,1,0]))), uPara: e(new THREE.Vector3(...d.para)), uHatarK: e(new THREE.Vector4(...(hk ? hk.kiterjedes : [0,0,1,1]))),
+      tHatar: e(hk ? await egyszer(hk.mezo, async () => lebego(await tomb(hk.mezo, 'f'), hk.w, hk.h, true)) : ures())};
+    const T = await egyszer('terep' + t.z, () => terepHalok(t)), m = t.mocsar, R = t.retegek;
+    const tm = m ? await egyszer('mocs' + m.z, async () => { const z = await tomb(m.z, 'H'), f = new Float32Array(z.length); for (let i = 0; i < z.length; i++) f[i] = t.alap + z[i]*t.lepes; return lebego(f, t.nx, t.ny); }) : ures();
+    this.terep = {...K, tMag: e(T.mag), tNorm: e(T.norm), tMocs: e(tm), tSzin: e(await reteg(R.szin)), tUt: e(await reteg(R.ut)), tTo: e(await reteg(R.to)), tVaros: e(await reteg(R.varos)), tUdvar: e(await reteg(R.udvar)), uVanUdvar: e(+!!R.udvar),
+      uRacs: e(new THREE.Vector4(t.x0, t.y0, t.step, 0)), uMeret: e(new THREE.Vector2(t.nx, t.ny)), uKint: e(new THREE.Vector4(...(t.kiterjedes || [0,0,1,1]))), uBent: e(new THREE.Vector4(...(t.belso || [0,0,1,1]))),
+      uMocs: e(new THREE.Vector4(...(m ? [...m.hely, m.perem] : [0,0,0,1]))), uMocs2: e(new THREE.Vector4()), uSziget: e(new THREE.Vector4(...(m && m.sziget || [0,0,-1e6,1]))),
+      uTavol: e(new THREE.Vector3(...t.ut_tavol)), uKod: e(t.kod), uReteg: e(0), uFoltok: e(new THREE.Vector2(...(m ? m.foltok : [1,2]))), uVan: e(new THREE.Vector4(+!!R.szin, +!!R.ut, +!!R.to, +!!R.varos))};
+    const ta = anyag(TEREP_V, TEREP_F, this.terep);
+    for (const g of T.halok) this.tesz(new THREE.Mesh(g, ta));
+    const H = await egyszer('haz' + Object.values(d.hazak).join(), () => hazHalo(d.hazak));
+    this.tesz(new THREE.Mesh(H.halo, anyag(HAZ_V, LAP_F, {...K, tHaz: e(H.adat), uFa: e(new THREE.Vector2(...d.fa))})));
+    this.testek = await Promise.all(d.testek.map(async b => {
+      const g = await egyszer(b.pont + b.szin, async () => { const p = await tomb(b.pont, 'f'), g = new THREE.BufferGeometry(), ib = new THREE.InterleavedBuffer(p, 4);
+        g.setAttribute('position', new THREE.InterleavedBufferAttribute(ib, 3, 0)); g.setAttribute('talp', new THREE.InterleavedBufferAttribute(ib, 1, 3));
+        g.setAttribute('szin', new THREE.BufferAttribute(await tomb(b.szin, 'f'), 3)); return g; });
+      const u = {...K, uSzint: e(1), uIzzik: e(b.izzik ? 2 : 0), uSajat: e(-1)}, mesh = this.tesz(new THREE.Mesh(g, anyag(TEST_V, LAP_F, u)));
+      return {b, mesh, u, szint: await tomb(b.szint, 'B'), szurke: b.szurke && await tomb(b.szurke, 'B'), poz: b.poz && await tomb(b.poz.adat, 'f')};
+    }));
+    this.nyilak = await Promise.all(d.nyilak.map(async a => {
+      const db = await tomb(a.db, 'H'), xy = await tomb(a.xy, 'f'), P = new Float32Array(xy.length/2*3), tol = [0];
+      for (let i = 0; i < xy.length/2; i++) { P[3*i] = xy[2*i]; P[3*i+1] = xy[2*i+1]; P[3*i+2] = a.z; }
+      for (const n of db) tol.push(tol[tol.length-1] + n);
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3));
+      const mat = new THREE.MeshBasicMaterial({color: 0xe10b0a, transparent: true, side: THREE.DoubleSide});
+      return {a, db, tol, mat, alfa: await tomb(a.a, 'f'), mesh: this.tesz(new THREE.Mesh(g, mat))};
+    }));
+    const L = await tomb(d.langok, 'f');
+    if (L.length) {
+      const n = L.length/6, hely = new Float32Array(n*4), ev = new Float32Array(n*2), g = new THREE.InstancedBufferGeometry();
+      for (let i = 0; i < n; i++) { hely.set(L.subarray(6*i, 6*i+4), 4*i); ev.set(L.subarray(6*i+4, 6*i+6), 2*i); }
+      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1,0,0, 1,0,0, 1,1,0, -1,0,0, 1,1,0, -1,1,0]), 3));
+      g.setAttribute('hely', new THREE.InstancedBufferAttribute(hely, 4)); g.setAttribute('ev', new THREE.InstancedBufferAttribute(ev, 2)); g.instanceCount = n;
+      this.lang = this.tesz(new THREE.Mesh(g, anyag(LANG_V, LANG_F, {...K, uKocka: e(0)}, {transparent: true, depthWrite: false}))); this.lang.renderOrder = 5;
+      this.dereng = this.tesz(new THREE.Mesh(g, anyag(DERENG_V, DERENG_F, {...K, uKocka: e(0)}, {transparent: true, depthWrite: false, blending: THREE.AdditiveBlending}))); this.dereng.renderOrder = 4;
+    }
+    const Fu = await tomb(d.fust, 'f');
+    if (Fu.length) {
+      const n = Fu.length/7*5, hely = new Float32Array(n*4), ev = new Float32Array(n*4), g = new THREE.InstancedBufferGeometry();
+      for (let i = 0; i < n; i++) { const q = 7*Math.floor(i/5); hely.set(Fu.subarray(q, q+4), 4*i); ev.set([Fu[q+4] + i%5/5, Fu[q+5], Fu[q+6]], 4*i); }
+      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1,0,0, 1,0,0, 1,1,0, -1,0,0, 1,1,0, -1,1,0]), 3));
+      g.setAttribute('hely', new THREE.InstancedBufferAttribute(hely, 4)); g.setAttribute('ev', new THREE.InstancedBufferAttribute(ev, 4)); g.instanceCount = n;
+      this.fust = this.tesz(new THREE.Mesh(g, anyag(FUST_V, FUST_F, {...K, uKocka: e(0)}, {transparent: true, depthWrite: false}))); this.fust.renderOrder = 6;
+    }
+    this.fak = {uReteg: this.terep.uReteg, uMocsarFak: e(1), uUszas: e(d.fak.uszas)};
+    const Fa = await egyszer('fak' + d.fak.adat, async () => { const f = await tomb(d.fak.adat, 'f'), b = new THREE.InstancedInterleavedBuffer(f, d.fak.db_ertek);
+      return [0, 1].map(l => { const g = faHalo(l); for (const [nev, m, tol] of [['hely', 4, 0], ['fajta', 2, 4], ['ido', 4, 6]]) g.setAttribute(nev, new THREE.InterleavedBufferAttribute(b, m, tol)); g.instanceCount = f.length/d.fak.db_ertek; return g; }); });
+    Fa.forEach((g, l) => { if (g.instanceCount) this.tesz(new THREE.Mesh(g, anyag(FA_V, LAP_F, {...K, ...this.fak, uLombos: e(l)}))); });
+    const ro = d.robbanas, gomb = new THREE.IcosahedronGeometry(1, 3), gyuru = new THREE.TorusGeometry(1, LATVANY.gyuru_cso, 12, 64), ko = new THREE.BoxGeometry(ro.ko_m, ro.ko_m, ro.ko_m);
+    ko.setAttribute('talp', new THREE.BufferAttribute(new Float32Array(24), 1)); ko.setAttribute('szin', new THREE.BufferAttribute(new Float32Array(72).map((_, i) => LATVANY.ko[i%3]), 3));
+    this.robbanasok = await Promise.all(d.robbanasok.map(async b => {
+      const cs = new THREE.Group(); cs.position.set(b.x, b.y, b.z); this.tesz(cs);
+      const ad = m => { m.frustumCulled = false; cs.add(m); return m; };
+      const por = (g, villan, rend) => { const m = ad(new THREE.Mesh(g, anyag(POR_V, POR_F, {...K, uEro: e(0), uVillan: e(villan)}, {transparent: true, depthWrite: false}))); m.renderOrder = rend; return m; };
+      return {b, cs, adat: await tomb(b.adat, 'f'), villan: por(gomb, 1, 9), gyuru: por(gyuru, 0, 7), porok: Array.from({length: ro.porok}, () => por(gomb, 0, 8)),
+        kovek: Array.from({length: ro.kovek}, () => ad(new THREE.Mesh(ko, anyag(TEST_V, LAP_F, {...K, uSzint: e(1), uIzzik: e(0), uSajat: e(-1)}))))};
+    }));
+    this.fotok = await Promise.all(d.feliratok.map(async f => f.foto && f.foto.kep ? createImageBitmap(new Blob([await nyers(f.foto.kep)])) : null));
+    return this;
+  }
+  tesz(m) { m.frustumCulled = false; this.szinter.add(m); return m; }
+  ertek(s, n) { return this.tabla[s*this.d.oszlopok.length + this.o[n]]; }
+  allit(i) {  // a videó i-edik kockája: minden érték a kész táblából
+    i = Math.max(0, Math.min(this.d.kockak-1, i)); const s = this.sorok[i], v = n => this.ertek(s, n), K = this.kozos, alap = this.d.ev_alap;
+    Object.assign(this, {i, s});
+    K.uEv.value = v('ev') - alap; K.uTuz.value = v('tuz_ev') - alap; K.uEj.value = v('ejszaka'); K.uSzurke.value = v('szurke');
+    this.terep.uReteg.value = v('reteg'); this.terep.uMocs2.value.set(v('mocsar_szint'), v('mocsar_ero'), v('mocsar_sziget'), 0);
+    const c = this.kamera, cel = new THREE.Vector3(v('tx'), v('ty'), v('tz')); c.position.set(v('x'), v('y'), v('z')); c.lookAt(cel);
+    const tav = c.position.distanceTo(cel); c.near = Math.max(1, Math.min(tav*.05, 60)); c.zoom = this.nagyitas[i]; c.updateProjectionMatrix(); c.updateMatrixWorld();
+    for (const t of this.testek) {
+      const l = t.szint[s]/255; t.mesh.visible = l > .004; if (!t.mesh.visible) continue;
+      if (t.szurke) t.u.uSajat.value = t.szurke[s]/255;
+      if (t.b.mod === 'meret') t.mesh.scale.setScalar(l*(t.b.izzik ? .9+.1*Math.sin(i*.9) : 1)); else t.u.uSzint.value = l;
+      if (t.poz) { const k = 4*Math.max(0, Math.min(t.poz.length/4-1, s-t.b.poz.tol)); t.mesh.position.set(t.poz[k], t.poz[k+1], t.poz[k+2]); t.mesh.rotation.z = t.poz[k+3]; }
+    }
+    for (const a of this.nyilak) { const k = s-a.a.tol; a.mesh.visible = k >= 0 && k < a.db.length && a.db[k] > 0;
+      if (a.mesh.visible) { a.mesh.geometry.setDrawRange(a.tol[k], a.db[k]); a.mat.opacity = a.alfa[k]*.92; } }
+    if (this.lang) { this.lang.visible = s < this.d.film_vege; this.lang.material.uniforms.uKocka.value = i; this.dereng.visible = this.lang.visible; this.dereng.material.uniforms.uKocka.value = i; }
+    if (this.fust) { this.fust.visible = s < this.d.film_vege; this.fust.material.uniforms.uKocka.value = s+1; }
+    this.fak.uMocsarFak.value = v('mocsar_fak');
+    for (const q of this.robbanasok) {
+      const k = s-q.b.tol; q.cs.visible = k >= 0 && k < q.b.db; if (!q.cs.visible) continue;
+      const n = this.d.robbanas.db_ertek, a = q.adat.subarray(k*n, k*n+n), t = k/this.d.fps; let o = 3;
+      q.villan.visible = a[0] > 0; q.villan.position.z = q.b.magas/2; q.villan.scale.setScalar(Math.max(a[0], .001));
+      q.gyuru.scale.set(a[1]+.001, a[1]+.001, a[1]*LATVANY.gyuru_lapossag+.001); q.gyuru.material.uniforms.uEro.value = a[2];
+      for (const p of q.porok) { p.position.set(a[o], a[o+1], a[o+2]); p.scale.setScalar(a[o+3]); p.material.uniforms.uEro.value = a[o+4]; o += 5; }
+      q.kovek.forEach((p, j) => { p.position.set(a[o], a[o+1], a[o+2]); if (a[o+2] > 0) p.rotation.set(t*LATVANY.porges[j][0], t*LATVANY.porges[j][1], 0); o += 3; });
+    }
+  }
+  most() { return this.d.jelek.filter(j => j.sav.some(([a, b]) => this.s >= a && this.s <= b)); }
+  fejezet() { let f = this.d.fejezetek[0]; for (const x of this.d.fejezetek) if (x.cim && x.t*this.d.fps <= this.i+.5) f = x; return f; }
+  vetit(x, y, z) { const p = new THREE.Vector3(x, y, z).project(this.kamera); return p.z < 1 && p.z > -1 ? p : null; }
+
+  // a feliratréteg: a hely és a méret a film elrendezéséből, az áttetszőség a táblából
+  feliratoz(g, X, Y, W, H) {
+    const s = this.s, E = this.d.elrendezes, [fw, fh] = E.frame_half, z = this.nagyitas[this.i], v = n => this.ertek(s, n), sz = n => this.d.szotar[this.szoveg[n][s]];
+    const px = x => X + (x*z/(2*fw)+.5)*W, py = y => Y + (.5-y*z/(2*fh))*H, m = d => d*z/(2*fh)*H;
+    g.save(); g.beginPath(); g.rect(X, Y, W, H); g.clip();
+    const ir = (t, hely, meret, a, ig, suly = 400, lent = false) => {
+      if (!t || a <= .004) return; const b = m(meret)/1.2, al = b*(lent ? -.2 : .4);  // a Blender betűmérete a sormagasság (1,2 em), a szöveg a közepén ül
+      g.letterSpacing = `${b*(suly === 300 ? .11 : .027)}px`; g.font = `${suly} ${b}px Vazlat, "Barlow Condensed", sans-serif`; g.textAlign = ig; g.textBaseline = 'alphabetic';
+      g.lineJoin = 'round'; g.lineWidth = m(meret)*.10; g.strokeStyle = `rgba(0,0,0,${.6*a})`; g.fillStyle = `rgba(255,255,255,${a})`;
+      g.strokeText(t, px(hely[0]), py(hely[1])+al); g.fillText(t, px(hely[0]), py(hely[1])+al); g.letterSpacing = '0px'; };
+    const sav = ([kozep, mag], a) => { if (a <= .004) return; const f = py(kozep+mag/2), l = py(kozep-mag/2), q = g.createLinearGradient(0, f, 0, l);
+      q.addColorStop(0, 'rgba(0,0,0,0)'); q.addColorStop(.3, `rgba(0,0,0,${a})`); q.addColorStop(.7, `rgba(0,0,0,${a})`); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(X, f, W, l-f); };
+    const fk = this.szoveg.foto[s], fa = v('foto_a'), ff = v('foto_forras_a');
+    if (fk) { const f = this.d.feliratok[fk-1].foto, kep = this.fotok[fk-1], kartya = f.mod === 'card';
+      g.save(); g.globalAlpha = Math.min(1, fa);
+      if (kartya) { const h = m(E.photo_height), w = h*f.meret[0]/f.meret[1], b = m(E.szegely);
+        g.translate(px(E.photo_anchor[0] + v('foto_dx')), py(E.photo_anchor[1])); g.rotate(-v('foto_dol')*Math.PI/180); g.scale(v('foto_nagy'), v('foto_nagy'));
+        g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = b; g.shadowOffsetY = b*.6; g.fillStyle = '#f7f5ef'; g.fillRect(-w/2-b, -h/2-b, w+2*b, h+2*b); g.shadowColor = 'transparent';
+        if (kep) g.drawImage(kep, -w/2, -h/2, w, h); else { g.fillStyle = '#8b8b86'; g.fillRect(-w/2, -h/2, w, h); g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = `${h*.1}px sans-serif`; g.fillText('fotó helye', 0, 0); }
+      } else { const k = Math.max(W/f.meret[0], H/f.meret[1])*v('foto_nagy')*z, w = f.meret[0]*k, h = f.meret[1]*k;
+        if (kep) g.drawImage(kep, X+W/2-w/2, Y+H/2-h/2, w, h); else { g.fillStyle = '#8b8b86'; g.fillRect(X, Y, W, H); } }
+      g.restore(); ir(f.forras, E.credit, .0125, ff, 'right'); ir(f.cimke, [E.credit[0], E.credit[1]+.026], .024, ff, 'right'); }
+    // a render lineáris fényben kever: a sáv ott világosabb, mint ugyanez az alfa sRGB-ben
+    const fed = a => 1-Math.pow(1-a, 1/2.2); sav(E.hud_band, fed(.38*v('hud_a'))); sav(E.caption_band, fed(.6*v('fejezet_a')));
+    for (const [k, a, x, y] of this.cimkek.get(s) || []) { const c = this.d.cimkek[k], p = this.vetit(c.x, c.y, c.z);
+      if (p) { g.strokeStyle = `rgba(255,255,255,${.8*a})`; g.lineWidth = Math.max(1, H/540); g.beginPath(); g.moveTo(px(x), py(y-(c.teny ? E.teny[1]*E.label_size : 0))); g.lineTo(X+(p.x*.5+.5)*W, Y+(.5-p.y*.5)*H); g.stroke(); }
+      ir(c.szoveg, [x, y], E.label_size, a, 'center', 400, true);
+      ir(c.teny, [x, y-E.teny[1]*E.label_size], E.teny[0]*E.label_size, a, 'center', 400, true); }
+    const c = this.d.feliratok[this.szoveg.fejezet[s]-1], fej = (E.aligns || {}).caption === 'LEFT' ? 'left' : 'center';
+    if (c) { ir(c.cim, E.caption[0], E.caption[1], v('fejezet_a'), fej); ir(c.alcim, E.subtitle[0], E.subtitle[1], v('fejezet_a'), fej); }
+    ir(sz('korszak'), E.era[0], E.era[1], v('hud_a'), 'left'); ir(sz('ev_szoveg'), E.year[0], E.year[1], v('ev_a'), (E.aligns || {}).year === 'CENTER' ? 'center' : 'left', 500);
+    ir(sz('nepesseg') && sz('nepesseg') + ' lakos', E.population[0], E.population[1], v('nep_a'), 'right', 500);
+    const R = this.d.ev_vonal; if (R && v('vonal_a') > .01) { g.fillStyle = `rgba(255,255,255,${.9*v('vonal_a')})`; g.fillRect(px(R[0]-R[2]/2), py(R[1]+R[3]/2), m(R[2]), m(R[3])); }
+    ir(this.d.nev, E.prologue_title[0], E.prologue_title[1], v('cim_a'), 'center', 300); ir(sz('szamlalo'), E.prologue_year[0], E.prologue_year[1], v('szamlalo_a'), 'center', 500);
+    if (!csakKep) for (const j of this.most()) { if (j.jel === 'test') continue; const p = this.vetit(j.x, j.y, j.z); if (!p) continue;
+      const x = X+(p.x*.5+.5)*W, y = Y+(.5-p.y*.5)*H;
+      g.fillStyle = '#e0824f'; g.beginPath(); g.arc(x, y, H*.012, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = H*.003; g.stroke();
+      g.font = `500 ${H*.045}px Vazlat`; g.textAlign = 'center'; g.lineWidth = H*.006; g.strokeStyle = 'rgba(0,0,0,.7)'; g.fillStyle = '#fff'; g.strokeText(j.nev, x, y-H*.03); g.fillText(j.nev, x, y-H*.03); }
+    const sotet = 1-this.feny[this.i]; if (sotet > 0) { g.fillStyle = `rgba(0,0,0,${sotet})`; g.fillRect(X, Y, W, H); }
+    g.restore();
+  }
+}
+
+// --- lejátszó ---
+let V = [], terkep = null, mod = 'fejezet', hossz = 0, m = 0, fut = false, seb = 1, kezdet = 0, kezdoM = 0, piszkos = true, kepek = [];
+const FPS = ADAT.fps;
+const ido = (k, tized) => { const t = k/FPS, p = Math.floor(t/60), s = t - 60*p; return p + ':' + (tized ? s.toFixed(1).padStart(4, '0').replace('.', ',') : String(Math.floor(s)).padStart(2, '0')); };
+const valtozatKocka = (n, k) => terkep ? terkep[mod][n][k] : k;
+function kozosKocka(n, kocka) {  // az n-edik változat kockája a közös időn
+  if (!terkep) return kocka; const a = terkep[mod][n]; let lo = 0, hi = a.length-1; while (lo < hi) { const c = (lo+hi) >> 1; if (a[c] < kocka) lo = c+1; else hi = c; } return lo; }
+function ugrik(k) { m = Math.max(0, Math.min(hossz-1, Math.round(k))); kezdet = performance.now(); kezdoM = m; piszkos = true; }
+function jatszik(be) { if (be && m >= hossz-1) ugrik(0); fut = be; kezdet = performance.now(); kezdoM = m; $('lejatszas').textContent = be ? 'Szünet' : 'Lejátszás'; }
+
+function keretek() {  // a filmkép helye a színpadon (képpont)
+  const w = $('szinpad').clientWidth, h = $('szinpad').clientHeight, n = V.length, a = V[0].d.kamera.arany, fent = n > 1 ? 26 : 0, r = document.body.classList.contains('csak-kep') ? 0 : 8;
+  const mellett = Math.min((w-r*(n+1))/n, (h-fent-2*r)*a), alatt = Math.min(w-2*r, ((h-r)/n-fent-r)*a), oszlop = n > 1 && alatt > mellett, fw = Math.floor(oszlop ? alatt : mellett), fh = Math.floor(fw/a);
+  return V.map((_, i) => oszlop ? [Math.round((w-fw)/2), Math.round((h-n*(fh+fent)-(n-1)*r)/2 + i*(fh+fent+r) + fent), fw, fh]
+    : [Math.round((w-n*fw-(n-1)*r)/2 + i*(fw+r)), Math.round((h-fh+fent)/2), fw, fh]);
+}
+function rajzol() {
+  piszkos = false;
+  const sz = $('szinpad'), dpr = Math.min(devicePixelRatio || 1, 2), w = sz.clientWidth, h = sz.clientHeight, f = $('felirat'), g = f.getContext('2d');
+  if (rajzolo.dpr !== dpr || rajzolo.w !== w || rajzolo.h !== h) { Object.assign(rajzolo, {dpr, w, h}); rajzolo.setPixelRatio(dpr); rajzolo.setSize(w, h, false); f.width = w*dpr; f.height = h*dpr; }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  rajzolo.setScissorTest(false); rajzolo.setClearColor(0x16181a); rajzolo.clear();
+  kepek = keretek();
+  V.forEach((v, n) => { const [X, Y, W, H] = kepek[n]; v.allit(valtozatKocka(n, m));
+    rajzolo.setViewport(X, h-Y-H, W, H); rajzolo.setScissor(X, h-Y-H, W, H); rajzolo.setScissorTest(true);
+    const ej = v.kozos.uEj.value; rajzolo.setClearColor(new THREE.Color(.80, .82, .81).multiplyScalar(1-.75*ej)); rajzolo.clear(); rajzolo.render(v.szinter, v.kamera);
+    v.feliratoz(g, X, Y, W, H);
+    if (V.length > 1) { g.font = '600 14px system-ui'; g.textAlign = 'left'; g.fillStyle = '#ece9e2'; g.fillText(`${v.d.cimke} – ${ido(v.i, true)}`, X, Y-9); } });
+  $('csuszka').value = m;
+  $('ido').textContent = `${ido(m, true)} / ${ido(hossz, false)}`;
+  const lista = V.map(v => [...new Set(v.most().map(j => j.nev))].join(', ') || '–');
+  const uj = V.length > 1 ? V.map((v, n) => `${v.d.cimke}: ${lista[n]}`).join('   |   ') : lista[0], fej = V[0].fejezet();
+  const kulcs = fej.cim + '|' + uj; if ($('most').dataset.k !== kulcs) { $('most').dataset.k = kulcs; $('most').replaceChildren(cimke('Fejezet: ', fej.cim), cimke('Most történik: ', uj)); }
+  for (const b of document.querySelectorAll('.fejezetek button')) b.classList.toggle('most', m >= +b.dataset.a && m < +b.dataset.b);
+  $('uj_cimke').textContent = `Megjegyzés ehhez: ${leiras(pillanat())}`;
+}
+function cimke(a, b) { const s = document.createElement('span'), e = document.createElement('b'); e.textContent = b; s.append(a, e); return s; }
+const meres = {db: 0, t: 0};
+function kor(t) {
+  if (fut) { const k = Math.floor(kezdoM + (t-kezdet)/1000*FPS*seb); if (k !== m) { m = Math.min(Math.max(k, 0), hossz-1); piszkos = true; } if (m >= hossz-1) jatszik(false); meres.db++; }
+  if (piszkos) rajzol();
+  requestAnimationFrame(kor);
+}
+
+function savokat() {  // a fejezetek a csúszka fölött, változatonként egy sor
+  $('csuszka').max = hossz-1;
+  $('savok').replaceChildren(...V.map((v, n) => { const sor = document.createElement('div'); sor.className = 'fejezetek'; const jel = v.d.fejezetek.filter(f => f.jel || f.cim);
+    jel.forEach((f, i) => { const a = kozosKocka(n, Math.round(f.t*FPS)), b = i+1 < jel.length ? kozosKocka(n, Math.round(jel[i+1].t*FPS)) : hossz, q = document.createElement('button');
+      q.style.left = 100*a/hossz + '%'; q.style.width = 100*(b-a)/hossz + '%'; q.dataset.a = a; q.dataset.b = b; q.textContent = f.cim; q.title = `${ido(Math.round(f.t*FPS))}${f.ev ? ' · ' + f.ev : ''} · ${f.cim}${f.alcim ? ' – ' + f.alcim : ''}`; q.onclick = () => ugrik(a); sor.append(q); });
+    for (const f of v.d.fejezetek) if (!f.jel && !f.cim) { const i = document.createElement('i'); i.style.left = 100*kozosKocka(n, Math.round(f.t*FPS))/hossz + '%'; sor.append(i); }
+    if (n === 0) for (const j of jegyzetek) { const s = document.createElement('s'); s.style.left = 100*kozosKocka(0, j.kocka)/hossz + '%'; sor.append(s); }
+    return sor; }));
+  piszkos = true;
+}
+function fejezetLep(irany) { const t = [...document.querySelectorAll('.fejezetek:first-child button')].map(b => +b.dataset.a);
+  ugrik(irany > 0 ? t.find(x => x > m) ?? hossz-1 : t.filter(x => x < m - FPS/2).pop() ?? 0); }
+
+// --- megjegyzések: a böngészőben maradnak ---
+const TAR = 'vazlat:' + ADAT.cim + ':' + ADAT.valtozatok.map(v => v.cimke).join('+');
+let jegyzetek = []; try { jegyzetek = JSON.parse(localStorage.getItem(TAR)) || []; } catch (_) { /* tárolás nélkül is használható */ }
+function pillanat() { if (piszkos) rajzol(); const v = V[0], p = {kocka: v.i, ev: v.d.szotar[v.szoveg[v.ertek(v.s, 'cim_a') > .5 ? 'szamlalo' : 'ev_szoveg'][v.s]], fejezet: v.fejezet().cim};
+  if (V.length > 1) p.masik = {cimke: V[1].d.cimke, kocka: V[1].i, sajat: v.d.cimke}; return p; }
+const leiras = j => `${j.masik ? j.masik.sajat + ' ' : ''}${ido(j.kocka, true)}${j.masik ? ` / ${j.masik.cimke} ${ido(j.masik.kocka, true)}` : ''}, ${j.ev}, ${j.fejezet}`;
+function ment() { jegyzetek.sort((a, b) => a.kocka - b.kocka); try { localStorage.setItem(TAR, JSON.stringify(jegyzetek)); } catch (_) { uzen('A böngésző nem engedi a tárolást: másold ki, mielőtt bezárod.'); } lista(); savokat(); }
+function uzen(t) { $('uzenet').textContent = t; }
+function lista() {
+  $('lista').replaceChildren(...jegyzetek.map(j => { const li = document.createElement('li'), u = document.createElement('button'), t = document.createElement('button'), p = document.createElement('p');
+    u.className = 'ugras'; u.textContent = leiras(j); u.onclick = () => { jatszik(false); ugrik(kozosKocka(0, j.kocka)); }; t.className = 'torol'; t.textContent = 'Törlés'; t.onclick = () => { jegyzetek = jegyzetek.filter(x => x !== j); ment(); };
+    p.textContent = j.szoveg; li.append(u, t, p); return li; }));
+}
+const kimasolando = () => [`Megjegyzések – ${ADAT.cim} · ${ADAT.valtozatok.map(v => v.cimke).join(" / ")}`, ...jegyzetek.map(j => `- ${leiras(j)}: ${j.szoveg}`)].join('\n');
+async function masol() {
+  if (!jegyzetek.length) return uzen('Még nincs megjegyzés.'); const t = kimasolando(); let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch (_) { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); ok = document.execCommand('copy'); a.remove(); }
+  uzen(ok ? `Kimásolva: ${jegyzetek.length} megjegyzés. Beillesztheted a chatbe.` : 'A másolás nem sikerült.');
+}
+function felvesz() { const t = $('uj').value.trim(); if (!t) return uzen('Előbb írj megjegyzést.'); jegyzetek.push({...pillanat(), szoveg: t}); $('uj').value = ''; ment(); uzen('Elmentve.'); }
+
+function kezelok() {
+  $('lejatszas').onclick = () => jatszik(!fut); $('csuszka').oninput = ev => ugrik(+ev.target.value); $('felvesz').onclick = felvesz; $('masol').onclick = masol;
+  $('uj').onfocus = () => jatszik(false);
+  $('uj').onkeydown = ev => { if (ev.key === 'Enter' && (ev.metaKey || ev.ctrlKey)) felvesz(); };
+  for (const b of document.querySelectorAll('[data-kocka]')) b.onclick = () => { jatszik(false); ugrik(m + +b.dataset.kocka); };
+  for (const b of document.querySelectorAll('[data-fejezet]')) b.onclick = () => fejezetLep(+b.dataset.fejezet);
+  for (const b of document.querySelectorAll('[data-seb]')) b.onclick = () => { seb = +b.dataset.seb; ugrik(m); document.querySelectorAll('[data-seb]').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+  for (const b of document.querySelectorAll('[data-mod]')) b.onclick = () => { const k = valtozatKocka(0, m); mod = b.dataset.mod; hossz = terkep[mod][0].length; ugrik(kozosKocka(0, k)); savokat(); document.querySelectorAll('[data-mod]').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+  addEventListener('keydown', ev => { if (ev.target.matches('textarea') || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    const tett = {' ': () => jatszik(!fut), ArrowLeft: () => { jatszik(false); ugrik(m - (ev.shiftKey ? FPS : 1)); }, ArrowRight: () => { jatszik(false); ugrik(m + (ev.shiftKey ? FPS : 1)); },
+      ArrowUp: () => fejezetLep(-1), ArrowDown: () => fejezetLep(1), m: () => $('uj').focus()}[ev.key]; if (tett) { ev.preventDefault(); tett(); } });
+  new ResizeObserver(() => { piszkos = true; }).observe($('szinpad'));
+}
+
+(async () => {
+  document.body.classList.toggle('csak-kep', csakKep);
+  if (HOL.has('valtozat')) { ADAT.valtozatok = [ADAT.valtozatok[HOL.get('valtozat')-1]]; if (!ADAT.valtozatok[0]) throw new Error('nincs '+HOL.get('valtozat')+'. változat az oldalon'); delete ADAT.igazitas; }
+  $('cim').textContent = ADAT.cim; document.title = 'Vázlat – ' + ADAT.cim;
+  const vaszon = $('kep'), gl = vaszon.getContext('webgl2', {antialias: true, powerPreference: 'high-performance'});
+  if (!gl || typeof DecompressionStream === 'undefined') throw new Error('Ehhez a böngészőhöz a vázlat nem jó: nyisd meg friss Chrome-ban vagy Safariban.');
+  gl.getExtension('OES_texture_float_linear');
+  rajzolo = new THREE.WebGLRenderer({canvas: vaszon, context: gl}); rajzolo.autoClear = false;
+  await Promise.all(Object.entries(ADAT.betuk).map(async ([suly, k]) => document.fonts.add(await new FontFace('Vazlat', await nyers(k), {weight: suly}).load())));
+  for (const d of ADAT.valtozatok) { $('lepes').textContent = `${d.cimke}: terep, utcák, házak`; await new Promise(r => setTimeout(r)); V.push(await new Valtozat().epit(d)); }
+  if (ADAT.igazitas) { terkep = {}; for (const [k, t] of Object.entries(ADAT.igazitas)) terkep[k] = await Promise.all(t.map(x => tomb(x, 'H'))); $('igazitas').hidden = false; }
+  hossz = terkep ? terkep[mod][0].length : V[0].d.kockak; kesz.clear();
+  kezelok(); lista(); savokat(); ugrik((parseFloat(HOL.get('t')) || 0)*FPS); rajzol(); rajzolo.getContext().finish();
+  window.vazlat = {ugrik: t => { jatszik(false); ugrik(t*FPS); rajzol(); }, kocka: k => { m = k; rajzol(); }, rajzol, jatszik, meres, V, keretek: () => kepek, betoltes_ms: performance.now()-T0};
+  $('toltes').remove(); requestAnimationFrame(kor);
+})().catch(h => { console.error(h); $('toltes').replaceChildren(document.createTextNode('A vázlat nem tudott megnyílni: ' + h.message)); });
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "Budapest",
+  "slug": "budapest",
+  "wiki": {"lang": "hu"},
+  "osm": {"area_name": "Budapest", "admin_level": 6},
+  "catalog": {"commons_queries": ["Budapest historical map", "Pest Buda térkép"]}
+}

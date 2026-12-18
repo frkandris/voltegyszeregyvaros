@@ -1,0 +1,23 @@
+[project]
+name = "citylapse"
+version = "0.1.0"
+description = "3D város-timelapse: OSM-épületek évszám szerint nőnek ki a domborzatból (Blender)"
+requires-python = ">=3.13"
+# A citylapse csomag szándékosan csak a standard könyvtárat használja,
+# hogy Blender beépített Pythonja (3.13) külön telepítés nélkül importálja.
+dependencies = []
+license = "MIT"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-xdist>=3.6", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

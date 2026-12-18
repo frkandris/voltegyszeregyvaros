@@ -1,0 +1,159 @@
+{
+  "name": "budapest",
+  "title": "BUDAPEST",
+  "_note": "Próbakonfig a Latos-videóval való összevetéshez (Lánchíd környéke); a fejezetek közismert évszámok, publikálás előtt ellenőrizendők",
+  "bbox": {
+    "south": 47.484,
+    "west": 19.03,
+    "north": 47.516,
+    "east": 19.066
+  },
+  "center": {
+    "lat": 47.5,
+    "lon": 19.048
+  },
+  "core": {
+    "lat": 47.4993,
+    "lon": 19.0468,
+    "_note": "a Lánchíd pesti hídfője; a proxy-évszám középpontja"
+  },
+  "terrain": {
+    "zoom": 14,
+    "step_m": 30,
+    "water_level": 97.5,
+    "vertical_exaggeration": 1.6,
+    "margin_m": 4000
+  },
+  "year_range": [
+    1690,
+    2025
+  ],
+  "proxy_years": {
+    "_note": "Becslés: távolság a pesti hídfőtől (m) → évszám; Latos 1855-ös képén a pesti belváros és a Vár már sűrűn beépült; a belvárosi bérházak (apartments) nem szorulnak 1860 utánra, a későbbi OSM-évű házak helyén elődépület áll (predecessors)",
+    "stops": [
+      [
+        0,
+        1690
+      ],
+      [
+        900,
+        1780
+      ],
+      [
+        1800,
+        1840
+      ],
+      [
+        2800,
+        1875
+      ],
+      [
+        4000,
+        1905
+      ]
+    ],
+    "jitter": 20,
+    "predecessors": true,
+    "cluster_m": 220,
+    "cluster_weight": 0.8,
+    "road_pull": 0.35,
+    "road_reach_m": 60
+  },
+  "timeline": {
+    "fps": 24,
+    "auto_keys": {
+      "frames_per_year": 10,
+      "min_frames": 130,
+      "max_frames": 480
+    },
+    "ease": "linear",
+    "caption_seconds": 5,
+    "captions": [
+      {
+        "year": 1849,
+        "title": "A LÁNCHÍD",
+        "subtitle": "Az első állandó híd Pest és Buda között",
+        "shot": {
+          "lat": 47.499,
+          "lon": 19.0436,
+          "distance": 1100,
+          "heading": 0,
+          "pitch": 14
+        }
+      },
+      {
+        "year": 1873,
+        "title": "BUDAPEST",
+        "subtitle": "Pest, Buda és Óbuda egyesül"
+      },
+      {
+        "year": 1896,
+        "title": "A MILLENNIUM",
+        "subtitle": "Ezeréves a magyar állam"
+      },
+      {
+        "year": 1902,
+        "title": "AZ ORSZÁGHÁZ",
+        "subtitle": "Átadják a Parlamentet",
+        "shot": {
+          "osm_name": "Országház",
+          "distance": 700,
+          "heading": 300,
+          "pitch": 14
+        }
+      }
+    ],
+    "labels": [
+      {
+        "text": "LÁNCHÍD",
+        "lat": 47.499,
+        "lon": 19.0436,
+        "from_year": 1849
+      },
+      {
+        "text": "DUNA",
+        "lat": 47.493,
+        "lon": 19.048
+      }
+    ]
+  },
+  "camera": {
+    "start": {
+      "x": 0,
+      "y": -1500,
+      "z": 700
+    },
+    "end": {
+      "x": 0,
+      "y": -1500,
+      "z": 700
+    },
+    "target": {
+      "x": 0,
+      "y": 0,
+      "z": 110
+    },
+    "lens_mm": 35,
+    "dof_fstop": 0.012,
+    "overview": {
+      "lat": 47.4985,
+      "lon": 19.046,
+      "heading": 0,
+      "pitch": 16,
+      "distance": 1900,
+      "lift": 20
+    }
+  },
+  "year_overrides": [
+    {
+      "osm_name": "Országház",
+      "year": 1902
+    }
+  ],
+  "road_overrides": [
+    {
+      "name": "Széchenyi lánchíd",
+      "year": 1849
+    }
+  ]
+}
