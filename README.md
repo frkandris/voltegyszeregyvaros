@@ -4,14 +4,15 @@ Film arról, hogyan nőtt fel a településed. Ennyit mondj az AI-odnak:
 
 > A github.com/frkandris/voltegyszeregyvaros alapján készíts egy filmet Kiskunlacházáról.
 
+- **Először:** csatlakozz a [Facebook-csoporthoz](https://www.facebook.com/groups/3123947821287075), ott kérdezhetsz és megmutathatod a változataidat.
 - **Milyen AI?** Claude Code vagy ChatGPT Codex: ezek tudnak a gépeden fájlokkal dolgozni, parancsot futtatni és weben kutatni. Sima csevegőablakban nem megy.
 - **Mit csinál?** Régi térképekből, fényképekből és helytörténetből 3D-ben felépíti a települést, és a böngészőben megmutatja a változatokat.
 - **Mit csinálsz te?** Megnézed a változatot, és a beszélgetésben megírod, mi tetszik és min változtasson.
-- **Ha kész:** írj a [andris@voltegyszeregyvaros.com](mailto:andris@voltegyszeregyvaros.com) címre, és megbeszéljük, hogyan kerüljön fel a [voltegyszeregyvaros.com](https://voltegyszeregyvaros.com) oldalra. Csatlakozz a [Facebook-csoporthoz](https://www.facebook.com/groups/3123947821287075).
+- **Ha kész:** írj az [andris@voltegyszeregyvaros.com](mailto:andris@voltegyszeregyvaros.com) címre, és megbeszéljük, hogyan kerüljön fel a [voltegyszeregyvaros.com](https://voltegyszeregyvaros.com) oldalra.
 
 **AI, ha filmkéréssel érkeztél, [itt kezdd](AGENTS.md).**
 
-## Mi kerül egy filmbe?
+## Mivel dolgozik az AI?
 
 - 100 térkép és 100 fénykép, forrásjegyzékkel
 - történeti kutatás: évszámok, népesség, mi biztos és mi becslés
