@@ -22,7 +22,7 @@ Film arról, hogyan nőtt fel a településed. Ennyit mondj az AI-odnak:
 
 ## Mi van itt?
 
-Minden városnak egy mappája van, mindig ugyanazzal a szerkezettel, mint egy Rails-projektben:
+Minden városnak egy mappája van, mindig ugyanazzal a szerkezettel:
 
 ```text
 cities/<város>/
