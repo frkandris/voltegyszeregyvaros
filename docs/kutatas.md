@@ -15,7 +15,7 @@ A [város létrehozása](film.md) előtt gyűjtsd ki a hivatalos nevet, koordin�
 
 ## 3. Térképek és beépülés
 
-A [Hungaricana térképei](https://maps.hungaricana.hu/), katonai felmérések, kataszteri ívek, légifelvételek és mai [OpenStreetMap](https://www.openstreetmap.org/) együtt használhatók. Vizsgáld végig a külterületeket is. Nagyobb városnál induló cél lehet 20 térkép, 30 kép és 25–35 szöveg. Kis településen legyen fontosabb az eltérő korszakok és helyek lefedése. Az azonos térkép több kiadása egyetlen megfigyelés is lehet.
+A [Hungaricana térképei](https://maps.hungaricana.hu/), katonai felmérések, kataszteri ívek, légifelvételek és mai [OpenStreetMap](https://www.openstreetmap.org/) együtt használhatók. Vizsgáld végig a külterületeket is. A cél **100 térkép és 100 fénykép**, mellettük 25–35 történeti szöveg. Ennyiből látszik megbízhatóan, mikor melyik utca és ház épült. Kis településen, ahol ennyi nincs, az eltérő korszakok és helyek lefedése a fontosabb: írd le a STATUS.md-be, hány darabot találtál és hol kerested. Az azonos térkép több kiadása egyetlen megfigyelés is lehet.
 
 1. Nézd meg nagyítva a térképet. A felmérés és a kiadás éve külön oszlop. Jegyezd fel, mennyire részletes és mi nem olvasható.
 2. Igazítsd mai helyéhez legalább három, egymástól távoli, stabil ponttal. Ellenőrizd egy negyediken. Ahol a hiba egy utcaszélességnél nagyobb, csak városrészt azonosíts.

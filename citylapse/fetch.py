@@ -24,7 +24,7 @@ from .scene import tiles_for_bbox
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
 TILE_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
 OVERPASS_MIRROR = "https://overpass.kumi.systems/api/interpreter"
-USER_AGENT = "3d-city-timelapse/0.1 (+https://github.com/frkandris/3d-city-timelapse)"
+USER_AGENT = "voltegyszeregyvaros/0.1 (+https://github.com/frkandris/voltegyszeregyvaros)"
 
 Getter = Callable[..., bytes]
 

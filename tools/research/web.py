@@ -27,7 +27,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 UA_BOT = "citylapse-research/0.3 (historical research scripts; python-urllib)"
-UA_REPO = "3d-city-timelapse/0.1 (+https://github.com/frkandris/3d-city-timelapse)"
+UA_REPO = "voltegyszeregyvaros/0.1 (+https://github.com/frkandris/voltegyszeregyvaros)"
 UA_BROWSER = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/120 Safari/537.36"
 )
