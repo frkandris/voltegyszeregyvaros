@@ -4,108 +4,220 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Volt egyszer egy város</title>
-<meta name="description" content="Rövid filmek arról, hogyan változtak a településeink évszázadokon át, házról házra. Készíts te is egyet.">
+<meta name="description" content="Rövid filmek arról, hogyan épültek be a településeink, régi térképek, fényképek és helytörténeti források alapján.">
 <meta property="og:title" content="Volt egyszer egy város">
-<meta property="og:description" content="Rövid filmek arról, hogyan változtak a településeink évszázadokon át, házról házra. Készíts te is egyet.">
+<meta property="og:description" content="Rövid filmek arról, hogyan épültek be a településeink, régi térképek, fényképek és helytörténeti források alapján.">
+<link rel="alternate" hreflang="hu" href="https://voltegyszeregyvaros.com/?lang=hu">
+<link rel="alternate" hreflang="en" href="https://voltegyszeregyvaros.com/?lang=en">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G2TTLKJHE0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G2TTLKJHE0');</script>
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=barlow-condensed:600,700|source-serif-4:400,400i,600&display=swap">
 <style>
-  :root { --bg:#f6f1e7; --ink:#1f1b16; --muted:#6b6257; --accent:#9c3d1f; --card:#fffdf8; --line:#e2d9c8; }
+  :root {
+    --paper:#EEF1EC; --sheet:#F8FAF6; --ink:#16233A; --muted:#566273; --line:#CBD2CA;
+    --ochre:#D9A21F; --ochre-ink:#8A5F0A; --night:#16233A;
+    --display:"Barlow Condensed", "Arial Narrow", sans-serif;
+    --text:"Source Serif 4", Georgia, serif;
+    --ui:system-ui, -apple-system, "Segoe UI", sans-serif;
+    --bar:60px;
+  }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 Georgia, "Times New Roman", serif; }
-  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
-  .topbar { position:sticky; top:0; z-index:5; background:rgba(246,241,231,.95); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
-  .topbar .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; height:56px; font:600 15px/1 system-ui, sans-serif; }
-  .topbar .brand { color:var(--ink); text-decoration:none; font:700 18px/1 Georgia, serif; }
-  .topbar nav { display:flex; gap:18px; flex-wrap:wrap; }
-  .topbar nav a { color:var(--muted); text-decoration:none; }
-  .topbar nav a:hover { color:var(--accent); }
-  .switch { display:inline-flex; margin-top:10px; border:1px solid var(--line); border-radius:7px; overflow:hidden; }
-  .switch button { border:0; background:transparent; padding:6px 12px; font:600 13px/1 system-ui, sans-serif; color:var(--muted); cursor:pointer; }
-  .switch button[aria-pressed="true"] { background:var(--accent); color:#fff; }
-  .player.allo { aspect-ratio:9/16; max-height:640px; margin:0 auto; }
-  .info { margin:48px 0; }
-  .info p { max-width:720px; }
-  .info a, .join p a { color:var(--accent); }
-  .socials { display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:6px; }
-  header { padding:56px 0 32px; border-bottom:1px solid var(--line); }
-  h1 { font-size:clamp(2.2rem,6vw,3.8rem); line-height:1.05; margin:0 0 14px; letter-spacing:-.01em; }
-  header p { font-size:1.2rem; color:var(--muted); max-width:640px; margin:0; }
-  h2 { font-size:1.6rem; margin:48px 0 6px; }
-  .city-count { color:var(--muted); font:14px/1 system-ui, sans-serif; margin-bottom:16px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:20px; }
-  .film { background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
-  .player { position:relative; aspect-ratio:16/9; background:#2a241d; cursor:pointer; }
+  html { scroll-behavior:smooth; scroll-padding-top:calc(var(--bar) + 16px); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  body { margin:0; background:var(--paper); color:var(--ink); font:18px/1.65 var(--text); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  :focus-visible { outline:3px solid var(--ochre); outline-offset:3px; border-radius:3px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+
+  /* top bar */
+  .bar { position:sticky; top:0; z-index:10; height:var(--bar); background:rgba(22,35,58,.96); color:var(--sheet); backdrop-filter:blur(6px); }
+  .bar .wrap { height:100%; display:flex; align-items:center; gap:28px; }
+  .brand { font:700 21px/1 var(--display); letter-spacing:.01em; text-decoration:none; margin-right:auto; }
+  .bar nav { display:flex; gap:22px; font:500 15px/1 var(--ui); }
+  .bar nav a { text-decoration:none; color:#C9D1DD; padding:6px 0; border-bottom:2px solid transparent; }
+  .bar nav a:hover { color:#fff; border-bottom-color:var(--ochre); }
+  .lang { position:relative; }
+  .lang select { appearance:none; font:600 14px/1 var(--ui); color:var(--sheet); background:transparent; border:1px solid rgba(255,255,255,.35); border-radius:6px; padding:8px 30px 8px 12px; cursor:pointer; }
+  .lang select option { color:var(--ink); }
+  .lang::after { content:""; position:absolute; right:12px; top:50%; width:7px; height:7px; border-right:2px solid var(--sheet); border-bottom:2px solid var(--sheet); transform:translateY(-70%) rotate(45deg); pointer-events:none; }
+  @media (max-width:720px) { .brand { display:none; } .bar .wrap { gap:12px; } .bar nav { gap:13px; font-size:13.5px; margin-right:auto; } .lang select { padding:7px 26px 7px 9px; font-size:13px; } }
+  @media (max-width:380px) { .bar nav a[href="#keszits"] { display:none; } }
+
+  /* hero: the one loud thing */
+  .hero { position:relative; background:var(--night); color:var(--sheet); overflow:hidden; }
+  .hero::before { content:""; position:absolute; inset:0; opacity:.22; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='420' viewBox='0 0 640 420' fill='none' stroke='%23D9A21F' stroke-width='1'%3E%3Cpath d='M-20 300C80 260 140 330 250 290S420 170 520 210 660 180 680 160'/%3E%3Cpath d='M-20 330C90 290 150 360 260 320S430 200 530 240 660 210 680 190'/%3E%3Cpath d='M-20 360C100 320 160 390 270 350S440 230 540 270 660 240 680 220'/%3E%3Cpath d='M-20 120C60 90 130 150 220 110S360 30 470 70 600 60 680 30'/%3E%3Cpath d='M-20 150C70 120 140 180 230 140S370 60 480 100 610 90 680 60'/%3E%3Cpath d='M300 -20L330 120 300 200 340 300 320 440' stroke-width='2.5'/%3E%3Cpath d='M380 -20L400 90 460 130 470 260 540 440' stroke-dasharray='4 6'/%3E%3C/svg%3E");
+    background-size:640px 420px; }
+  .hero .wrap { position:relative; padding:96px 24px 88px; }
+  .hero h1 { font:700 clamp(3.2rem, 10vw, 7.5rem)/.9 var(--display); letter-spacing:-.01em; margin:0 0 28px; max-width:9ch; }
+  .hero p { font-size:clamp(1.1rem, 2.2vw, 1.35rem); line-height:1.5; max-width:34em; margin:0; color:#DCE2EA; }
+  .hero .rule { width:96px; height:6px; background:var(--ochre); margin:0 0 30px; }
+
+  /* films */
+  main { padding-bottom:24px; }
+  .city { margin-top:64px; }
+  .city-head { display:flex; align-items:baseline; gap:14px; border-bottom:2px solid var(--ink); padding-bottom:10px; margin-bottom:24px; }
+  .city-head h2 { font:700 2.4rem/1 var(--display); margin:0; }
+  .city-head span { font:15px/1 var(--ui); color:var(--muted); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:28px; }
+  .film { background:var(--sheet); border:1px solid var(--line); border-radius:4px; }
+  .player { position:relative; aspect-ratio:16/9; background:#0F1828; cursor:pointer; border-radius:4px 4px 0 0; overflow:hidden; }
+  .player.allo { aspect-ratio:9/16; max-height:620px; margin:0 auto; border-radius:0; }
   .player img { width:100%; height:100%; object-fit:cover; display:block; }
   .player iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
-  .player .play { position:absolute; inset:0; display:grid; place-items:center; }
-  .player .play span { width:64px; height:64px; border-radius:50%; background:rgba(156,61,31,.92); display:grid; place-items:center; }
-  .player .play span::after { content:""; border-left:20px solid #fff; border-top:12px solid transparent; border-bottom:12px solid transparent; margin-left:5px; }
-  .soon { position:absolute; inset:0; display:grid; place-items:center; color:#e9dfcc; font:600 15px/1 system-ui, sans-serif; letter-spacing:.08em; text-transform:uppercase; cursor:default; }
-  .meta { padding:14px 16px 16px; font-family:system-ui, sans-serif; font-size:15px; }
-  .meta strong { display:block; font-size:16px; margin-bottom:4px; }
-  .by { color:var(--muted); }
-  .by a { color:var(--accent); text-decoration:none; font-weight:600; }
-  .by a:hover { text-decoration:underline; }
-  .join { margin:64px 0; padding:32px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
-  .join h2 { margin-top:0; }
-  .prompt { font:16px/1.5 ui-monospace, Menlo, monospace; background:#efe6d6; padding:14px 16px; border-radius:8px; margin:14px 0; }
-  .buttons { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
-  .btn { display:inline-block; padding:11px 18px; border-radius:8px; background:var(--accent); color:#fff; text-decoration:none; font:600 15px/1 system-ui, sans-serif; }
-  .btn.alt { background:transparent; color:var(--accent); border:1.5px solid var(--accent); }
-  footer { padding:24px 0 48px; color:var(--muted); font:14px/1.5 system-ui, sans-serif; border-top:1px solid var(--line); }
-  footer a { color:inherit; }
+  .player .play { position:absolute; inset:0; display:grid; place-items:center; background:none; border:0; padding:0; cursor:pointer; }
+  .player .play span { width:68px; height:68px; border-radius:50%; background:var(--ochre); display:grid; place-items:center; box-shadow:0 0 0 6px rgba(217,162,31,.25); transition:transform .15s; }
+  .player:hover .play span { transform:scale(1.06); }
+  .player .play span::after { content:""; border-left:20px solid var(--ink); border-top:12px solid transparent; border-bottom:12px solid transparent; margin-left:5px; }
+  .soon { position:absolute; inset:0; display:grid; place-items:center; color:#AEB8C6; font:600 1.4rem/1 var(--display); letter-spacing:.02em; cursor:default; }
+  .meta { padding:16px 18px 18px; }
+  .meta h3 { font:700 1.45rem/1.15 var(--display); margin:0 0 6px; }
+  .meta .span { color:var(--muted); font:15px/1.4 var(--ui); }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:12px; font:15px/1.4 var(--ui); color:var(--muted); }
+  .row a { color:var(--ink); font-weight:600; text-decoration-color:var(--ochre); text-decoration-thickness:2px; text-underline-offset:3px; }
+  .switch { display:inline-flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+  .switch button { border:0; background:transparent; padding:7px 13px; font:600 14px/1 var(--ui); color:var(--muted); cursor:pointer; }
+  .switch button[aria-pressed="true"] { background:var(--ink); color:var(--sheet); }
+
+  /* join */
+  .join { margin:88px 0 0; display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:start; }
+  .join h2, .info h2 { font:700 clamp(2rem, 4.5vw, 3rem)/1 var(--display); margin:0 0 16px; }
+  .join p { margin:0 0 14px; max-width:34em; }
+  .prompt { background:var(--night); color:var(--sheet); border-left:6px solid var(--ochre); padding:22px 24px; font:italic 1.25rem/1.5 var(--text); border-radius:0 4px 4px 0; margin:0 0 20px; }
+  .buttons { display:flex; flex-wrap:wrap; gap:12px; }
+  .btn { display:inline-block; padding:13px 20px; border-radius:6px; background:var(--ink); color:var(--sheet); text-decoration:none; font:600 15px/1 var(--ui); }
+  .btn:hover { background:#24365A; }
+  .btn.alt { background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1.5px var(--ink); }
+  .btn.alt:hover { background:rgba(22,35,58,.06); }
+  @media (max-width:820px) { .join { grid-template-columns:1fr; gap:8px; } }
+
+  .info-grid { display:grid; grid-template-columns:1.4fr 1fr; gap:48px; margin:96px 0 72px; padding-top:40px; border-top:2px solid var(--ink); }
+  .info p { margin:0; max-width:36em; }
+  .info a { text-decoration-color:var(--ochre); text-decoration-thickness:2px; text-underline-offset:3px; }
+  .contact { list-style:none; margin:0; padding:0; font:17px/1.4 var(--ui); }
+  .contact li + li { margin-top:10px; }
+  .contact a { font-weight:600; }
+  @media (max-width:820px) { .info-grid { grid-template-columns:1fr; gap:40px; } }
+
+  footer { background:var(--night); color:#C9D1DD; font:15px/1.5 var(--ui); }
+  footer .wrap { padding:28px 24px 36px; display:flex; justify-content:space-between; align-items:center; gap:16px 28px; flex-wrap:wrap; }
+  footer .name { font:700 19px/1 var(--display); color:var(--sheet); }
+  footer ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px 22px; }
+  footer a { text-decoration:none; }
+  footer a:hover { color:#fff; text-decoration:underline; text-decoration-color:var(--ochre); }
 </style>
 </head>
 <body>
-<div class="topbar">
+<div class="bar">
   <div class="wrap">
-    <a class="brand" href="#">Volt egyszer egy város</a>
-    <nav><a href="#filmek">Filmek</a><a href="#csatlakozz">Készíts te is</a><a href="#rolunk">Rólunk</a><a href="#kapcsolat">Kapcsolat</a></nav>
+    <a class="brand" href="#top">Volt egyszer egy város</a>
+    <nav aria-label="Menü">
+      <a href="#filmek" data-i18n="nav_films">Filmek</a>
+      <a href="#keszits" data-i18n="nav_make">Készíts te is</a>
+      <a href="#rolunk" data-i18n="nav_about">Rólunk</a>
+      <a href="#kapcsolat" data-i18n="nav_contact">Kapcsolat</a>
+    </nav>
+    <label class="lang"><span class="sr" hidden data-i18n="lang_label">Nyelv</span>
+      <select id="lang" aria-label="Nyelv / Language">
+        <option value="hu">Magyar</option>
+        <option value="en">English</option>
+      </select>
+    </label>
   </div>
 </div>
-<header>
+
+<section class="hero" id="top">
   <div class="wrap">
+    <div class="rule" aria-hidden="true"></div>
     <h1>Volt egyszer egy város</h1>
-    <p>Rövid filmek arról, hogyan változtak a településeink évszázadokon át, házról házra.</p>
+    <p data-i18n="hero">Rövid filmek arról, hogyan épültek be a településeink az első házaktól napjainkig, régi térképek, fényképek és helytörténeti források alapján.</p>
   </div>
-</header>
+</section>
 
 <main class="wrap">
   <div id="filmek"></div>
 
-  <section class="join" id="csatlakozz">
-    <h2>Készíts te is egyet a saját településedről</h2>
-    <p>Nem kell hozzá filmes tudás. Ennyit kell mondanod az AI-odnak (Claude Code vagy ChatGPT Codex):</p>
-    <div class="prompt">A github.com/frkandris/voltegyszeregyvaros alapján készíts egy filmet Kiskunlacházáról.</div>
-    <p>Régi térképekből, fényképekből és helytörténetből 3D-ben felépíti a települést. Ha kész a film, írj az <a href="mailto:andris@voltegyszeregyvaros.com">andris@voltegyszeregyvaros.com</a> címre, és felkerülhet ide a neveddel.</p>
-    <div class="buttons">
-      <a class="btn" id="fb-link" href="#">Csatlakozz a Facebook-csoporthoz</a>
-      <a class="btn alt" href="https://github.com/frkandris/voltegyszeregyvaros">Útmutató a GitHubon</a>
+  <section class="join" id="keszits">
+    <div>
+      <h2 data-i18n="join_title">Készíts te is filmet egy településről</h2>
+      <p data-i18n="join_lead">Filmes tudás nem kell hozzá. Ennyit mondj az AI-odnak (Claude Code vagy ChatGPT Codex):</p>
+    </div>
+    <div>
+      <p class="prompt" data-i18n="prompt">A github.com/frkandris/voltegyszeregyvaros alapján készíts egy filmet Kiskunlacházáról.</p>
+      <p data-i18n-html="join_done">Ha kész a film, írj az <a href="mailto:andris@voltegyszeregyvaros.com">andris@voltegyszeregyvaros.com</a> címre, és felkerülhet ide a neveddel.</p>
+      <div class="buttons">
+        <a class="btn" href="https://www.facebook.com/groups/3123947821287075" data-i18n="btn_group">Csatlakozz a Facebook-csoporthoz</a>
+        <a class="btn alt" href="https://github.com/frkandris/voltegyszeregyvaros" data-i18n="btn_guide">Útmutató a GitHubon</a>
+      </div>
     </div>
   </section>
 
-  <section class="info" id="rolunk">
-    <h2>Rólunk</h2>
-    <p>A Volt egyszer egy város P. Tóth András ötletéből indult. A filmek régi térképekből, fényképekből és helytörténeti forrásokból mutatják meg, hogyan épült be egy település az első házaktól napjainkig. Bárki készíthet ilyet, a saját településéről vagy bármelyikről, ami érdekli.</p>
-  </section>
-
-  <section class="info" id="kapcsolat">
-    <h2>Kapcsolat</h2>
-    <p>Kérdés, kész film vagy együttműködés: <a href="mailto:andris@voltegyszeregyvaros.com">andris@voltegyszeregyvaros.com</a>. Beszélgetni a <a href="https://www.facebook.com/groups/3123947821287075">Facebook-csoportban</a> lehet.</p>
-  </section>
+  <div class="info-grid">
+    <section class="info" id="rolunk">
+      <h2 data-i18n="about_title">Rólunk</h2>
+      <p data-i18n-html="about">A Volt egyszer egy város rövid filmeket gyűjt arról, hogyan épültek be a településeink, régi térképek, fényképek és helytörténeti források alapján. <a href="https://ptothandras.com/">P. Tóth András</a> egyik nonprofit projektje.</p>
+    </section>
+    <section class="info" id="kapcsolat">
+      <h2 data-i18n="contact_title">Kapcsolat</h2>
+      <ul class="contact">
+        <li><a href="mailto:andris@voltegyszeregyvaros.com">andris@voltegyszeregyvaros.com</a></li>
+        <li><a href="https://www.facebook.com/groups/3123947821287075" data-i18n="contact_group">Facebook-csoport</a></li>
+      </ul>
+    </section>
+  </div>
 </main>
 
 <footer>
-  <div class="wrap">Volt egyszer egy város
-    <div class="socials"><a href="https://www.youtube.com/@voltegyszeregyvaros">YouTube</a><a href="https://www.tiktok.com/@voltegyszeregyvar">TikTok</a><a href="https://www.instagram.com/voltegyszeregyvaros">Instagram</a><a href="https://www.facebook.com/voltegyszeregyvaros">Facebook</a><a href="https://www.facebook.com/groups/3123947821287075">Facebook-csoport</a><a href="https://voltegyszeregyvaros.substack.com">Substack</a></div>
+  <div class="wrap">
+    <span class="name">Volt egyszer egy város</span>
+    <ul>
+      <li><a href="https://www.youtube.com/@voltegyszeregyvaros">YouTube</a></li>
+      <li><a href="https://www.tiktok.com/@voltegyszeregyvar">TikTok</a></li>
+      <li><a href="https://www.instagram.com/voltegyszeregyvaros">Instagram</a></li>
+      <li><a href="https://www.facebook.com/voltegyszeregyvaros">Facebook</a></li>
+      <li><a href="https://www.facebook.com/groups/3123947821287075" data-i18n="contact_group">Facebook-csoport</a></li>
+      <li><a href="https://voltegyszeregyvaros.substack.com">Substack</a></li>
+    </ul>
   </div>
 </footer>
 
 <script>
-const FB_GROUP = "https://www.facebook.com/groups/3123947821287075";
-if (FB_GROUP) document.getElementById("fb-link").href = FB_GROUP;
-else document.getElementById("fb-link").style.display = "none";
+const T = {
+  hu: {
+    nav_films:"Filmek", nav_make:"Készíts te is", nav_about:"Rólunk", nav_contact:"Kapcsolat",
+    hero:"Rövid filmek arról, hogyan épültek be a településeink az első házaktól napjainkig, régi térképek, fényképek és helytörténeti források alapján.",
+    join_title:"Készíts te is filmet egy településről",
+    join_lead:"Filmes tudás nem kell hozzá. Ennyit mondj az AI-odnak (Claude Code vagy ChatGPT Codex):",
+    prompt:"A github.com/frkandris/voltegyszeregyvaros alapján készíts egy filmet Kiskunlacházáról.",
+    join_done:'Ha kész a film, írj az <a href="mailto:andris@voltegyszeregyvaros.com">andris@voltegyszeregyvaros.com</a> címre, és felkerülhet ide a neveddel.',
+    btn_group:"Csatlakozz a Facebook-csoporthoz", btn_guide:"Útmutató a GitHubon",
+    about_title:"Rólunk",
+    about:'A Volt egyszer egy város rövid filmeket gyűjt arról, hogyan épültek be a településeink, régi térképek, fényképek és helytörténeti források alapján. <a href="https://ptothandras.com/">P. Tóth András</a> egyik nonprofit projektje.',
+    contact_title:"Kapcsolat", contact_group:"Facebook-csoport",
+    films:n => `${n} film`, by:"Készítette", soon:"Hamarosan", landscape:"Fekvő", portrait:"Álló", version:"Változat", play:"Lejátszás",
+    desc:"Rövid filmek arról, hogyan épültek be a településeink, régi térképek, fényképek és helytörténeti források alapján."
+  },
+  en: {
+    nav_films:"Films", nav_make:"Make one", nav_about:"About", nav_contact:"Contact",
+    hero:"Short films showing how Hungarian towns grew, from the first houses to today, built from old maps, photographs and local history.",
+    join_title:"Make a film about a town",
+    join_lead:"No film skills needed. Tell your AI (Claude Code or ChatGPT Codex):",
+    prompt:"Make a film about Kiskunlacháza based on github.com/frkandris/voltegyszeregyvaros.",
+    join_done:'When your film is ready, write to <a href="mailto:andris@voltegyszeregyvaros.com">andris@voltegyszeregyvaros.com</a> and it can appear here with your name.',
+    btn_group:"Join the Facebook group", btn_guide:"Guide on GitHub",
+    about_title:"About",
+    about:'Volt egyszer egy város (Once upon a town) collects short films showing how Hungarian towns grew, built from old maps, photographs and local history. It is one of <a href="https://ptothandras.com/">András P. Tóth</a>’s nonprofit projects.',
+    contact_title:"Contact", contact_group:"Facebook group",
+    films:n => n === 1 ? "1 film" : `${n} films`, by:"Made by", soon:"Coming soon", landscape:"Landscape", portrait:"Portrait", version:"Version", play:"Play",
+    desc:"Short films showing how Hungarian towns grew, built from old maps, photographs and local history."
+  }
+};
+
+const params = new URLSearchParams(location.search);
+let lang = params.get("lang") || localStorage.getItem("lang") || (navigator.language || "hu").slice(0, 2);
+if (!T[lang]) lang = "en";
+let FILMS = [];
 
 function el(tag, attrs = {}, ...kids) {
   const e = document.createElement(tag);
@@ -115,12 +227,14 @@ function el(tag, attrs = {}, ...kids) {
 }
 
 function player(id, cim, allo) {
+  const t = T[lang];
   const p = el("div", { class: allo ? "player allo" : "player" });
-  if (!id) { p.append(el("div", { class: "soon" }, "Hamarosan")); return p; }
-  p.append(el("img", { src: `https://i.ytimg.com/vi/${id}/${allo ? "oar2" : "hqdefault"}.jpg`, alt: cim, loading: "lazy",
-    onerror: `this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'` }));
-  p.append(el("div", { class: "play" }, el("span")));
-  p.addEventListener("click", () => {
+  if (!id) { p.append(el("div", { class: "soon" }, t.soon)); return p; }
+  const img = el("img", { src: `https://i.ytimg.com/vi/${id}/${allo ? "oar2" : "hqdefault"}.jpg`, alt: "", loading: "lazy" });
+  img.addEventListener("error", () => { img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; }, { once: true });
+  const btn = el("button", { class: "play", type: "button", "aria-label": `${t.play}: ${cim}` }, el("span"));
+  p.append(img, btn);
+  btn.addEventListener("click", () => {
     p.replaceChildren(el("iframe", {
       src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`,
       title: cim, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: ""
@@ -130,42 +244,64 @@ function player(id, cim, allo) {
 }
 
 function filmKartya(f) {
-  const valtozatok = [["Fekvő", f.youtube, false], ["Álló", f.youtube_allo, true]].filter(v => v[1]);
-  const art = el("article", { class: "film" });
-  let p = player(valtozatok[0]?.[1], f.cim, valtozatok[0]?.[2]);
-  const by = el("div", { class: "by" }, "Készítette: ");
+  const t = T[lang];
+  const cim = (lang === "en" && f.cim_en) || f.cim;
+  const valtozatok = [[t.landscape, f.youtube, false], [t.portrait, f.youtube_allo, true]].filter(v => v[1]);
+  let p = player(valtozatok[0]?.[1], cim, valtozatok[0]?.[2]);
+  const by = el("span", {}, `${t.by}: `);
   by.append(f.linkedin ? el("a", { href: f.linkedin, rel: "noopener", target: "_blank" }, f.keszito) : f.keszito);
-  const meta = el("div", { class: "meta" }, el("strong", {}, f.cim + (f.idotav ? ` (${f.idotav})` : "")), by);
+  const row = el("div", { class: "row" }, by);
   if (valtozatok.length > 1) {
-    const sw = el("div", { class: "switch", role: "group", "aria-label": "Változat" });
+    const sw = el("div", { class: "switch", role: "group", "aria-label": t.version });
     for (const [nev, id, allo] of valtozatok) {
       const b = el("button", { type: "button", "aria-pressed": String(!allo) }, nev);
       b.addEventListener("click", () => {
         for (const x of sw.children) x.setAttribute("aria-pressed", String(x === b));
-        const uj = player(id, f.cim, allo); p.replaceWith(uj); p = uj;
+        const uj = player(id, cim, allo); p.replaceWith(uj); p = uj;
       });
       sw.append(b);
     }
-    meta.append(sw);
+    row.append(sw);
   }
-  art.append(p, meta);
-  return art;
+  const meta = el("div", { class: "meta" }, el("h3", {}, cim));
+  if (f.idotav) meta.append(el("div", { class: "span" }, f.idotav));
+  meta.append(row);
+  return el("article", { class: "film" }, p, meta);
 }
 
-fetch("filmek.json").then(r => r.json()).then(({ filmek }) => {
+function renderFilms() {
   const root = document.getElementById("filmek");
-  const varosok = [...new Set(filmek.map(f => f.varos))];
-  for (const v of varosok) {
-    const fs = filmek.filter(f => f.varos === v);
-    root.append(el("h2", {}, v));
-    root.append(el("div", { class: "city-count" }, `${fs.length} film`));
+  root.replaceChildren();
+  for (const v of [...new Set(FILMS.map(f => f.varos))]) {
+    const fs = FILMS.filter(f => f.varos === v);
+    const sec = el("section", { class: "city" },
+      el("div", { class: "city-head" }, el("h2", {}, v), el("span", {}, T[lang].films(fs.length))));
     const grid = el("div", { class: "grid" });
-    for (const f of fs) {
-      grid.append(filmKartya(f));
-    }
-    root.append(grid);
+    fs.forEach(f => grid.append(filmKartya(f)));
+    sec.append(grid);
+    root.append(sec);
   }
+}
+
+function applyLang(l) {
+  lang = l;
+  const t = T[l];
+  document.documentElement.lang = l;
+  document.getElementById("lang").value = l;
+  document.querySelectorAll("[data-i18n]").forEach(e => { e.textContent = t[e.dataset.i18n]; });
+  document.querySelectorAll("[data-i18n-html]").forEach(e => { e.innerHTML = t[e.dataset.i18nHtml]; });
+  document.querySelector('meta[name="description"]').content = t.desc;
+  renderFilms();
+}
+
+document.getElementById("lang").addEventListener("change", e => {
+  localStorage.setItem("lang", e.target.value);
+  const u = new URL(location); u.searchParams.set("lang", e.target.value); history.replaceState(null, "", u);
+  applyLang(e.target.value);
 });
+
+applyLang(lang);
+fetch("filmek.json").then(r => r.json()).then(d => { FILMS = d.filmek; renderFilms(); });
 </script>
 </body>
 </html>

@@ -1,9 +1,10 @@
 {
-  "_leiras": "A voltegyszeregyvaros.com filmlistája. Új filmet Andris vesz fel, miután a készítő írt neki (andris@voltegyszeregyvaros.com). Egy városhoz több film is tartozhat. A youtube mező a fekvő, a youtube_allo az álló (Shorts) változat azonosítója (a watch?v= vagy shorts/ utáni rész); ha egyik sincs, a film 'hamarosan' kártyaként jelenik meg.",
+  "_leiras": "A voltegyszeregyvaros.com filmlistája. Új filmet Andris vesz fel, miután a készítő írt neki (andris@voltegyszeregyvaros.com). Egy városhoz több film is tartozhat. A youtube mező a fekvő, a youtube_allo az álló (Shorts) változat azonosítója (a watch?v= vagy shorts/ utáni rész); ha egyik sincs, a film 'hamarosan' kártyaként jelenik meg. A cim_en az angol cím (ha üres, a magyar jelenik meg).",
   "filmek": [
     {
       "varos": "Szentendre",
       "cim": "Szentendre a római tábortól máig",
+      "cim_en": "Szentendre from Roman fort to today",
       "idotav": "100–2026",
       "keszito": "P. Tóth András",
       "linkedin": "https://www.linkedin.com/in/ptothandras/",
@@ -14,6 +15,7 @@
     {
       "varos": "Székesfehérvár",
       "cim": "Székesfehérvár",
+      "cim_en": "Székesfehérvár",
       "idotav": "",
       "keszito": "P. Tóth András",
       "linkedin": "https://www.linkedin.com/in/ptothandras/",
