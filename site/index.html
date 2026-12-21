@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Volt egyszer egy város</title>
-<meta name="description" content="Rövid filmek arról, hogyan épültek be a településeink, régi térképek, fényképek és helytörténeti források alapján.">
-<meta property="og:title" content="Volt egyszer egy város">
-<meta property="og:description" content="Rövid filmek arról, hogyan épültek be a településeink, régi térképek, fényképek és helytörténeti források alapján.">
+<title>Volt egyszer egy város – 3D timelapse filmek magyar városokról</title>
+<meta name="description" content="3D timelapse filmek magyar városokról: így épültek be a településeink, régi térképek, fényképek és helytörténeti források alapján.">
+<meta property="og:title" content="Volt egyszer egy város – 3D timelapse filmek magyar városokról">
+<meta property="og:image" content="https://voltegyszeregyvaros.com/hero.jpg">
+<meta property="og:url" content="https://voltegyszeregyvaros.com/">
+<meta property="og:description" content="3D timelapse filmek magyar városokról: így épültek be a településeink, régi térképek, fényképek és helytörténeti források alapján.">
 <link rel="alternate" hreflang="hu" href="https://voltegyszeregyvaros.com/?lang=hu">
 <link rel="alternate" hreflang="en" href="https://voltegyszeregyvaros.com/?lang=en">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G2TTLKJHE0"></script>
@@ -44,15 +46,13 @@
   @media (max-width:720px) { .brand { display:none; } .bar .wrap { gap:12px; } .bar nav { gap:13px; font-size:13.5px; margin-right:auto; } .lang select { padding:7px 26px 7px 9px; font-size:13px; } }
   @media (max-width:380px) { .bar nav a[href="#keszits"] { display:none; } }
 
-  /* hero: the one loud thing */
-  .hero { position:relative; background:var(--night); color:var(--sheet); overflow:hidden; }
-  .hero::before { content:""; position:absolute; inset:0; opacity:.22; pointer-events:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='420' viewBox='0 0 640 420' fill='none' stroke='%23D9A21F' stroke-width='1'%3E%3Cpath d='M-20 300C80 260 140 330 250 290S420 170 520 210 660 180 680 160'/%3E%3Cpath d='M-20 330C90 290 150 360 260 320S430 200 530 240 660 210 680 190'/%3E%3Cpath d='M-20 360C100 320 160 390 270 350S440 230 540 270 660 240 680 220'/%3E%3Cpath d='M-20 120C60 90 130 150 220 110S360 30 470 70 600 60 680 30'/%3E%3Cpath d='M-20 150C70 120 140 180 230 140S370 60 480 100 610 90 680 60'/%3E%3Cpath d='M300 -20L330 120 300 200 340 300 320 440' stroke-width='2.5'/%3E%3Cpath d='M380 -20L400 90 460 130 470 260 540 440' stroke-dasharray='4 6'/%3E%3C/svg%3E");
-    background-size:640px 420px; }
-  .hero .wrap { position:relative; padding:96px 24px 88px; }
-  .hero h1 { font:700 clamp(3.2rem, 10vw, 7.5rem)/.9 var(--display); letter-spacing:-.01em; margin:0 0 28px; max-width:9ch; }
-  .hero p { font-size:clamp(1.1rem, 2.2vw, 1.35rem); line-height:1.5; max-width:34em; margin:0; color:#DCE2EA; }
-  .hero .rule { width:96px; height:6px; background:var(--ochre); margin:0 0 30px; }
+  /* hero: a real frame from the Szentendre film */
+  .hero { background:var(--night) url("hero.jpg") center 40%/cover no-repeat; color:var(--sheet); }
+  .hero .shade { background:linear-gradient(90deg, rgba(15,24,40,.88) 0%, rgba(15,24,40,.68) 45%, rgba(15,24,40,.12) 100%); }
+  .hero .wrap { padding-top:88px; padding-bottom:88px; }
+  .hero h1 { font:700 clamp(2.1rem, 4.6vw, 3.25rem)/1.05 var(--display); margin:0 0 14px; }
+  .hero p { font-size:clamp(1.05rem, 1.8vw, 1.2rem); line-height:1.5; max-width:31em; margin:0; }
+  @media (max-width:720px) { .hero .wrap { padding-top:56px; padding-bottom:56px; } .hero .shade { background:rgba(15,24,40,.72); } }
 
   /* films */
   main { padding-bottom:24px; }
@@ -60,7 +60,7 @@
   .city-head { display:flex; align-items:baseline; gap:14px; border-bottom:2px solid var(--ink); padding-bottom:10px; margin-bottom:24px; }
   .city-head h2 { font:700 2.4rem/1 var(--display); margin:0; }
   .city-head span { font:15px/1 var(--ui); color:var(--muted); }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:28px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap:28px; }
   .film { background:var(--sheet); border:1px solid var(--line); border-radius:4px; }
   .player { position:relative; aspect-ratio:16/9; background:#0F1828; cursor:pointer; border-radius:4px 4px 0 0; overflow:hidden; }
   .player.allo { aspect-ratio:9/16; max-height:620px; margin:0 auto; border-radius:0; }
@@ -83,7 +83,8 @@
   /* join */
   .join { margin:88px 0 0; display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:start; }
   .join h2, .info h2 { font:700 clamp(2rem, 4.5vw, 3rem)/1 var(--display); margin:0 0 16px; }
-  .join p { margin:0 0 14px; max-width:34em; }
+  .join > div { min-width:0; }
+  .join p { margin:0 0 14px; max-width:34em; overflow-wrap:anywhere; }
   .prompt { background:var(--night); color:var(--sheet); border-left:6px solid var(--ochre); padding:22px 24px; font:italic 1.25rem/1.5 var(--text); border-radius:0 4px 4px 0; margin:0 0 20px; }
   .buttons { display:flex; flex-wrap:wrap; gap:12px; }
   .btn { display:inline-block; padding:13px 20px; border-radius:6px; background:var(--ink); color:var(--sheet); text-decoration:none; font:600 15px/1 var(--ui); }
@@ -127,13 +128,12 @@
   </div>
 </div>
 
-<section class="hero" id="top">
+<section class="hero" id="top"><div class="shade">
   <div class="wrap">
-    <div class="rule" aria-hidden="true"></div>
     <h1>Volt egyszer egy város</h1>
-    <p data-i18n="hero">Rövid filmek arról, hogyan épültek be a településeink az első házaktól napjainkig, régi térképek, fényképek és helytörténeti források alapján.</p>
+    <p data-i18n="hero">3D timelapse filmek arról, hogyan épültek be a településeink az első házaktól napjainkig, régi térképek, fényképek és helytörténeti források alapján.</p>
   </div>
-</section>
+</div></section>
 
 <main class="wrap">
   <div id="filmek"></div>
@@ -156,7 +156,7 @@
   <div class="info-grid">
     <section class="info" id="rolunk">
       <h2 data-i18n="about_title">Rólunk</h2>
-      <p data-i18n-html="about">A Volt egyszer egy város rövid filmeket gyűjt arról, hogyan épültek be a településeink, régi térképek, fényképek és helytörténeti források alapján. <a href="https://ptothandras.com/">P. Tóth András</a> egyik nonprofit projektje.</p>
+      <p data-i18n-html="about">A Volt egyszer egy város 3D timelapse filmeket gyűjt arról, hogyan épültek be a településeink, régi térképek, fényképek és helytörténeti források alapján. <a href="https://ptothandras.com/">P. Tóth András</a> egyik nonprofit projektje.</p>
     </section>
     <section class="info" id="kapcsolat">
       <h2 data-i18n="contact_title">Kapcsolat</h2>
@@ -185,32 +185,34 @@
 <script>
 const T = {
   hu: {
+    title:"Volt egyszer egy város – 3D timelapse filmek magyar városokról",
     nav_films:"Filmek", nav_make:"Készíts te is", nav_about:"Rólunk", nav_contact:"Kapcsolat",
-    hero:"Rövid filmek arról, hogyan épültek be a településeink az első házaktól napjainkig, régi térképek, fényképek és helytörténeti források alapján.",
+    hero:"3D timelapse filmek arról, hogyan épültek be a településeink az első házaktól napjainkig, régi térképek, fényképek és helytörténeti források alapján.",
     join_title:"Készíts te is filmet egy településről",
     join_lead:"Filmes tudás nem kell hozzá. Ennyit mondj az AI-odnak (Claude Code vagy ChatGPT Codex):",
     prompt:"A github.com/frkandris/voltegyszeregyvaros alapján készíts egy filmet Kiskunlacházáról.",
     join_done:'Ha kész a film, írj az <a href="mailto:andris@voltegyszeregyvaros.com">andris@voltegyszeregyvaros.com</a> címre, és felkerülhet ide a neveddel.',
     btn_group:"Csatlakozz a Facebook-csoporthoz", btn_guide:"Útmutató a GitHubon",
     about_title:"Rólunk",
-    about:'A Volt egyszer egy város rövid filmeket gyűjt arról, hogyan épültek be a településeink, régi térképek, fényképek és helytörténeti források alapján. <a href="https://ptothandras.com/">P. Tóth András</a> egyik nonprofit projektje.',
+    about:'A Volt egyszer egy város 3D timelapse filmeket gyűjt arról, hogyan épültek be a településeink, régi térképek, fényképek és helytörténeti források alapján. <a href="https://ptothandras.com/">P. Tóth András</a> egyik nonprofit projektje.',
     contact_title:"Kapcsolat", contact_group:"Facebook-csoport",
     films:n => `${n} film`, by:"Készítette", soon:"Hamarosan", landscape:"Fekvő", portrait:"Álló", version:"Változat", play:"Lejátszás",
-    desc:"Rövid filmek arról, hogyan épültek be a településeink, régi térképek, fényképek és helytörténeti források alapján."
+    desc:"3D timelapse filmek magyar városokról: így épültek be a településeink, régi térképek, fényképek és helytörténeti források alapján."
   },
   en: {
+    title:"Volt egyszer egy város – 3D city timelapse films of Hungarian towns",
     nav_films:"Films", nav_make:"Make one", nav_about:"About", nav_contact:"Contact",
-    hero:"Short films showing how Hungarian towns grew, from the first houses to today, built from old maps, photographs and local history.",
+    hero:"3D city timelapse films showing how Hungarian towns grew, from the first houses to today, built from old maps, photographs and local history.",
     join_title:"Make a film about a town",
     join_lead:"No film skills needed. Tell your AI (Claude Code or ChatGPT Codex):",
     prompt:"Make a film about Kiskunlacháza based on github.com/frkandris/voltegyszeregyvaros.",
     join_done:'When your film is ready, write to <a href="mailto:andris@voltegyszeregyvaros.com">andris@voltegyszeregyvaros.com</a> and it can appear here with your name.',
     btn_group:"Join the Facebook group", btn_guide:"Guide on GitHub",
     about_title:"About",
-    about:'Volt egyszer egy város (Once upon a town) collects short films showing how Hungarian towns grew, built from old maps, photographs and local history. It is one of <a href="https://ptothandras.com/">András P. Tóth</a>’s nonprofit projects.',
+    about:'Volt egyszer egy város (Once upon a town) collects 3D city timelapse films showing how Hungarian towns grew, built from old maps, photographs and local history. It is one of <a href="https://ptothandras.com/">András P. Tóth</a>’s nonprofit projects.',
     contact_title:"Contact", contact_group:"Facebook group",
     films:n => n === 1 ? "1 film" : `${n} films`, by:"Made by", soon:"Coming soon", landscape:"Landscape", portrait:"Portrait", version:"Version", play:"Play",
-    desc:"Short films showing how Hungarian towns grew, built from old maps, photographs and local history."
+    desc:"3D city timelapse films: watch Hungarian towns and their landscape grow, built from old maps, photographs and local history."
   }
 };
 
@@ -287,6 +289,7 @@ function applyLang(l) {
   lang = l;
   const t = T[l];
   document.documentElement.lang = l;
+  document.title = t.title;
   document.getElementById("lang").value = l;
   document.querySelectorAll("[data-i18n]").forEach(e => { e.textContent = t[e.dataset.i18n]; });
   document.querySelectorAll("[data-i18n-html]").forEach(e => { e.innerHTML = t[e.dataset.i18nHtml]; });
@@ -301,7 +304,11 @@ document.getElementById("lang").addEventListener("change", e => {
 });
 
 applyLang(lang);
-fetch("filmek.json").then(r => r.json()).then(d => { FILMS = d.filmek; renderFilms(); });
+fetch("filmek.json").then(r => r.json()).then(d => { 
+  FILMS = d.filmek; renderFilms();
+  // a filmek utólag töltődnek be, ezért a közvetlen #linket itt kell újra megcélozni
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+});
 </script>
 </body>
 </html>
