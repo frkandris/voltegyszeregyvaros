@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volt egyszer egy város</title>
+<meta name="description" content="Filmek arról, hogyan nőttek fel a városaink. Készíts te is egyet a saját településedről.">
+<meta property="og:title" content="Volt egyszer egy város">
+<meta property="og:description" content="Filmek arról, hogyan nőttek fel a városaink. Készíts te is egyet a saját településedről.">
+<style>
+  :root { --bg:#f6f1e7; --ink:#1f1b16; --muted:#6b6257; --accent:#9c3d1f; --card:#fffdf8; --line:#e2d9c8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 Georgia, "Times New Roman", serif; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  header { padding:64px 0 32px; border-bottom:1px solid var(--line); }
+  h1 { font-size:clamp(2.2rem,6vw,3.8rem); line-height:1.05; margin:0 0 14px; letter-spacing:-.01em; }
+  header p { font-size:1.2rem; color:var(--muted); max-width:640px; margin:0; }
+  h2 { font-size:1.6rem; margin:48px 0 6px; }
+  .city-count { color:var(--muted); font:14px/1 system-ui, sans-serif; margin-bottom:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:20px; }
+  .film { background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .player { position:relative; aspect-ratio:16/9; background:#2a241d; cursor:pointer; }
+  .player img { width:100%; height:100%; object-fit:cover; display:block; }
+  .player iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .player .play { position:absolute; inset:0; display:grid; place-items:center; }
+  .player .play span { width:64px; height:64px; border-radius:50%; background:rgba(156,61,31,.92); display:grid; place-items:center; }
+  .player .play span::after { content:""; border-left:20px solid #fff; border-top:12px solid transparent; border-bottom:12px solid transparent; margin-left:5px; }
+  .soon { position:absolute; inset:0; display:grid; place-items:center; color:#e9dfcc; font:600 15px/1 system-ui, sans-serif; letter-spacing:.08em; text-transform:uppercase; cursor:default; }
+  .meta { padding:14px 16px 16px; font-family:system-ui, sans-serif; font-size:15px; }
+  .meta strong { display:block; font-size:16px; margin-bottom:4px; }
+  .by { color:var(--muted); }
+  .by a { color:var(--accent); text-decoration:none; font-weight:600; }
+  .by a:hover { text-decoration:underline; }
+  .join { margin:64px 0; padding:32px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+  .join h2 { margin-top:0; }
+  .prompt { font:16px/1.5 ui-monospace, Menlo, monospace; background:#efe6d6; padding:14px 16px; border-radius:8px; margin:14px 0; }
+  .buttons { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+  .btn { display:inline-block; padding:11px 18px; border-radius:8px; background:var(--accent); color:#fff; text-decoration:none; font:600 15px/1 system-ui, sans-serif; }
+  .btn.alt { background:transparent; color:var(--accent); border:1.5px solid var(--accent); }
+  footer { padding:24px 0 48px; color:var(--muted); font:14px/1.5 system-ui, sans-serif; border-top:1px solid var(--line); }
+  footer a { color:inherit; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Volt egyszer egy város</h1>
+    <p>Rövid filmek arról, hogyan nőttek fel a településeink, házról házra, évszázadról évszázadra. Mindegyiket valaki a saját városáról készítette.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="filmek"></div>
+
+  <section class="join" id="csatlakozz">
+    <h2>Készíts te is egyet a saját településedről</h2>
+    <p>Nem kell hozzá filmes tudás. Ennyit kell mondanod az AI-odnak:</p>
+    <div class="prompt">A github.com/frkandris/voltegyszeregyvaros repó alapján készíts egy filmet Kiskunlacházáról.</div>
+    <p>Az AI régi térképeket, fényképeket és helytörténeti szövegeket gyűjt, 3D-ben felépíti a települést, és minden változatot megmutat, amíg el nem készül a film. Ha kész, küldd el nekünk, és felkerül ide a neveddel.</p>
+    <div class="buttons">
+      <a class="btn" id="fb-link" href="#">Csatlakozz a Facebook-csoporthoz</a>
+      <a class="btn alt" href="https://github.com/frkandris/voltegyszeregyvaros">A repó a GitHubon</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Volt egyszer egy város · <a href="https://www.youtube.com/channel/UCrpLNeOkUIezUJYExCu4i9g">YouTube</a> · <a href="https://www.facebook.com/voltegyszeregyvaros">Facebook</a> · <a href="https://voltegyszeregyvaros.substack.com">Substack</a></div>
+</footer>
+
+<script>
+const FB_GROUP = ""; // a Facebook-csoport URL-je, ha elkészült
+if (FB_GROUP) document.getElementById("fb-link").href = FB_GROUP;
+else document.getElementById("fb-link").style.display = "none";
+
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  for (const k of kids) e.append(k);
+  return e;
+}
+
+function player(f) {
+  const p = el("div", { class: "player" });
+  if (!f.youtube) { p.append(el("div", { class: "soon" }, "Hamarosan")); return p; }
+  p.append(el("img", { src: `https://i.ytimg.com/vi/${f.youtube}/hqdefault.jpg`, alt: f.cim, loading: "lazy" }));
+  p.append(el("div", { class: "play" }, el("span")));
+  p.addEventListener("click", () => {
+    p.replaceChildren(el("iframe", {
+      src: `https://www.youtube-nocookie.com/embed/${f.youtube}?autoplay=1&rel=0`,
+      title: f.cim, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: ""
+    }));
+  }, { once: true });
+  return p;
+}
+
+fetch("filmek.json").then(r => r.json()).then(({ filmek }) => {
+  const root = document.getElementById("filmek");
+  const varosok = [...new Set(filmek.map(f => f.varos))];
+  for (const v of varosok) {
+    const fs = filmek.filter(f => f.varos === v);
+    root.append(el("h2", {}, v));
+    root.append(el("div", { class: "city-count" }, `${fs.length} film`));
+    const grid = el("div", { class: "grid" });
+    for (const f of fs) {
+      const by = el("div", { class: "by" }, "Készítette: ");
+      by.append(f.linkedin ? el("a", { href: f.linkedin, rel: "noopener", target: "_blank" }, f.keszito) : f.keszito);
+      grid.append(el("article", { class: "film" }, player(f),
+        el("div", { class: "meta" }, el("strong", {}, f.cim + (f.idotav ? ` (${f.idotav})` : "")), by)));
+    }
+    root.append(grid);
+  }
+});
+</script>
+</body>
+</html>
