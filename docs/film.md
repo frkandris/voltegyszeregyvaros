@@ -1,6 +1,6 @@
 # A forráskódtól az MP4-ig
 
-Ezeket a lépéseket az AI végzi a repó gyökeréből. Az olvasónak a város nevét kell megadnia és a filmre reagálnia. A példák macOS vagy Linux parancsai. Windows alatt külön ellenőrizd az elérhető Bash, Python, böngésző és Blender környezetet.
+Ezeket a lépéseket az AI végzi a projekt gyökeréből. Az olvasónak a város nevét kell megadnia és a filmre reagálnia. A példák macOS vagy Linux parancsai. Windows alatt külön ellenőrizd az elérhető Bash, Python, böngésző és Blender környezetet.
 
 ## 1. Előkészítés
 

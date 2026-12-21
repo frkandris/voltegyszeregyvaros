@@ -5,7 +5,7 @@ kinövő, kontyolt tetős házak, enyhe mélységélesség, kiemelt épületnél
 kamera. A feliratok külön, átlátszó Overlay-jelenetben renderelődnek, hogy a
 mélységélesség ne mossa el őket; a kettőt a scripts/compose.py fűzi össze.
 
-Használat (a repó gyökeréből):
+Használat (a projekt gyökeréből):
   blender -b --python-exit-code 1 -P blender/build_scene.py -- data/budapest/scene.json \
       [--out out/budapest] [--scale 50] [--samples 32] [--frames 1,120,300] [--step 1] \
       [--frames-dir DIR] [--no-render]
@@ -130,7 +130,7 @@ def reset_scene() -> bpy.types.Scene:
 
 def embed_runtime(scenes: list[bpy.types.Scene], timeline_dict: dict) -> None:
     """A runtime.py-t és a szükséges citylapse-modulokat a .blend-be ágyazza, majd
-    lefuttatja; a forgatókönyv a jelenetek tulajdonságába kerül. Így a mentett fájl a repó
+    lefuttatja; a forgatókönyv a jelenetek tulajdonságába kerül. Így a mentett fájl a projekt
     nélkül is frissíti a feliratokat (abszolút útvonal nem kerül bele)."""
     for scene in scenes:
         scene[names.TIMELINE_PROP] = json.dumps(timeline_dict, ensure_ascii=False)

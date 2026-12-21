@@ -2,7 +2,7 @@
 rajzolja kockánként (nem valós időben: minden kocka pontosan a terv kockája), az ffmpeg kódolja.
 Csak a filmkép és a feliratai (a néző `kep` módja). A videó hossza a tervé.
 
-Futtatás (repó gyökeréből):
+Futtatás (a projekt gyökeréből):
     uv run python tools/vazlat_video.py out/vazlat/a.html out/vazlat/film-1.mp4
     uv run python tools/vazlat_video.py out/vazlat/a.html out/vazlat/reszlet.mp4 --szakasz 60 75
 """

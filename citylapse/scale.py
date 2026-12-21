@@ -8,7 +8,7 @@ iskolái, könyvtára, postája, rendelője 1690–1713-ban álltak. A régi (17
 könyvtár) a mai intézmények és üzletek.
 
 **Ez becslés, nem történeti adat:** a régi térképekből (katonai felmérések) épületenkénti adat
-nincs a repóban. A szabály városfüggetlen: az OSM `building=*` fajtája és a lábnyom mérete
+nincs a projektben. A szabály városfüggetlen: az OSM `building=*` fajtája és a lábnyom mérete
 (alapterület és a konvex burok területe, ez utóbbi az udvaros U/L tömböt is megfogja) adja a
 legkorábbi hihető évet. Kivétel minden nem becsült évű ház (forrásolt `year_overrides`, OSM
 `start_date`, lakótelep-ütem), a templom (`style.is_church`) és a konfig műemléke

@@ -140,7 +140,7 @@ def load_landcover(meta: dict, scene_dir: Path) -> Landcover | None:
     def load(name):
         img = bpy.data.images.load(str(scene_dir / name))
         img.alpha_mode = "CHANNEL_PACKED"  # az alfa adat (fasűrűség, évkód), nem átlátszóság
-        img.pack()  # a .blend a repó nélkül is hordozható maradjon
+        img.pack()  # a .blend a projekt nélkül is hordozható maradjon
         return img
 
     def optional(key):

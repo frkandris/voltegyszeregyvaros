@@ -2,7 +2,7 @@
 
 Film arról, hogyan nőtt fel a településed. Ennyit mondj az AI-odnak:
 
-> A github.com/frkandris/voltegyszeregyvaros repó alapján készíts egy filmet Kiskunlacházáról.
+> A github.com/frkandris/voltegyszeregyvaros alapján készíts egy filmet Kiskunlacházáról.
 
 - **Milyen AI?** Claude Code vagy ChatGPT Codex: ezek tudnak a gépeden fájlokkal dolgozni, parancsot futtatni és weben kutatni. Sima csevegőablakban nem megy.
 - **Mit csinál?** Régi térképekből, fényképekből és helytörténetből 3D-ben felépíti a települést, és a böngészőben megmutatja a változatokat.
@@ -19,7 +19,7 @@ Film arról, hogyan nőtt fel a településed. Ennyit mondj az AI-odnak:
 - Three.js-előnézet minden változatból
 - iterációnéző: egy egyszerű oldal, ahol a változatok egymás alatt láthatók
 
-## Mi van a repóban?
+## Mi van itt?
 
 Minden városnak egy mappája van, mindig ugyanazzal a szerkezettel, mint egy Rails-projektben:
 

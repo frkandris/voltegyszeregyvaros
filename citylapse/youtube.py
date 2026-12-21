@@ -102,7 +102,7 @@ def _fold(text: str) -> str:
 
 
 def other_city_names(cfg: dict) -> set[str]:
-    """A repó többi városának neve (config/*.json és archive/config/*.json `title`-je és fájlneve,
+    """A többi város neve (config/*.json és archive/config/*.json `title`-je és fájlneve,
     a változatjelölés nélkül) ékezet nélkül, a `cfg` saját városa nélkül: ezek nem kerülhetnek a
     kiadási szövegbe (Szfv k16, #562)."""
     import json

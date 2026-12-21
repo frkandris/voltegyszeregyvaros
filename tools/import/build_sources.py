@@ -1,9 +1,9 @@
 # ruff: noqa: E501
-"""A három régi városmappa forráslistáinak (sources.csv) összeállítása a fő repó kutatási anyagaiból.
+"""A három régi városmappa forráslistáinak (sources.csv) összeállítása a fő projekt kutatási anyagaiból.
 
 Csak hivatkozásokat gyűjt (cím, link, kiadó, licenc, felhasználás); képet, térképfájlt, PDF-et nem másol.
 Használat:
-    python3 tools/import/build_sources.py --src /út/a/fő/repóhoz --dst cities
+    python3 tools/import/build_sources.py --src /út/a/fő/projekthez --dst cities
 """
 
 from __future__ import annotations

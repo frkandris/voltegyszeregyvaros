@@ -7,7 +7,7 @@ fotók. Kimenet: egyetlen önálló HTML (internet és szerver nélkül, dupla k
 three.js a tools/vendor-ból beágyazva). A kamera, az év és minden áttetszőség a terv saját
 függvényeiből, kockánként kész számként kerül bele (citylapse/vazlat.py).
 
-Futtatás a repó gyökeréből
+Futtatás a projekt gyökeréből
     uv run python tools/vazlat.py data/budapest/scene.json out/budapest/v01.html
 """
 

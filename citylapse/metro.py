@@ -265,7 +265,7 @@ class MetroYearModel:
 
 
 def input_paths(mcfg: dict, root: Path = Path(".")) -> dict[str, Path]:
-    """A `proxy_years.metro` által olvasott fájlok (útvonalak a repó gyökeréhez képest): a
+    """A `proxy_years.metro` által olvasott fájlok (útvonalak a projekt gyökeréhez képest): a
     from_config ezeket olvassa, a prepare cache-e ezekkel kulcsol (#450 Codex P1). A `ghsl`
     hiányozhat (akkor nincs rács), ezért a nem létező is szerepel."""
     out = {"settlements": root / mcfg["settlements"]}
@@ -278,7 +278,7 @@ def input_paths(mcfg: dict, root: Path = Path(".")) -> dict[str, Path]:
 
 def from_config(mcfg: dict, proj: LocalProjection, bounds: tuple[float, float, float, float],
                 root: Path = Path(".")) -> MetroYearModel:
-    """A `proxy_years.metro` konfigból (útvonalak a repó gyökeréhez képest; input_paths)."""
+    """A `proxy_years.metro` konfigból (útvonalak a projekt gyökeréhez képest; input_paths)."""
     paths = input_paths(mcfg, root)
     grid_path = paths.get("ghsl")
     grid = EpochGrid.load(grid_path) if grid_path and grid_path.exists() else None

@@ -9,7 +9,7 @@ talp és a lejtő esése). A ház többi mezője (magasság, lábazat) mindig a 
 
 Érvénytelenítés: a fájlnévben és a fájlban is a teljes kulcs; ha bármi nem egyezik, a fájl
 sérült vagy nem olvasható, a hívó mindent újraszámol és újraírja (`load` → None).
-Kikapcsolás: CITYLAPSE_SEAT_CACHE=0. Hely: CITYLAPSE_CACHE_DIR, alapból <repó>/.cache/citylapse.
+Kikapcsolás: CITYLAPSE_SEAT_CACHE=0. Hely: CITYLAPSE_CACHE_DIR, alapból <projekt>/.cache/citylapse.
 """
 
 import gzip

@@ -17,4 +17,4 @@
 
 **A filmterv formátuma.** A Szentendre-film még a régi, nagy konfigurációs fájllal készült (hozzá tartozó beállítások: kamera, felirat, hang, jelenetenkénti finomhangolás). Ezt nem írtuk át a [budapesti minta](../budapest/film.json) `film.json` formátumára, ezért itt nincs `film.json`; a fejezetlista a `story/plan.md`-ben olvasható.
 
-A film képei nem kerültek a repóba. A térképeket, fényképeket és a szövegeket a `sources.csv` csak megnevezi, a szerzők és a gyűjtemények oldalán lehet megnyitni.
+A film képei nem kerültek ide. A térképeket, fényképeket és a szövegeket a `sources.csv` csak megnevezi, a szerzők és a gyűjtemények oldalán lehet megnyitni.

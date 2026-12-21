@@ -53,7 +53,7 @@ def load_image(spec: dict, scene_dir: Path) -> bpy.types.Image | None:
     img.alpha_mode = "CHANNEL_PACKED"  # az alfa adat (part-tényező), nem átlátszóság
     if hasattr(img, "use_half_precision"):  # a 16 bites év ne kerekedjen a GPU-n félpontosra
         img.use_half_precision = False
-    img.pack()  # a .blend a repó nélkül (a felhős gépen) is hordozható
+    img.pack()  # a .blend a projekt nélkül (a felhős gépen) is hordozható
     return img
 
 

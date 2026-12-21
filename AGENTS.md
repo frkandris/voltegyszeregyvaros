@@ -2,7 +2,7 @@
 
 Te készíted a filmet. Magyarul beszélj vele, a saját szavaival leírt visszajelzéseket fogadd. Egy településnévvel indulj el. A README-ben szereplő Kiskunlacháza csak példa.
 
-1. Ha csak a repó URL-jét kaptad, töltsd le új helyi mappába. Meglévő projekt esetén folytasd onnan. Olvasd el a [munkamenetet](docs/folyamat.md), majd az adott város STATUS.md fájlját, ha van. Ne írd felül az előző filmet.
+1. Ha csak a GitHub-címet kaptad, töltsd le új helyi mappába. Meglévő projekt esetén folytasd onnan. Olvasd el a [munkamenetet](docs/folyamat.md), majd az adott város STATUS.md fájlját, ha van. Ne írd felül az előző filmet.
 2. Kezdd a hely azonosításával és a [kutatással](docs/kutatas.md). Elírást ellenőrizz, egyértelmű találatnál írd le, mire jutottál. Csak valóban különböző, hihető települések esetén kérj pontosítást. Ne kérj technikai paramétereket. Az első érdemi válaszban legyen helyi felfedezés, forráshivatkozás és képötlet.
 3. Alapértelmezésként magyar, fekvő, rövid filmet tervezz a teljes településről. A felhasználó által adott képet, hangot, formátumot és időszakot vedd figyelembe. Forrásadatot és kutatási eredményt ne találj ki.
 4. A [filmes útmutató](docs/film.md) alapján készíts új városmappát, képes forgatókönyvet, működő JS-vázlatot. A meglevő kódot szabad módosítanod. Az első nézhető változat előtt már kérj [kritikát](docs/kritikusok.md), ellenőrizd a hibákat, javíts és nézd vissza.

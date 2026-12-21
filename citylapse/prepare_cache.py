@@ -23,7 +23,7 @@ seat_cache.merge_save-ben): a második a zár után már a kész fájlt olvassa.
 legutóbbi KEEP_PER_STEP bejegyzés marad; a lockfájlok nem törlődnek.
 
 Kikapcsolás: CITYLAPSE_PREPARE_CACHE=0 vagy `prepare_scene.py --no-cache`. Hely:
-CITYLAPSE_CACHE_DIR, alapból <repó>/.cache/citylapse (a seat_cache-sel közös gyökér).
+CITYLAPSE_CACHE_DIR, alapból <projekt>/.cache/citylapse (a seat_cache-sel közös gyökér).
 """
 
 import hashlib

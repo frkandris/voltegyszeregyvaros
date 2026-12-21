@@ -17,4 +17,4 @@
 
 **A filmterv formátuma.** A filmterv a régi, nagy konfigurációs formátumban készült (kamera, felirat, hang, jelenetenkénti finomhangolás). Nem írtuk át a [budapesti minta](../budapest/film.json) `film.json` formátumára, ezért itt nincs `film.json`; a fejezetlista a `story/plan.md`-ben olvasható.
 
-A térképeket, fényképeket és PDF-eket a repó nem tartalmazza. A `sources.csv` csak megnevezi őket és a gyűjtemény oldalára mutat.
+A térképeket, fényképeket és PDF-eket ez a projekt nem tartalmazza. A `sources.csv` csak megnevezi őket és a gyűjtemény oldalára mutat.

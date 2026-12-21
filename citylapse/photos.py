@@ -221,7 +221,7 @@ def resolve_caption_photos(captions: list[dict], lookup) -> tuple[list[dict], li
 
 
 def credits_markdown(captions: list[dict]) -> str:
-    """A videó leírásába és a repóba: mű, szerző, licenc (URL-lel), forrásoldal."""
+    """A videó leírásába és a projektbe: mű, szerző, licenc (URL-lel), forrásoldal."""
     lines = ["# Fotók forrása", ""]
     for cap in captions:
         if p := cap.get("photo"):

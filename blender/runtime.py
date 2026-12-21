@@ -4,7 +4,7 @@ feliratok láthatósága).
 A build_scene.py ezt a fájlt és a szükséges citylapse-modulokat (a lista:
 blender_contract.EMBEDDED_MODULES) szöveg-adatblokkként a .blend-be ágyazza; ez a fájl
 `use_module=True`,
-így a mentett jelenet újranyitva is frissül, a repó nélkül, más gépen is — ha a Blender
+így a mentett jelenet újranyitva is frissül, a projekt nélkül, más gépen is — ha a Blender
 engedi a beágyazott szkriptek futtatását (a figyelmeztető sávban „Allow Execution”,
 vagy `blender -y`). A modulok `citylapse_embedded` csomagnéven töltődnek be, hogy ne
 ütközzenek egy esetleg importálható `citylapse` csomaggal.
