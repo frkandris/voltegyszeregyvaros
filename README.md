@@ -32,7 +32,7 @@ cities/<város>/
   reviews/         visszajelzések
 ```
 
-Példák: [Szentendre](cities/szentendre/), [Székesfehérvár](cities/szekesfehervar/), [Sydney](cities/sydney/), [Budapest](cities/budapest/) (technikai minta).
+Példák: [Szentendre](cities/szentendre/), [Székesfehérvár](cities/szekesfehervar/) és [Sydney](cities/sydney/).
 
 | Hol? | Mi van ott? |
 |---|---|
