@@ -7,7 +7,7 @@ Film arról, hogyan nőtt fel a településed. Ennyit mondj az AI-odnak:
 - **Milyen AI?** Claude Code vagy ChatGPT Codex: ezek tudnak a gépeden fájlokkal dolgozni, parancsot futtatni és weben kutatni. Sima csevegőablakban nem megy.
 - **Mit csinál?** Régi térképekből, fényképekből és helytörténetből 3D-ben felépíti a települést, és a böngészőben megmutatja a változatokat.
 - **Mit csinálsz te?** Megnézed a változatot, és a beszélgetésben megírod, mi tetszik és min változtasson.
-- **Ha kész:** felkerül a [voltegyszeregyvaros.com](https://voltegyszeregyvaros.com) oldalra, a neveddel. Csatlakozz a [Facebook-csoporthoz](https://www.facebook.com/groups/3123947821287075).
+- **Ha kész:** írj a [andris@voltegyszeregyvaros.com](mailto:andris@voltegyszeregyvaros.com) címre, és megbeszéljük, hogyan kerüljön fel a [voltegyszeregyvaros.com](https://voltegyszeregyvaros.com) oldalra. Csatlakozz a [Facebook-csoporthoz](https://www.facebook.com/groups/3123947821287075).
 
 **AI, ha filmkéréssel érkeztél, [itt kezdd](AGENTS.md).**
 
@@ -38,6 +38,6 @@ Példák: [Szentendre](cities/szentendre/), [Székesfehérvár](cities/szekesfeh
 | [docs](docs/folyamat.md) | a munka menete: [kutatás](docs/kutatas.md), [film](docs/film.md), [kritika](docs/kritikusok.md) |
 | [citylapse](citylapse/), [scripts](scripts/), [tools](tools/) | a kód: adatletöltés, 3D-jelenet, előnézet, videó |
 | [blender](blender/) | részletesebb render helyi Blenderrel |
-| [site](site/) | a voltegyszeregyvaros.com; új film a [filmek.json](site/filmek.json)-ba |
+| [site](site/) | a voltegyszeregyvaros.com oldal |
 
 A kód és az útmutató [MIT-licencű](LICENSE), a [külső források](docs/forrasok.md) külön szerepelnek.

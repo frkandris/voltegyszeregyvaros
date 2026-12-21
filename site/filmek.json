@@ -1,5 +1,5 @@
 {
-  "_leiras": "A voltegyszeregyvaros.com filmlistája. Új film: egy új elem a 'filmek' tömbbe (pull request). Egy városhoz több film is tartozhat. A youtube mező a videó azonosítója (a watch?v= utáni rész); ha még nincs, a film 'hamarosan' kártyaként jelenik meg.",
+  "_leiras": "A voltegyszeregyvaros.com filmlistája. Új filmet Andris vesz fel, miután a készítő írt neki (andris@voltegyszeregyvaros.com). Egy városhoz több film is tartozhat. A youtube mező a videó azonosítója (a watch?v= utáni rész); ha még nincs, a film 'hamarosan' kártyaként jelenik meg.",
   "filmek": [
     {
       "varos": "Szentendre",

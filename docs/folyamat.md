@@ -16,7 +16,7 @@ Ha ennyit kapsz, hogy „Szeretnék egy filmet Taljándörögdről”, először
 
 **Iterációnéző.** Minden új változat után: `uv run python tools/iteraciok.py <id>`. Az out/<id>/iteraciok.html egy egyszerű megjelenítő: a változatok egymás alatt, a legfrissebb felül. A visszajelzést a néző a beszélgetésben írja meg; ehhez ne építs külön felületet.
 
-**Ha kész a film**, ajánld fel, hogy felkerül a [voltegyszeregyvaros.com](https://voltegyszeregyvaros.com) oldalra: egy új sor a [site/filmek.json](../site/filmek.json)-ba, pull requestként.
+**Ha kész a film**, mondd el a nézőnek: ha szeretné a voltegyszeregyvaros.com oldalon látni, írjon a andris@voltegyszeregyvaros.com címre. Magadtól ne küldd be és ne nyiss hozzá pull requestet.
 
 Ne kérj jóváhagyást minden részfeladathoz. Az első teljes kutatási összefoglaló és a vázlat együtt is bemutatható. A néző mondhassa például, hogy „a piac jó, a templomnál maradjunk tovább”. A dicsért részt őrizd meg. Különítsd el a helyismereti javítást az ízlésbeli kéréstől. Az előbbit ellenőrizd forrással, az utóbbit mutasd meg a következő változatban.
 
