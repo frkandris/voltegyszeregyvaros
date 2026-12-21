@@ -14,9 +14,9 @@ Ha ennyit kapsz, hogy „Szeretnék egy filmet Taljándörögdről”, először
 | 6. Nézői kör | Küldd a vázlatot, a rövid kutatási összefoglalót és egy konkrét kérdést. | Visszajelzésnél térj vissza az érintett szakaszhoz. Elfogadásnál készítsd el a videót. |
 | 7. Átadás | MP4, forrásjegyzék, becslések és szerkeszthető terv. | Visszanézted a kész kimenetet és a hangot, megadtad a fájlokat. |
 
-**Iterációnéző.** Minden új változat után futtasd: `uv run python tools/iteraciok.py <id>`. Az out/<id>/iteraciok.html egy oldalon mutatja az összes változatot (3D-vázlat, videó, jegyzet) és a visszajelzéseket, a legfrissebbel felül. Ezt add át a nézőnek. Ha a környezeted tud megosztható oldalt közzétenni (például Claude-artifactot), a néző kérésére ott is közzéteheted, így telefonról is látja.
+**Iterációnéző.** Minden új változat után: `uv run python tools/iteraciok.py <id>`. Az out/<id>/iteraciok.html egy egyszerű megjelenítő: a változatok egymás alatt, a legfrissebb felül. A visszajelzést a néző a beszélgetésben írja meg; ehhez ne építs külön felületet.
 
-**Ha kész a film**, ajánld fel, hogy felkerül a [voltegyszeregyvaros.com](https://voltegyszeregyvaros.com) oldalra: egy új sor a [site/filmek.json](../site/filmek.json)-ban (város, cím, időtáv, készítő neve, LinkedIn-profil, YouTube-azonosító), pull requestként. Csatlakozni a Facebook-csoportban lehet (a link a honlapon).
+**Ha kész a film**, ajánld fel, hogy felkerül a [voltegyszeregyvaros.com](https://voltegyszeregyvaros.com) oldalra: egy új sor a [site/filmek.json](../site/filmek.json)-ba, pull requestként.
 
 Ne kérj jóváhagyást minden részfeladathoz. Az első teljes kutatási összefoglaló és a vázlat együtt is bemutatható. A néző mondhassa például, hogy „a piac jó, a templomnál maradjunk tovább”. A dicsért részt őrizd meg. Különítsd el a helyismereti javítást az ízlésbeli kéréstől. Az előbbit ellenőrizd forrással, az utóbbit mutasd meg a következő változatban.
 
