@@ -4,15 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Volt egyszer egy város</title>
-<meta name="description" content="Filmek arról, hogyan nőttek fel a városaink. Készíts te is egyet a saját településedről.">
+<meta name="description" content="Rövid filmek arról, hogyan változtak a településeink évszázadokon át, házról házra. Készíts te is egyet.">
 <meta property="og:title" content="Volt egyszer egy város">
-<meta property="og:description" content="Filmek arról, hogyan nőttek fel a városaink. Készíts te is egyet a saját településedről.">
+<meta property="og:description" content="Rövid filmek arról, hogyan változtak a településeink évszázadokon át, házról házra. Készíts te is egyet.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G2TTLKJHE0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G2TTLKJHE0');</script>
 <style>
   :root { --bg:#f6f1e7; --ink:#1f1b16; --muted:#6b6257; --accent:#9c3d1f; --card:#fffdf8; --line:#e2d9c8; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 Georgia, "Times New Roman", serif; }
   .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
-  header { padding:64px 0 32px; border-bottom:1px solid var(--line); }
+  .topbar { position:sticky; top:0; z-index:5; background:rgba(246,241,231,.95); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+  .topbar .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; height:56px; font:600 15px/1 system-ui, sans-serif; }
+  .topbar .brand { color:var(--ink); text-decoration:none; font:700 18px/1 Georgia, serif; }
+  .topbar nav { display:flex; gap:18px; flex-wrap:wrap; }
+  .topbar nav a { color:var(--muted); text-decoration:none; }
+  .topbar nav a:hover { color:var(--accent); }
+  .switch { display:inline-flex; margin-top:10px; border:1px solid var(--line); border-radius:7px; overflow:hidden; }
+  .switch button { border:0; background:transparent; padding:6px 12px; font:600 13px/1 system-ui, sans-serif; color:var(--muted); cursor:pointer; }
+  .switch button[aria-pressed="true"] { background:var(--accent); color:#fff; }
+  .player.allo { aspect-ratio:9/16; max-height:640px; margin:0 auto; }
+  .info { margin:48px 0; }
+  .info p { max-width:720px; }
+  .info a, .join p a { color:var(--accent); }
+  .socials { display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:6px; }
+  header { padding:56px 0 32px; border-bottom:1px solid var(--line); }
   h1 { font-size:clamp(2.2rem,6vw,3.8rem); line-height:1.05; margin:0 0 14px; letter-spacing:-.01em; }
   header p { font-size:1.2rem; color:var(--muted); max-width:640px; margin:0; }
   h2 { font-size:1.6rem; margin:48px 0 6px; }
@@ -42,10 +58,16 @@
 </style>
 </head>
 <body>
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#">Volt egyszer egy város</a>
+    <nav><a href="#filmek">Filmek</a><a href="#csatlakozz">Készíts te is</a><a href="#rolunk">Rólunk</a><a href="#kapcsolat">Kapcsolat</a></nav>
+  </div>
+</div>
 <header>
   <div class="wrap">
     <h1>Volt egyszer egy város</h1>
-    <p>Rövid filmek arról, hogyan nőttek fel a településeink, házról házra, évszázadról évszázadra. Mindegyiket valaki a saját városáról készítette.</p>
+    <p>Rövid filmek arról, hogyan változtak a településeink évszázadokon át, házról házra.</p>
   </div>
 </header>
 
@@ -62,10 +84,22 @@
       <a class="btn alt" href="https://github.com/frkandris/voltegyszeregyvaros">Útmutató a GitHubon</a>
     </div>
   </section>
+
+  <section class="info" id="rolunk">
+    <h2>Rólunk</h2>
+    <p>A Volt egyszer egy város P. Tóth András ötletéből indult. A filmek régi térképekből, fényképekből és helytörténeti forrásokból mutatják meg, hogyan épült be egy település az első házaktól napjainkig. Bárki készíthet ilyet, a saját településéről vagy bármelyikről, ami érdekli.</p>
+  </section>
+
+  <section class="info" id="kapcsolat">
+    <h2>Kapcsolat</h2>
+    <p>Kérdés, kész film vagy együttműködés: <a href="mailto:andris@voltegyszeregyvaros.com">andris@voltegyszeregyvaros.com</a>. Beszélgetni a <a href="https://www.facebook.com/groups/3123947821287075">Facebook-csoportban</a> lehet.</p>
+  </section>
 </main>
 
 <footer>
-  <div class="wrap">Volt egyszer egy város · <a href="https://www.youtube.com/channel/UCrpLNeOkUIezUJYExCu4i9g">YouTube</a> · <a href="https://www.facebook.com/voltegyszeregyvaros">Facebook</a> · <a href="https://voltegyszeregyvaros.substack.com">Substack</a></div>
+  <div class="wrap">Volt egyszer egy város
+    <div class="socials"><a href="https://www.youtube.com/@voltegyszeregyvaros">YouTube</a><a href="https://www.tiktok.com/@voltegyszeregyvar">TikTok</a><a href="https://www.instagram.com/voltegyszeregyvaros">Instagram</a><a href="https://www.facebook.com/voltegyszeregyvaros">Facebook</a><a href="https://www.facebook.com/groups/3123947821287075">Facebook-csoport</a><a href="https://voltegyszeregyvaros.substack.com">Substack</a></div>
+  </div>
 </footer>
 
 <script>
@@ -80,18 +114,42 @@ function el(tag, attrs = {}, ...kids) {
   return e;
 }
 
-function player(f) {
-  const p = el("div", { class: "player" });
-  if (!f.youtube) { p.append(el("div", { class: "soon" }, "Hamarosan")); return p; }
-  p.append(el("img", { src: `https://i.ytimg.com/vi/${f.youtube}/hqdefault.jpg`, alt: f.cim, loading: "lazy" }));
+function player(id, cim, allo) {
+  const p = el("div", { class: allo ? "player allo" : "player" });
+  if (!id) { p.append(el("div", { class: "soon" }, "Hamarosan")); return p; }
+  p.append(el("img", { src: `https://i.ytimg.com/vi/${id}/${allo ? "oar2" : "hqdefault"}.jpg`, alt: cim, loading: "lazy",
+    onerror: `this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'` }));
   p.append(el("div", { class: "play" }, el("span")));
   p.addEventListener("click", () => {
     p.replaceChildren(el("iframe", {
-      src: `https://www.youtube-nocookie.com/embed/${f.youtube}?autoplay=1&rel=0`,
-      title: f.cim, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: ""
+      src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`,
+      title: cim, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: ""
     }));
   }, { once: true });
   return p;
+}
+
+function filmKartya(f) {
+  const valtozatok = [["Fekvő", f.youtube, false], ["Álló", f.youtube_allo, true]].filter(v => v[1]);
+  const art = el("article", { class: "film" });
+  let p = player(valtozatok[0]?.[1], f.cim, valtozatok[0]?.[2]);
+  const by = el("div", { class: "by" }, "Készítette: ");
+  by.append(f.linkedin ? el("a", { href: f.linkedin, rel: "noopener", target: "_blank" }, f.keszito) : f.keszito);
+  const meta = el("div", { class: "meta" }, el("strong", {}, f.cim + (f.idotav ? ` (${f.idotav})` : "")), by);
+  if (valtozatok.length > 1) {
+    const sw = el("div", { class: "switch", role: "group", "aria-label": "Változat" });
+    for (const [nev, id, allo] of valtozatok) {
+      const b = el("button", { type: "button", "aria-pressed": String(!allo) }, nev);
+      b.addEventListener("click", () => {
+        for (const x of sw.children) x.setAttribute("aria-pressed", String(x === b));
+        const uj = player(id, f.cim, allo); p.replaceWith(uj); p = uj;
+      });
+      sw.append(b);
+    }
+    meta.append(sw);
+  }
+  art.append(p, meta);
+  return art;
 }
 
 fetch("filmek.json").then(r => r.json()).then(({ filmek }) => {
@@ -103,10 +161,7 @@ fetch("filmek.json").then(r => r.json()).then(({ filmek }) => {
     root.append(el("div", { class: "city-count" }, `${fs.length} film`));
     const grid = el("div", { class: "grid" });
     for (const f of fs) {
-      const by = el("div", { class: "by" }, "Készítette: ");
-      by.append(f.linkedin ? el("a", { href: f.linkedin, rel: "noopener", target: "_blank" }, f.keszito) : f.keszito);
-      grid.append(el("article", { class: "film" }, player(f),
-        el("div", { class: "meta" }, el("strong", {}, f.cim + (f.idotav ? ` (${f.idotav})` : "")), by)));
+      grid.append(filmKartya(f));
     }
     root.append(grid);
   }

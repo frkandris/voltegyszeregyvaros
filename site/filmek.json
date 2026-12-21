@@ -1,22 +1,24 @@
 {
-  "_leiras": "A voltegyszeregyvaros.com filmlistája. Új filmet Andris vesz fel, miután a készítő írt neki (andris@voltegyszeregyvaros.com). Egy városhoz több film is tartozhat. A youtube mező a videó azonosítója (a watch?v= utáni rész); ha még nincs, a film 'hamarosan' kártyaként jelenik meg.",
+  "_leiras": "A voltegyszeregyvaros.com filmlistája. Új filmet Andris vesz fel, miután a készítő írt neki (andris@voltegyszeregyvaros.com). Egy városhoz több film is tartozhat. A youtube mező a fekvő, a youtube_allo az álló (Shorts) változat azonosítója (a watch?v= vagy shorts/ utáni rész); ha egyik sincs, a film 'hamarosan' kártyaként jelenik meg.",
   "filmek": [
     {
       "varos": "Szentendre",
-      "cim": "Így nőtt fel Szentendre",
+      "cim": "Szentendre a római tábortól máig",
       "idotav": "100–2026",
       "keszito": "P. Tóth András",
       "linkedin": "https://www.linkedin.com/in/ptothandras/",
       "youtube": "OfDIzbupviE",
+      "youtube_allo": "hNuUoEUcBvY",
       "datum": "2026-11-07"
     },
     {
       "varos": "Székesfehérvár",
-      "cim": "Így nőtt fel Székesfehérvár",
+      "cim": "Székesfehérvár",
       "idotav": "",
       "keszito": "P. Tóth András",
       "linkedin": "https://www.linkedin.com/in/ptothandras/",
       "youtube": "",
+      "youtube_allo": "",
       "datum": ""
     }
   ]
