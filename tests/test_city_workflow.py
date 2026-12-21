@@ -68,5 +68,5 @@ def test_guide_links():
         *Path("cities").rglob("*.md"),
     ]:
         for link in re.findall(r"\]\(([^)]+)\)", page.read_text()):
-            if "://" not in link:
+            if "://" not in link and not link.startswith("mailto:"):
                 assert (page.parent / link.split("#")[0]).exists(), (page, link)
