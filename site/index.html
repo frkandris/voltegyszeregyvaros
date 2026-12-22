@@ -199,7 +199,7 @@ const T = {
     about_title:"Rólunk",
     about:'A Volt egyszer egy város 3D timelapse filmeket gyűjt arról, hogyan épültek be a településeink, régi térképek, fényképek és helytörténeti források alapján. <a href="https://ptothandras.com/">P. Tóth András</a> egyik nonprofit projektje.',
     contact_title:"Kapcsolat", contact_group:"Facebook-csoport",
-    films:n => `${n} film`, by:"Készítette", soon:"Hamarosan", landscape:"Fekvő", portrait:"Álló", version:"Változat", play:"Lejátszás",
+    films:n => `${n} film`, by:"Készítette", soon:"Hamarosan", landscape:"Fekvő", portrait:"Álló", version:"Változat", play:"Lejátszás", sources:"Források",
     desc:"3D timelapse filmek magyar városokról: így épültek be a településeink, régi térképek, fényképek és helytörténeti források alapján."
   },
   en: {
@@ -214,7 +214,7 @@ const T = {
     about_title:"About",
     about:'Volt egyszer egy város (Once upon a town) collects 3D city timelapse films showing how Hungarian towns grew, built from old maps, photographs and local history. It is one of <a href="https://ptothandras.com/">András P. Tóth</a>’s nonprofit projects.',
     contact_title:"Contact", contact_group:"Facebook group",
-    films:n => n === 1 ? "1 film" : `${n} films`, by:"Made by", soon:"Coming soon", landscape:"Landscape", portrait:"Portrait", version:"Version", play:"Play",
+    films:n => n === 1 ? "1 film" : `${n} films`, by:"Made by", soon:"Coming soon", landscape:"Landscape", portrait:"Portrait", version:"Version", play:"Play", sources:"Sources",
     desc:"3D city timelapse films: watch Hungarian towns and their landscape grow, built from old maps, photographs and local history."
   }
 };
@@ -256,6 +256,7 @@ function filmKartya(f) {
   const by = el("span", {}, `${t.by}: `);
   by.append(f.linkedin ? el("a", { href: f.linkedin, rel: "noopener", target: "_blank" }, f.keszito) : f.keszito);
   const row = el("div", { class: "row" }, by);
+  if (f.forrasok) row.append(el("a", { href: f.forrasok + "?lang=" + lang }, t.sources));
   if (valtozatok.length > 1) {
     const sw = el("div", { class: "switch", role: "group", "aria-label": t.version });
     for (const [nev, id, allo] of valtozatok) {

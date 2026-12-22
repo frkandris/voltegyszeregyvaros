@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Források: Székesfehérvár – Volt egyszer egy város</title>
+<meta name="description" content="Milyen térképek, fényképek és szövegek alapján készült a Székesfehérvár történetét bemutató 3D timelapse film.">
+<meta property="og:title" content="Források: Székesfehérvár – Volt egyszer egy város">
+<meta property="og:image" content="https://voltegyszeregyvaros.com/hero.jpg">
+<meta property="og:url" content="https://voltegyszeregyvaros.com/forrasok/szekesfehervar/">
+<meta property="og:description" content="Milyen térképek, fényképek és szövegek alapján készült a Székesfehérvár történetét bemutató 3D timelapse film.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="hu" href="https://voltegyszeregyvaros.com/forrasok/szekesfehervar/?lang=hu">
+<link rel="alternate" hreflang="en" href="https://voltegyszeregyvaros.com/forrasok/szekesfehervar/?lang=en">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G2TTLKJHE0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G2TTLKJHE0');</script>
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=barlow-condensed:600,700|source-serif-4:400,400i,600&display=swap">
+<style>
+  :root {
+    --paper:#EEF1EC; --sheet:#F8FAF6; --ink:#16233A; --muted:#566273; --line:#CBD2CA;
+    --ochre:#D9A21F; --ochre-ink:#8A5F0A; --night:#16233A;
+    --display:"Barlow Condensed", "Arial Narrow", sans-serif;
+    --text:"Source Serif 4", Georgia, serif;
+    --ui:system-ui, -apple-system, "Segoe UI", sans-serif;
+    --bar:60px;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:calc(var(--bar) + 16px); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  body { margin:0; background:var(--paper); color:var(--ink); font:18px/1.65 var(--text); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  :focus-visible { outline:3px solid var(--ochre); outline-offset:3px; border-radius:3px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+
+  /* top bar */
+  .bar { position:sticky; top:0; z-index:10; height:var(--bar); background:rgba(22,35,58,.96); color:var(--sheet); backdrop-filter:blur(6px); }
+  .bar .wrap { height:100%; display:flex; align-items:center; gap:28px; }
+  .brand { font:700 21px/1 var(--display); letter-spacing:.01em; text-decoration:none; margin-right:auto; }
+  .bar nav { display:flex; gap:22px; font:500 15px/1 var(--ui); }
+  .bar nav a { text-decoration:none; color:#C9D1DD; padding:6px 0; border-bottom:2px solid transparent; }
+  .bar nav a:hover { color:#fff; border-bottom-color:var(--ochre); }
+  .lang { position:relative; }
+  .lang select { appearance:none; font:600 14px/1 var(--ui); color:var(--sheet); background:transparent; border:1px solid rgba(255,255,255,.35); border-radius:6px; padding:8px 30px 8px 12px; cursor:pointer; }
+  .lang select option { color:var(--ink); }
+  .lang::after { content:""; position:absolute; right:12px; top:50%; width:7px; height:7px; border-right:2px solid var(--sheet); border-bottom:2px solid var(--sheet); transform:translateY(-70%) rotate(45deg); pointer-events:none; }
+  @media (max-width:720px) { .brand { display:none; } .bar .wrap { gap:12px; } .bar nav { gap:13px; font-size:13.5px; margin-right:auto; } .lang select { padding:7px 26px 7px 9px; font-size:13px; } }
+  @media (max-width:380px) { .bar nav a[href="/#keszits"] { display:none; } }
+
+  html[lang="hu"] .en, html[lang="en"] .hu { display:none; }
+
+  .page { max-width:860px; padding-bottom:72px; }
+  .page h1 { font:700 clamp(2.1rem, 4.6vw, 3.25rem)/1.05 var(--display); margin:56px 0 18px; }
+  .page h2 { font:700 2rem/1 var(--display); margin:64px 0 20px; padding-bottom:10px; border-bottom:2px solid var(--ink); }
+  .page a { text-decoration-color:var(--ochre); text-decoration-thickness:2px; text-underline-offset:3px; }
+  .page ul, .page ol { margin:0; padding:0; }
+  .page li { overflow-wrap:anywhere; }
+  .page li:target { background:#F3E7C4; box-shadow:0 0 0 8px #F3E7C4; }
+  .toc { list-style:none; display:flex; flex-wrap:wrap; gap:8px 22px; font:600 15px/1.4 var(--ui); }
+
+  .claims { list-style:none; }
+  .claims li { display:grid; grid-template-columns:7.5rem 1fr; gap:4px 20px; }
+  .claims li + li { margin-top:30px; }
+  .claims .year { font:700 1.55rem/1.15 var(--display); color:var(--ochre-ink); }
+  .claims h3 { font:700 1.55rem/1.15 var(--display); margin:0 0 6px; }
+  .claims p { margin:0; }
+  .claims .note { margin-top:6px; color:var(--muted); font-size:16px; line-height:1.55; }
+  .page sup { font:600 12px/0 var(--ui); margin-left:2px; white-space:nowrap; }
+  .page sup a { text-decoration:none; color:var(--ochre-ink); padding:4px 1px; }
+  .page sup a:hover { text-decoration:underline; }
+  @media (max-width:600px) { .claims li { grid-template-columns:1fr; } }
+
+  .list { list-style:none; font-size:17px; line-height:1.5; }
+  .list li + li { margin-top:9px; }
+  .maps li { display:grid; grid-template-columns:7.5rem 1fr; gap:20px; }
+  .maps .when { color:var(--muted); }
+  @media (max-width:600px) { .maps li { grid-template-columns:5.2rem 1fr; gap:12px; } }
+  .photos b { font-weight:600; display:block; }
+  .photos li + li { margin-top:14px; }
+  .lead { margin:0 0 18px; }
+  .page .refs { padding-left:2.2em; font-size:17px; line-height:1.5; }
+  .refs li + li { margin-top:9px; }
+  .refs .back { font:13px/1.4 var(--ui); color:var(--muted); white-space:normal; }
+  .refs .back a { text-decoration:none; }
+  .refs .back a:hover { text-decoration:underline; }
+
+  footer { background:var(--night); color:#C9D1DD; font:15px/1.5 var(--ui); }
+  footer .wrap { padding:28px 24px 36px; display:flex; justify-content:space-between; align-items:center; gap:16px 28px; flex-wrap:wrap; }
+  footer .name { font:700 19px/1 var(--display); color:var(--sheet); }
+  footer ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px 22px; }
+  footer a { text-decoration:none; }
+  footer a:hover { color:#fff; text-decoration:underline; text-decoration-color:var(--ochre); }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="/">Volt egyszer egy város</a>
+    <nav aria-label="Menü">
+      <a href="/#filmek"><span class="hu" lang="hu">Filmek</span><span class="en" lang="en">Films</span></a>
+      <a href="/#keszits"><span class="hu" lang="hu">Készíts te is</span><span class="en" lang="en">Make one</span></a>
+      <a href="/#rolunk"><span class="hu" lang="hu">Rólunk</span><span class="en" lang="en">About</span></a>
+      <a href="/#kapcsolat"><span class="hu" lang="hu">Kapcsolat</span><span class="en" lang="en">Contact</span></a>
+    </nav>
+    <label class="lang">
+      <select id="lang" aria-label="Nyelv / Language">
+        <option value="hu">Magyar</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+  </div>
+</div>
+
+<main class="wrap page">
+  <h1><span class="hu" lang="hu">Források: Székesfehérvár</span><span class="en" lang="en">Sources: Székesfehérvár</span></h1>
+  <ul class="toc">
+    <li><a href="#allitasok"><span class="hu" lang="hu">Állítások</span><span class="en" lang="en">Claims</span></a></li>
+    <li><a href="#terkepek"><span class="hu" lang="hu">Térképek</span><span class="en" lang="en">Maps</span></a></li>
+    <li><a href="#fotok"><span class="hu" lang="hu">Fényképek</span><span class="en" lang="en">Photographs</span></a></li>
+    <li><a href="#szovegek"><span class="hu" lang="hu">Szöveges források</span><span class="en" lang="en">Written sources</span></a></li>
+    <li><a href="#adatok"><span class="hu" lang="hu">Adatok, zene, hangok</span><span class="en" lang="en">Data, music, sounds</span></a></li>
+  </ul>
+
+  <h2 id="allitasok"><span class="hu" lang="hu">Állítások</span><span class="en" lang="en">Claims</span></h2>
+  <ol class="claims">
+<li id="a1"><div class="year">972</div><div><h3><span class="hu" lang="hu">Géza fejedelem földvárat épít a szigeten</span><span class="en" lang="en">Prince Géza builds an earthwork fort on the island</span></h3><p><span class="hu" lang="hu">Géza fejedelem 972 körül várat építtetett a mocsár legnagyobb szigetén, a mai Belváros déli kétharmadán.</span><span class="en" lang="en">Around 972 Prince Géza had a fort built on the largest island in the marsh, on the southern two thirds of today’s old town.</span><sup><a href="#f1">[1]</a><a href="#f2">[2]</a></sup></p><p class="note"><span class="hu" lang="hu">A régészeti tanulmány palánkvárként írja le, 5–10 méter magas cölöpfallal.</span><span class="en" lang="en">The archaeological study describes it as a timber palisade 5–10 metres high.</span></p></div></li>
+<li id="a2"><div class="year">1018</div><div><h3><span class="hu" lang="hu">Felépül a királyi bazilika</span><span class="en" lang="en">The royal basilica is built</span></h3><p><span class="hu" lang="hu">A bazilika építése 1018 körül kezdődött, Szent Istvánt 1038-ban ide temették.</span><span class="en" lang="en">Work on the basilica began around 1018; Saint Stephen was buried there in 1038.</span><sup><a href="#f2">[2]</a><a href="#f3">[3]</a></sup></p><p class="note"><span class="hu" lang="hu">Az 1018 az építkezés kezdete. Az épületből csak romok maradtak; a filmbeli formája rekonstrukciókat követ, a részletei becslések.</span><span class="en" lang="en">1018 is when building began. Only ruins survive; its shape in the film follows reconstructions, and the details are estimates.</span><sup><a href="#f4">[4]</a><a href="#f5">[5]</a></sup></p></div></li>
+<li id="a3"><div class="year">1242</div><div><h3><span class="hu" lang="hu">A mocsár megállítja a tatárokat</span><span class="en" lang="en">The marsh stops the Mongols</span></h3><p><span class="hu" lang="hu">1242 tavaszán a hirtelen hóolvadás járhatatlanná tette a mocsarat, a tatárok nem jutottak be a várba. A külvárosok elpusztultak.</span><span class="en" lang="en">In the spring of 1242 a sudden thaw made the marsh impassable and the Mongols could not get into the castle. The suburbs were destroyed.</span><sup><a href="#f2">[2]</a><a href="#f6">[6]</a></sup></p></div></li>
+<li id="a4"><div class="year">1270</div><div><h3><span class="hu" lang="hu">Kőfal védi a királyi várat</span><span class="en" lang="en">A stone wall protects the royal castle</span></h3><p><span class="hu" lang="hu">A városfal a 13. század végére készült el, a tornyai 1300 körül.</span><span class="en" lang="en">The town wall was finished by the end of the 13th century, its towers around 1300.</span><sup><a href="#f7">[7]</a><a href="#f8">[8]</a></sup></p><p class="note"><span class="hu" lang="hu">Az 1270-es évszám becslés.</span><span class="en" lang="en">The year 1270 is an estimate.</span></p></div></li>
+<li id="a5"><div class="year">1543</div><div><h3><span class="hu" lang="hu">A törökök beveszik a várat</span><span class="en" lang="en">The Ottomans take the castle</span></h3><p><span class="hu" lang="hu">Az ostrom végén, szeptember 2-án a Budai kapunál elesett Varkocs György kapitány, másnap a város megadta magát.</span><span class="en" lang="en">At the end of the siege Captain György Varkocs fell at the Buda Gate on 2 September; the town surrendered the next day.</span><sup><a href="#f6">[6]</a><a href="#f9">[9]</a><a href="#f10">[10]</a><a href="#f11">[11]</a></sup></p></div></li>
+<li id="a6"><div class="year">1601</div><div><h3><span class="hu" lang="hu">A császáriak átkelnek a mocsáron</span><span class="en" lang="en">The imperial army crosses the marsh</span></h3><p><span class="hu" lang="hu">Russworm csapatai éjjel keltek át a járhatatlannak tartott mocsáron. Az árkokat 50 000 nádköteggel akarták feltölteni.</span><span class="en" lang="en">Russworm’s troops crossed the marsh, thought to be impassable, at night. They planned to fill the ditches with 50,000 bundles of reeds.</span><sup><a href="#f12">[12]</a><a href="#f6">[6]</a></sup></p></div></li>
+<li id="a7"><div class="year">1601</div><div><h3><span class="hu" lang="hu">Felrobban a bazilika tornyában tárolt lőpor</span><span class="en" lang="en">Gunpowder stored in the basilica tower explodes</span></h3><p><span class="hu" lang="hu">A robbanás az ostrom alatt történt, a tűz a vár nagy részét elpusztította.</span><span class="en" lang="en">The explosion came during the siege, and fire destroyed much of the castle.</span><sup><a href="#f6">[6]</a><a href="#f3">[3]</a></sup></p></div></li>
+<li id="a8"><div class="year">1602–1688</div><div><p><span class="hu" lang="hu">A törökök 1602 augusztusában visszafoglalták a várost, és 1688. május 19-én vonultak ki.</span><span class="en" lang="en">The Ottomans retook the town in August 1602 and left on 19 May 1688.</span><sup><a href="#f6">[6]</a><a href="#f2">[2]</a><a href="#f13">[13]</a></sup></p><p class="note"><span class="hu" lang="hu">A filmben a zászlók jelzik.</span><span class="en" lang="en">Shown by the flags in the film.</span></p></div></li>
+<li id="a9"><div class="year">1724</div><div><h3><span class="hu" lang="hu">Barokk templomok épülnek</span><span class="en" lang="en">Baroque churches are built</span></h3><p><span class="hu" lang="hu">A Szent Imre-templom 1720–1745, a ciszterci (eredetileg jezsuita) templom 1745–1751, a karmelita templom 1731–1769, a Szent István-székesegyház 1758–1768 között épült.</span><span class="en" lang="en">Saint Emeric’s Church was built in 1720–1745, the Cistercian (originally Jesuit) church in 1745–1751, the Carmelite church in 1731–1769, and Saint Stephen’s Cathedral in 1758–1768.</span><sup><a href="#f6">[6]</a><a href="#f11">[11]</a></sup></p><p class="note"><span class="hu" lang="hu">A két forrás néhány évszámban eltér. A templomok a filmben a mai formájukban jelennek meg.</span><span class="en" lang="en">The two sources differ on some dates. In the film the churches appear in their present form.</span></p></div></li>
+<li id="a10"><div class="year">1790</div><div><h3><span class="hu" lang="hu">A bazilika köveiből palota épül</span><span class="en" lang="en">A palace is built from the basilica’s stones</span></h3><p><span class="hu" lang="hu">A püspöki palota a bazilika helyén épült, és 1801-re készült el.</span><span class="en" lang="en">The Bishop’s Palace was built on the site of the basilica and was finished by 1801.</span><sup><a href="#f6">[6]</a><a href="#f2">[2]</a></sup></p></div></li>
+<li id="a11"><div class="year">1806</div><div><h3><span class="hu" lang="hu">Lecsapolják a mocsarat</span><span class="en" lang="en">The marsh is drained</span></h3><p><span class="hu" lang="hu">Az első csatornák 1771-től épültek, a munka 1840 körül fejeződött be.</span><span class="en" lang="en">The first canals were dug from 1771, and the work ended around 1840.</span><sup><a href="#f6">[6]</a><a href="#f14">[14]</a><a href="#f15">[15]</a></sup></p><p class="note"><span class="hu" lang="hu">A film egyetlen jelenetbe sűríti a több évtizedes munkát.</span><span class="en" lang="en">The film condenses several decades of work into one scene.</span></p></div></li>
+<li id="a12"><div class="year">1843</div><div><h3><span class="hu" lang="hu">Hat napig ég Palotaváros</span><span class="en" lang="en">Palotaváros burns for six days</span></h3><p><span class="hu" lang="hu">A szeptemberi tűzben 324 ház égett le, kb. 4000 ember vesztette el mindenét.</span><span class="en" lang="en">The fire in September destroyed 324 houses, and about 4,000 people lost everything.</span><sup><a href="#f14">[14]</a><a href="#f16">[16]</a></sup></p><p class="note"><span class="hu" lang="hu">Az egyik tanulmány Palotavárost, a másik Tóvárost írja a tűz helyének; mindkettő érintett volt.</span><span class="en" lang="en">One study places the fire in Palotaváros, the other in Tóváros; both districts were hit.</span></p></div></li>
+<li id="a13"><div class="year">1860</div><div><h3><span class="hu" lang="hu">A vasút eléri a várost</span><span class="en" lang="en">The railway reaches the town</span></h3><p><span class="hu" lang="hu">1860-ban nyílt meg a Komárom (Újszőny) felé vezető vonal, 1861-ben a Buda–Nagykanizsa vonal.</span><span class="en" lang="en">The line to Komárom (Újszőny) opened in 1860, the Buda–Nagykanizsa line in 1861.</span><sup><a href="#f17">[17]</a><a href="#f18">[18]</a><a href="#f6">[6]</a></sup></p><p class="note"><span class="hu" lang="hu">Nem tudjuk, milyen vonat futott be elsőként. A filmbeli mozdony a Déli Vasút egy 1848-as gépét, a Steinbrücköt követi, az első indóház formája becslés.</span><span class="en" lang="en">We do not know which train arrived first. The engine in the film follows the Steinbrück, an 1848 Southern Railway locomotive; the shape of the first station is an estimate.</span><sup><a href="#f19">[19]</a><a href="#f20">[20]</a></sup></p></div></li>
+<li id="a14"><div class="year">1944</div><div><h3><span class="hu" lang="hu">Szovjet betörés és téli harcok</span><span class="en" lang="en">Soviet breakthrough and winter fighting</span></h3><p><span class="hu" lang="hu">A szovjet csapatok 1944. december 22–23-án foglalták el a várost, 1945 januárjában a németek és a magyarok visszavették, 1945. március 22-én került végleg szovjet kézre.</span><span class="en" lang="en">Soviet troops took the town on 22–23 December 1944, German and Hungarian forces retook it in January 1945, and it finally fell to the Soviets on 22 March 1945.</span><sup><a href="#f6">[6]</a><a href="#f21">[21]</a><a href="#f22">[22]</a></sup></p></div></li>
+<li id="a15"><div class="year">1963</div><div><h3><span class="hu" lang="hu">Elindul az Ikarus buszok gyártása</span><span class="en" lang="en">Ikarus bus production begins</span></h3><p><span class="hu" lang="hu">1963-ban az Ikarus átvette a székesfehérvári Általános Mechanikai Gépgyárat.</span><span class="en" lang="en">In 1963 Ikarus took over the General Engineering Works (Általános Mechanikai Gépgyár) in Székesfehérvár.</span><sup><a href="#f23">[23]</a><a href="#f24">[24]</a></sup></p><p class="note"><span class="hu" lang="hu">A városfejlesztési tanulmány 1962-t ír.</span><span class="en" lang="en">The town development study gives 1962.</span><sup><a href="#f7">[7]</a></sup></p></div></li>
+<li id="a16"><div class="year">1979</div><div><h3><span class="hu" lang="hu">6700 panellakás épül Palotavárosban</span><span class="en" lang="en">6,700 prefab flats are built in Palotaváros</span></h3><p><span class="hu" lang="hu">A lakótelep 1979 és 1985 között épült, ehhez 490 házat bontottak le.</span><span class="en" lang="en">The estate was built between 1979 and 1985, after 490 houses were demolished.</span><sup><a href="#f14">[14]</a><a href="#f7">[7]</a></sup></p></div></li>
+<li id="a17"><div class="year"><span class="hu" lang="hu">Lakosság</span><span class="en" lang="en">Population</span></div><div><p><span class="hu" lang="hu">A film népszámlálások, összeírások és a KSH adatait mutatja, közöttük számított értékekkel. Néhány adat a forrásokból: 22 683 fő (1869), 48 861 (1941), 108 958 (1990), 94 605 (2026).</span><span class="en" lang="en">The film shows census, survey and Statistical Office figures, with calculated values in between. Some figures from the sources: 22,683 (1869), 48,861 (1941), 108,958 (1990), 94,605 (2026).</span><sup><a href="#f25">[25]</a><a href="#f22">[22]</a><a href="#f26">[26]</a></sup></p><p class="note"><span class="hu" lang="hu">Az 1688 előtti számok becslések.</span><span class="en" lang="en">Figures before 1688 are estimates.</span><sup><a href="#f27">[27]</a><a href="#f28">[28]</a></sup></p></div></li>
+<li id="a18"><div class="year"><span class="hu" lang="hu">Házak</span><span class="en" lang="en">Houses</span></div><div><p><span class="hu" lang="hu">A mai épületek alaprajzából indultunk ki. Azt, hogy melyik városrész mikor épült be, régi térképekből és várostörténeti munkákból vettük.</span><span class="en" lang="en">We started from today’s building footprints. When each district was built up comes from old maps and local histories.</span><sup><a href="#f7">[7]</a><a href="#f29">[29]</a><a href="#f14">[14]</a></sup></p><p class="note"><span class="hu" lang="hu">Az 1850 előtti házak kora és helye becslés.</span><span class="en" lang="en">The age and position of houses before 1850 are estimates.</span></p></div></li>
+  </ol>
+
+  <h2 id="terkepek"><span class="hu" lang="hu">Térképek és látképek</span><span class="en" lang="en">Maps and views</span></h2>
+  <ul class="list maps">
+<li><span class="when">1543</span> <span><a href="https://commons.wikimedia.org/wiki/File:Sz%C3%A9kesfeh%C3%A9rv%C3%A1r_on_a_Turkish_miniature_in_1543_-_a.jpg"><span class="hu" lang="hu">Török miniatúra a városról</span><span class="en" lang="en">Ottoman miniature of the town</span></a>, Wikimedia Commons</span></li>
+<li><span class="when">1601</span> <span><a href="https://commons.wikimedia.org/wiki/File:Siege_of_Stuhlweissenberg_1601.jpg"><span class="hu" lang="hu">Az ostrom látképe</span><span class="en" lang="en">View of the siege</span></a>, Wikimedia Commons</span></li>
+<li><span class="when">1601</span> <span><a href="https://commons.wikimedia.org/wiki/File:Siege_of_Sz%C3%A9kesfeh%C3%A9rv%C3%A1r,_September_1601.jpg"><span class="hu" lang="hu">Az ostrom, Giovanni Orlandi metszete</span><span class="en" lang="en">The siege, engraving by Giovanni Orlandi</span></a>, Wikimedia Commons</span></li>
+<li><span class="when">1601</span> <span><a href="https://commons.wikimedia.org/wiki/File:Siege_of_Sz%C3%A9kesfeh%C3%A9rv%C3%A1r,_September_1601,_map.jpg"><span class="hu" lang="hu">Az ostrom térképe</span><span class="en" lang="en">Map of the siege</span></a>, Wikimedia Commons</span></li>
+<li><span class="when">1601</span> <span><a href="https://commons.wikimedia.org/wiki/File:Alba_Regalis1601Theatrum_Europaeum1667.jpg"><span class="hu" lang="hu">Az ostrom a Theatrum Europaeumban (1667)</span><span class="en" lang="en">The siege in Theatrum Europaeum (1667)</span></a>, Wikimedia Commons</span></li>
+<li><span class="when">1601</span> <span><a href="https://commons.wikimedia.org/wiki/File:STAT_STVLWEISENBVRG_WIE_DIE_VON_CHRISTEN_EROBERT_WORDEN1601.jpg"><span class="hu" lang="hu">Az ostrom Johan Sibmacher metszetén (1665)</span><span class="en" lang="en">The siege, engraving by Johan Sibmacher (1665)</span></a>, Wikimedia Commons</span></li>
+<li><span class="when">1686</span> <span><a href="https://commons.wikimedia.org/wiki/File:Stoel-wysenburg_-_Peeters_Jacob_-_1686.jpg"><span class="hu" lang="hu">Jacob Peeters látképe</span><span class="en" lang="en">View by Jacob Peeters</span></a>, Wikimedia Commons</span></li>
+<li><span class="when">1689</span> <span><a href="https://commons.wikimedia.org/wiki/File:Sz%C3%A9kesfeh%C3%A9rv%C3%A1r-La_Verge-1689.jpg"><span class="hu" lang="hu">La Verge váralaprajza</span><span class="en" lang="en">Fortress plan by La Verge</span></a>, Wikimedia Commons</span></li>
+<li><span class="when">1691</span> <span><a href="https://maps.hungaricana.hu/hu/HTITerkeptar/36026/"><span class="hu" lang="hu">Váralaprajz</span><span class="en" lang="en">Fortress plan</span></a>, Hungaricana</span></li>
+<li><span class="when">1738</span> <span><a href="https://commons.wikimedia.org/wiki/File:Sz%C3%A9kesfeh%C3%A9rv%C3%A1r-1738.jpg"><span class="hu" lang="hu">Váralaprajz a város kertjeivel</span><span class="en" lang="en">Fortress plan with the town gardens</span></a>, Wikimedia Commons</span></li>
+<li><span class="when"><span class="hu" lang="hu">1740 k.</span><span class="en" lang="en">c. 1740</span></span> <span><a href="https://commons.wikimedia.org/wiki/File:Sz%C3%A9kesfeh%C3%A9rv%C3%A1r-F._B._Werner-ca_1740.jpg"><span class="hu" lang="hu">F. B. Werner látképe</span><span class="en" lang="en">View by F. B. Werner</span></a>, Wikimedia Commons</span></li>
+<li><span class="when">1782–85</span> <span><a href="https://maps.arcanum.com/en/map/firstsurvey-hungary/"><span class="hu" lang="hu">Első katonai felmérés</span><span class="en" lang="en">First Military Survey</span></a>, Arcanum</span></li>
+<li><span class="when">1783</span> <span><a href="https://commons.wikimedia.org/wiki/File:Sz%C3%A9kesfeh%C3%A9rv%C3%A1r-1783.jpg"><span class="hu" lang="hu">Kéziratos várostérkép</span><span class="en" lang="en">Manuscript town map</span></a>, Wikimedia Commons</span></li>
+<li><span class="when">1797</span> <span><a href="https://maps.hungaricana.hu/hu/MOLTerkeptar/2812/"><span class="hu" lang="hu">A város és útjai, Liptay János térképe</span><span class="en" lang="en">The town and its roads, by János Liptay</span></a>, Hungaricana</span></li>
+<li><span class="when">1821</span> <span><a href="https://maps.hungaricana.hu/hu/MOLTerkeptar/5614/"><span class="hu" lang="hu">A Sárvíz-mocsár szabályozási terve, Beszédes József</span><span class="en" lang="en">Drainage plan of the Sárvíz marsh, by József Beszédes</span></a>, Hungaricana</span></li>
+<li><span class="when">1826</span> <span><a href="https://maps.hungaricana.hu/hu/MOLTerkeptar/2909/"><span class="hu" lang="hu">73 új házhely a Sóstónál, Wüstinger József</span><span class="en" lang="en">73 new building plots at Sóstó, by József Wüstinger</span></a>, Hungaricana</span></li>
+<li><span class="when"><span class="hu" lang="hu">1857 k.</span><span class="en" lang="en">c. 1857</span></span> <span><a href="https://maps.arcanum.com/en/map/secondsurvey-hungary/"><span class="hu" lang="hu">Második katonai felmérés</span><span class="en" lang="en">Second Military Survey</span></a>, Arcanum</span></li>
+<li><span class="when">1863–64</span> <span><a href="https://maps.hungaricana.hu/hu/HTITerkeptar/37551/"><span class="hu" lang="hu">Székesfehérvár és környéke, Franz Latterer</span><span class="en" lang="en">Székesfehérvár and surroundings, by Franz Latterer</span></a>, Hungaricana</span></li>
+<li><span class="when">1884</span> <span><a href="http://maps.mapywig.org/m/K.u.K._maps/series/075K/300dpi/ZONE_17_COL_XIX_(5161)_STUHLWEISSENBURG_und_SEREGELYES_1884_300dpi_LoC_G6480_s75_.A8.jpg"><span class="hu" lang="hu">Katonai térkép, 1:75 000</span><span class="en" lang="en">Military map, 1:75,000</span></a>, Mapywig</span></li>
+<li><span class="when">1910</span> <span><a href="http://maps.mapywig.org/m/K.u.K._maps/series/075K/400dpi_NYPL/17_XIX_Szekesfehervar_und_Seregelyes_1910_400dpi_NYPL1226666.jpg"><span class="hu" lang="hu">Katonai térkép, 1:75 000</span><span class="en" lang="en">Military map, 1:75,000</span></a>, Mapywig</span></li>
+<li><span class="when"><span class="hu" lang="hu">1916 k.</span><span class="en" lang="en">c. 1916</span></span> <span><a href="http://maps.mapywig.org/m/K.u.K._maps/series/075K/300dpi/5161_SZEKESFEHERVAR_und_SEREGELYES_ca_1916_300dpi_LoC_G6480_s75_.A8.jpg"><span class="hu" lang="hu">Katonai térkép, 1:75 000</span><span class="en" lang="en">Military map, 1:75,000</span></a>, Mapywig</span></li>
+<li><span class="when">1923</span> <span><a href="https://maps.hungaricana.hu/hu/HTITerkeptar/35979/"><span class="hu" lang="hu">Székesfehérvár városrajza, 1:5760</span><span class="en" lang="en">Town plan of Székesfehérvár, 1:5,760</span></a>, Hungaricana</span></li>
+<li><span class="when">1938</span> <span><a href="https://maps.hungaricana.hu/hu/HTITerkeptar/36030/"><span class="hu" lang="hu">Szathmáry Sándor várostérképe, 1:10 000</span><span class="en" lang="en">Town map by Sándor Szathmáry, 1:10,000</span></a>, Hungaricana</span></li>
+<li><span class="when">1940</span> <span><a href="http://maps.mapywig.org/m/German_maps/series/075K_WWII_SlovHun/5161_SZEKESFEHERVAR_XI.1940_uniberk_C059962066.jpg"><span class="hu" lang="hu">Katonai térkép, 1:75 000</span><span class="en" lang="en">Military map, 1:75,000</span></a>, Mapywig</span></li>
+<li><span class="when">1941</span> <span><a href="https://maps.arcanum.com/en/map/hungary1941/"><span class="hu" lang="hu">Magyarország katonai felmérése</span><span class="en" lang="en">Military Survey of Hungary</span></a>, Arcanum</span></li>
+<li><span class="when">1970</span> <span><a href="https://maps.hungaricana.hu/hu/HTITerkeptar/37371/"><span class="hu" lang="hu">Katonai térkép, 1:10 000 (1989-es kiadás)</span><span class="en" lang="en">Military map, 1:10,000 (1989 edition)</span></a>, Hungaricana</span></li>
+  </ul>
+
+  <h2 id="fotok"><span class="hu" lang="hu">Fényképek</span><span class="en" lang="en">Photographs</span></h2>
+  <p class="lead"><span class="hu" lang="hu">Ezek alapján készültek az épületek és a járművek.</span><span class="en" lang="en">The buildings and vehicles were modelled on these.</span></p>
+  <ul class="list photos">
+<li><b><span class="hu" lang="hu">Szent Imre-templom</span><span class="en" lang="en">Saint Emeric’s Church</span></b> <a href="https://commons.wikimedia.org/wiki/File:Szent_Imre_Templom,_2014-09-28_Sz%C3%A9kesfeh%C3%A9rv%C3%A1r_-_panoramio.jpg">Mister No</a> (CC BY 3.0), <a href="https://commons.wikimedia.org/wiki/File:Szekesfehervar_kosciol_sw_Emeryka.jpg">Andrzej Otrębski</a> (CC BY-SA 4.0)</li>
+<li><b><span class="hu" lang="hu">Ciszterci templom</span><span class="en" lang="en">Cistercian church</span></b> <a href="https://commons.wikimedia.org/wiki/File:Cisztercita_templom_-_panoramio.jpg">Mister No</a> (CC BY 3.0), <a href="https://commons.wikimedia.org/wiki/File:Jezsuita,_p%C3%A1los_majd_cisztercita_templom,_Sz%C3%A9kesfeh%C3%A9rv%C3%A1r,_m%C5%B1eml%C3%A9ki_azonos%C3%ADt%C3%B3-_3829.jpg">fabiolah</a> (CC BY 3.0)</li>
+<li><b><span class="hu" lang="hu">Karmelita templom</span><span class="en" lang="en">Carmelite church</span></b> <a href="https://commons.wikimedia.org/wiki/File:Sz%C3%A9kesfeh%C3%A9rv%C3%A1r,_karmelita_templom_2020_01.jpg">Pasztilla aka Attila Terbócs</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:K%C3%A1rmelita_templom,_Sz%C3%A9kesfeh%C3%A9rv%C3%A1r,_2013,_m%C5%B1eml%C3%A9ki_azonos%C3%ADt%C3%B3_3883.jpg">Szeder László</a> (CC BY-SA 4.0)</li>
+<li><b><span class="hu" lang="hu">Szent István-székesegyház</span><span class="en" lang="en">Saint Stephen’s Cathedral</span></b> <a href="https://commons.wikimedia.org/wiki/File:Szekesfehervar_katedra_1.jpg">Andrzej Otrębski</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Saint_Stephen%27s_Basilica_-_panoramio_-_fabiolah.jpg">fabiolah</a> (CC BY 3.0)</li>
+<li><b><span class="hu" lang="hu">Szerb templom</span><span class="en" lang="en">Serbian church</span></b> <a href="https://commons.wikimedia.org/wiki/File:Szerb_ortodox_templom,_Sz%C3%A9kesfeh%C3%A9rv%C3%A1r.jpg">Teemeah</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Sz%C3%A9kesfeh%C3%A9rv%C3%A1r_Szent_Iv%C3%A1n_templom.jpg">Lálálá9999</a> (CC0)</li>
+<li><b><span class="hu" lang="hu">Püspöki palota</span><span class="en" lang="en">Bishop’s Palace</span></b> <a href="https://commons.wikimedia.org/wiki/File:P%C3%BCsp%C3%B6ki_Palota_-_Sz%C3%A9kesfeh%C3%A9rv%C3%A1r,_V%C3%A1rosh%C3%A1z_t%C3%A9r_-_panoramio.jpg">Mister No</a> (CC BY 3.0), <a href="https://commons.wikimedia.org/wiki/File:Bishop%27s_Palace,_Sz%C3%A9kesfeh%C3%A9rv%C3%A1r_01.jpg">Antissimo</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:P%C3%BCsp%C3%B6ki_Palota_-_panoramio_(1).jpg">Mister No</a> (CC BY 3.0)</li>
+<li><b><span class="hu" lang="hu">Vasútállomás</span><span class="en" lang="en">Railway station</span></b> <a href="https://commons.wikimedia.org/wiki/File:Vas%C3%BAt%C3%A1llom%C3%A1s._Fortepan_301.jpg">Fortepan / UVATERV</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Sz%C3%A9kesfeh%C3%A9rv%C3%A1r,_vas%C3%BAt%C3%A1llom%C3%A1s,_12.jpg">Random photos 1989</a> (CC0), <a href="https://mandadb.hu/tetel/167364/Vasutallomas"><span class="hu" lang="hu">Képeslap 1922-ből (MaNDA)</span><span class="en" lang="en">Postcard from 1922 (MaNDA)</span></a></li>
+<li><b><span class="hu" lang="hu">Steinbrück mozdony</span><span class="en" lang="en">Steinbrück locomotive</span></b> <a href="https://commons.wikimedia.org/wiki/File:Lokomotive_%E2%80%9ESteinbr%C3%BCck%E2%80%9C_im_TMW.JPG">C.Stadler/Bwag</a> (CC BY-SA 4.0)</li>
+<li><b><span class="hu" lang="hu">Fekete Sas Patikamúzeum</span><span class="en" lang="en">Black Eagle Pharmacy Museum</span></b> <a href="https://commons.wikimedia.org/wiki/File:Szekesfehervar_Fekete_Sas_Patikamuzeum_01.JPG">Attila Král</a> (CC BY-SA 3.0)</li>
+  </ul>
+
+  <h2 id="szovegek"><span class="hu" lang="hu">Szöveges források</span><span class="en" lang="en">Written sources</span></h2>
+  <ol class="refs">
+<li id="f1"><a href="https://library.hungaricana.hu/hu/view/MEGY_FEJE_A013/?pg=4">Kralovánszky Alán: Székesfehérvár X–XI. századi topográfiája. Székesfehérvár évszázadai 1., 1967, 5–60. o.</a> <span class="back">↑ <a href="#a1">972</a></span></li>
+<li id="f2"><a href="https://hu.wikipedia.org/wiki/Sz%C3%A9kesfeh%C3%A9rv%C3%A1r_t%C3%B6rt%C3%A9nete">Székesfehérvár története. Wikipédia</a> <span class="back">↑ <a href="#a1">972</a> <a href="#a2">1018</a> <a href="#a3">1242</a> <a href="#a8">1602–1688</a> <a href="#a10">1790</a></span></li>
+<li id="f3"><a href="https://hu.wikipedia.org/wiki/Nagyboldogasszony-bazilika_(Sz%C3%A9kesfeh%C3%A9rv%C3%A1r)">Nagyboldogasszony-bazilika (Székesfehérvár). Wikipédia</a> <span class="back">↑ <a href="#a2">1018</a> <a href="#a7">1601</a></span></li>
+<li id="f4"><a href="https://pazirik.hu/projekt/szekesfehervar-1205-ben/">Székesfehérvár 1205-ben. Pazirik Kft. (Buzás Gergely és Szabó Zoltán közreműködésével)</a> <span class="back">↑ <a href="#a2">1018</a></span></li>
+<li id="f5"><a href="https://www.szekesfehervar.hu/emlekhelyek-napja-bemutattak-a-nagyboldogasszony-bazilika-bronz-makettjet">Bemutatták a Nagyboldogasszony-bazilika bronz makettjét. szekesfehervar.hu</a> <span class="back">↑ <a href="#a2">1018</a></span></li>
+<li id="f6"><a href="https://library.hungaricana.hu/hu/view/SZFV_Sk_07_Historical/">A Historical and Archival Guide to Székesfehérvár. Székesfehérvár Megyei Jogú Város Levéltára, 2003</a> <span class="back">↑ <a href="#a3">1242</a> <a href="#a5">1543</a> <a href="#a6">1601</a> <a href="#a7">1601</a> <a href="#a8">1602–1688</a> <a href="#a9">1724</a> <a href="#a10">1790</a> <a href="#a11">1806</a> <a href="#a13">1860</a> <a href="#a14">1944</a></span></li>
+<li id="f7"><a href="https://www.szekesfehervar.hu/_upload/editor/2017/onkormanyzat/dokumentumok/projektmenedzsment_iroda/01_SZEKESFEHERVAR_Helyzetelemzo_2_3_resz_140919KGY.pdf">Székesfehérvár integrált településfejlesztési stratégiája, megalapozó vizsgálat, 2014</a> <span class="back">↑ <a href="#a4">1270</a> <a href="#a15">1963</a> <a href="#a16">1979</a> <a href="#a18"><span class="hu" lang="hu">Házak</span><span class="en" lang="en">Houses</span></a></span></li>
+<li id="f8"><a href="https://library.hungaricana.hu/hu/view/MEGY_FEJE_A036/?pg=0">Siklósi Gyula: Székesfehérvár – Palotai kapu, 1999</a> <span class="back">↑ <a href="#a4">1270</a></span></li>
+<li id="f9"><a href="https://library.hungaricana.hu/hu/view/MEGY_FEJE_A015/?pg=37">Gökbilgin Tayyib: Székesfehérvár 1543. évi elfoglalása. Székesfehérvár évszázadai 3., 1977</a> <span class="back">↑ <a href="#a5">1543</a></span></li>
+<li id="f10"><a href="https://library.hungaricana.hu/hu/view/MEGY_FEJE_A015/?pg=15">Sinkovics István: Székesfehérvár a török támadás előestéjén. Székesfehérvár évszázadai 3., 1977</a> <span class="back">↑ <a href="#a5">1543</a></span></li>
+<li id="f11"><a href="https://lexikon.katolikus.hu/S/Sz%C3%A9kesfeh%C3%A9rv%C3%A1r.html">Székesfehérvár. Magyar Katolikus Lexikon</a> <span class="back">↑ <a href="#a5">1543</a> <a href="#a9">1724</a></span></li>
+<li id="f12"><a href="https://library.hungaricana.hu/hu/view/MEGY_FEJE_C008_09_albaregia08_09/?pg=148">Fitz Jenő: Székesfehérvár 1601. évi ostroma egy francia metszeten. Alba Regia 8–9., 1968</a> <span class="back">↑ <a href="#a6">1601</a></span></li>
+<li id="f13"><a href="https://library.hungaricana.hu/hu/view/FEJM_FMTE_19/?pg=12">Szakály Ferenc: Székesfehérvár visszafoglalása 1688. május 19-én. Fejér Megyei Történeti Évkönyv 19., 1989</a> <span class="back">↑ <a href="#a8">1602–1688</a></span></li>
+<li id="f14"><a href="https://library.hungaricana.hu/hu/view/MEGY_FEJE_C042_albaregia42/?pg=50">Demeter Zsófia: Régi és új szerepkörök Székesfehérvár történetében. Alba Regia 42., 2014</a> <span class="back">↑ <a href="#a11">1806</a> <a href="#a12">1843</a> <a href="#a16">1979</a> <a href="#a18"><span class="hu" lang="hu">Házak</span><span class="en" lang="en">Houses</span></a></span></li>
+<li id="f15"><a href="https://library.hungaricana.hu/hu/view/HidakUtak_Megyei_Uttort_szekesfehervar/?pg=0">Juhászné Viniczai Ágnes: Székesfehérvár útjai és hídjai, 1997</a> <span class="back">↑ <a href="#a11">1806</a></span></li>
+<li id="f16"><a href="https://library.hungaricana.hu/hu/view/MEGY_FEJE_A016/?pg=138">B. Lukács Ágnes: Adalék Székesfehérvár és Fejér vármegye népességtörténetéhez az 1820-as években. Székesfehérvár évszázadai 4., 1979</a> <span class="back">↑ <a href="#a12">1843</a></span></li>
+<li id="f17"><a href="https://megallo.mavcsoport.hu/anno/70-eve-nyilt-meg-szekesfehervari-vasutallomas">70 éve nyílt meg a székesfehérvári vasútállomás. MÁV-csoport magazin</a> <span class="back">↑ <a href="#a13">1860</a></span></li>
+<li id="f18"><a href="https://hu.wikipedia.org/wiki/Sz%C3%A9kesfeh%C3%A9rv%C3%A1r_vas%C3%BAt%C3%A1llom%C3%A1s">Székesfehérvár vasútállomás. Wikipédia</a> <span class="back">↑ <a href="#a13">1860</a></span></li>
+<li id="f19"><a href="https://www.suedbahnmuseum.at/at/museum/fahrzeug-sammlung/die-steinbrueck">Die „Steinbrück“. Südbahn Museum</a> <span class="back">↑ <a href="#a13">1860</a></span></li>
+<li id="f20"><a href="https://www.laenderbahn-forum.de/journal/heldenzuege_1859/heldenzuege_1859.html">Heldenzüge 1859. Länderbahn-Forum</a> <span class="back">↑ <a href="#a13">1860</a></span></li>
+<li id="f21"><a href="https://en.wikipedia.org/wiki/Operation_Konrad_III">Operation Konrad III. Wikipedia</a> <span class="back">↑ <a href="#a14">1944</a></span></li>
+<li id="f22"><a href="https://library.hungaricana.hu/hu/view/NEDA_1970_07b/?pg=6">1970. évi népszámlálás 7.b: Székesfehérvár adatai. KSH, 1972</a> <span class="back">↑ <a href="#a14">1944</a> <a href="#a17"><span class="hu" lang="hu">Lakosság</span><span class="en" lang="en">Population</span></a></span></li>
+<li id="f23"><a href="https://megallo.mavcsoport.hu/anno/lagyabb-vonalvezetes">Legát Tibor cikke a székesfehérvári Ikarus-gyárról. MÁV-csoport magazin</a> <span class="back">↑ <a href="#a15">1963</a></span></li>
+<li id="f24"><a href="https://en.wikipedia.org/wiki/Ikarus_(Hungarian_company)">Ikarus (Hungarian company). Wikipedia</a> <span class="back">↑ <a href="#a15">1963</a></span></li>
+<li id="f25"><a href="https://real-j.mtak.hu/22472/3/Statisztikai%20Szemle%201938.03..pdf">Thirring Lajos: Székesfehérvár s Fejérmegye népességének fejlődése és összetétele. Magyar Statisztikai Szemle 16., 1938/3.</a> <span class="back">↑ <a href="#a17"><span class="hu" lang="hu">Lakosság</span><span class="en" lang="en">Population</span></a></span></li>
+<li id="f26"><a href="https://www.ksh.hu/apps/hntr.telepules?p_lang=HU&amp;p_id=14827">Székesfehérvár. KSH Helységnévtár</a> <span class="back">↑ <a href="#a17"><span class="hu" lang="hu">Lakosság</span><span class="en" lang="en">Population</span></a></span></li>
+<li id="f27"><a href="https://library.hungaricana.hu/hu/view/MEGY_FEJE_A013/?pg=126">Nemeskéri János – Kralovánszky Alán: Székesfehérvár X–XI. századi becsült népessége. Székesfehérvár évszázadai 1., 1967</a> <span class="back">↑ <a href="#a17"><span class="hu" lang="hu">Lakosság</span><span class="en" lang="en">Population</span></a></span></li>
+<li id="f28"><a href="https://library.hungaricana.hu/hu/view/FEJM_FMTE_19/?pg=72">Adatok a székesfehérvári szandzsák történetéhez 1543–1688. Fejér Megyei Történeti Évkönyv 19., 1989</a> <span class="back">↑ <a href="#a17"><span class="hu" lang="hu">Lakosság</span><span class="en" lang="en">Population</span></a></span></li>
+<li id="f29"><a href="https://doktori.bibl.u-szeged.hu/1274/1/csurg.h.pdf">Csurgai Horváth József: Székesfehérvár urbanizációja – a városfejlődés a kiegyezés korában. PhD-értekezés, SZTE, 2008</a> <span class="back">↑ <a href="#a18"><span class="hu" lang="hu">Házak</span><span class="en" lang="en">Houses</span></a></span></li>
+  </ol>
+
+  <h2 id="adatok"><span class="hu" lang="hu">Adatok, zene, hangok</span><span class="en" lang="en">Data, music, sounds</span></h2>
+  <ul class="list">
+<li><a href="https://www.openstreetmap.org/copyright"><span class="hu" lang="hu">Mai térkép, épületek, utak: © OpenStreetMap közreműködői (ODbL), Overture Maps, Microsoft</span><span class="en" lang="en">Present-day map, buildings and roads: © OpenStreetMap contributors (ODbL), Overture Maps, Microsoft</span></a></li>
+<li><a href="https://registry.opendata.aws/terrain-tiles/"><span class="hu" lang="hu">Domborzat: AWS Terrain Tiles (Mapzen)</span><span class="en" lang="en">Terrain: AWS Terrain Tiles (Mapzen)</span></a></li>
+<li><a href="https://incompetech.com/"><span class="hu" lang="hu">Zene: Kevin MacLeod – Canon in D Major (CC BY 4.0), vágva, keverve</span><span class="en" lang="en">Music: Kevin MacLeod – Canon in D Major (CC BY 4.0), edited and mixed</span></a></li>
+<li><a href="https://freesound.org/"><span class="hu" lang="hu">Hangok: freesound.org (CC0)</span><span class="en" lang="en">Sounds: freesound.org (CC0)</span></a></li>
+  </ul>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="name">Volt egyszer egy város</span>
+    <ul>
+      <li><a href="https://www.youtube.com/@voltegyszeregyvaros">YouTube</a></li>
+      <li><a href="https://www.tiktok.com/@voltegyszeregyvar">TikTok</a></li>
+      <li><a href="https://www.instagram.com/voltegyszeregyvaros">Instagram</a></li>
+      <li><a href="https://www.facebook.com/voltegyszeregyvaros">Facebook</a></li>
+      <li><a href="https://www.facebook.com/groups/3123947821287075"><span class="hu" lang="hu">Facebook-csoport</span><span class="en" lang="en">Facebook group</span></a></li>
+      <li><a href="https://voltegyszeregyvaros.substack.com">Substack</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+const TITLE = { hu:"Források: Székesfehérvár – Volt egyszer egy város", en:"Sources: Székesfehérvár – Volt egyszer egy város" };
+let lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang") || (navigator.language || "hu").slice(0, 2);
+if (!TITLE[lang]) lang = "en";
+function applyLang(l) {
+  document.documentElement.lang = l;
+  document.title = TITLE[l];
+  document.getElementById("lang").value = l;
+}
+document.getElementById("lang").addEventListener("change", e => {
+  localStorage.setItem("lang", e.target.value);
+  const u = new URL(location); u.searchParams.set("lang", e.target.value); history.replaceState(null, "", u);
+  applyLang(e.target.value);
+});
+applyLang(lang);
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior:"instant" });
+</script>
+</body>
+</html>

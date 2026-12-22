@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Források: Szentendre – Volt egyszer egy város</title>
+<meta name="description" content="Milyen térképek, fényképek és szövegek alapján készült a Szentendre történetét bemutató 3D timelapse film.">
+<meta property="og:title" content="Források: Szentendre – Volt egyszer egy város">
+<meta property="og:image" content="https://voltegyszeregyvaros.com/hero.jpg">
+<meta property="og:url" content="https://voltegyszeregyvaros.com/forrasok/szentendre/">
+<meta property="og:description" content="Milyen térképek, fényképek és szövegek alapján készült a Szentendre történetét bemutató 3D timelapse film.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="hu" href="https://voltegyszeregyvaros.com/forrasok/szentendre/?lang=hu">
+<link rel="alternate" hreflang="en" href="https://voltegyszeregyvaros.com/forrasok/szentendre/?lang=en">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G2TTLKJHE0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G2TTLKJHE0');</script>
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=barlow-condensed:600,700|source-serif-4:400,400i,600&display=swap">
+<style>
+  :root {
+    --paper:#EEF1EC; --sheet:#F8FAF6; --ink:#16233A; --muted:#566273; --line:#CBD2CA;
+    --ochre:#D9A21F; --ochre-ink:#8A5F0A; --night:#16233A;
+    --display:"Barlow Condensed", "Arial Narrow", sans-serif;
+    --text:"Source Serif 4", Georgia, serif;
+    --ui:system-ui, -apple-system, "Segoe UI", sans-serif;
+    --bar:60px;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:calc(var(--bar) + 16px); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  body { margin:0; background:var(--paper); color:var(--ink); font:18px/1.65 var(--text); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  :focus-visible { outline:3px solid var(--ochre); outline-offset:3px; border-radius:3px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+
+  /* top bar */
+  .bar { position:sticky; top:0; z-index:10; height:var(--bar); background:rgba(22,35,58,.96); color:var(--sheet); backdrop-filter:blur(6px); }
+  .bar .wrap { height:100%; display:flex; align-items:center; gap:28px; }
+  .brand { font:700 21px/1 var(--display); letter-spacing:.01em; text-decoration:none; margin-right:auto; }
+  .bar nav { display:flex; gap:22px; font:500 15px/1 var(--ui); }
+  .bar nav a { text-decoration:none; color:#C9D1DD; padding:6px 0; border-bottom:2px solid transparent; }
+  .bar nav a:hover { color:#fff; border-bottom-color:var(--ochre); }
+  .lang { position:relative; }
+  .lang select { appearance:none; font:600 14px/1 var(--ui); color:var(--sheet); background:transparent; border:1px solid rgba(255,255,255,.35); border-radius:6px; padding:8px 30px 8px 12px; cursor:pointer; }
+  .lang select option { color:var(--ink); }
+  .lang::after { content:""; position:absolute; right:12px; top:50%; width:7px; height:7px; border-right:2px solid var(--sheet); border-bottom:2px solid var(--sheet); transform:translateY(-70%) rotate(45deg); pointer-events:none; }
+  @media (max-width:720px) { .brand { display:none; } .bar .wrap { gap:12px; } .bar nav { gap:13px; font-size:13.5px; margin-right:auto; } .lang select { padding:7px 26px 7px 9px; font-size:13px; } }
+  @media (max-width:380px) { .bar nav a[href="/#keszits"] { display:none; } }
+
+  html[lang="hu"] .en, html[lang="en"] .hu { display:none; }
+
+  .page { max-width:860px; padding-bottom:72px; }
+  .page h1 { font:700 clamp(2.1rem, 4.6vw, 3.25rem)/1.05 var(--display); margin:56px 0 18px; }
+  .page h2 { font:700 2rem/1 var(--display); margin:64px 0 20px; padding-bottom:10px; border-bottom:2px solid var(--ink); }
+  .page a { text-decoration-color:var(--ochre); text-decoration-thickness:2px; text-underline-offset:3px; }
+  .page ul, .page ol { margin:0; padding:0; }
+  .page li { overflow-wrap:anywhere; }
+  .page li:target { background:#F3E7C4; box-shadow:0 0 0 8px #F3E7C4; }
+  .toc { list-style:none; display:flex; flex-wrap:wrap; gap:8px 22px; font:600 15px/1.4 var(--ui); }
+
+  .claims { list-style:none; }
+  .claims li { display:grid; grid-template-columns:7.5rem 1fr; gap:4px 20px; }
+  .claims li + li { margin-top:30px; }
+  .claims .year { font:700 1.55rem/1.15 var(--display); color:var(--ochre-ink); }
+  .claims h3 { font:700 1.55rem/1.15 var(--display); margin:0 0 6px; }
+  .claims p { margin:0; }
+  .claims .note { margin-top:6px; color:var(--muted); font-size:16px; line-height:1.55; }
+  .page sup { font:600 12px/0 var(--ui); margin-left:2px; white-space:nowrap; }
+  .page sup a { text-decoration:none; color:var(--ochre-ink); padding:4px 1px; }
+  .page sup a:hover { text-decoration:underline; }
+  @media (max-width:600px) { .claims li { grid-template-columns:1fr; } }
+
+  .list { list-style:none; font-size:17px; line-height:1.5; }
+  .list li + li { margin-top:9px; }
+  .maps li { display:grid; grid-template-columns:7.5rem 1fr; gap:20px; }
+  .maps .when { color:var(--muted); }
+  @media (max-width:600px) { .maps li { grid-template-columns:5.2rem 1fr; gap:12px; } }
+  .photos b { font-weight:600; display:block; }
+  .photos li + li { margin-top:14px; }
+  .lead { margin:0 0 18px; }
+  .page .refs { padding-left:2.2em; font-size:17px; line-height:1.5; }
+  .refs li + li { margin-top:9px; }
+  .refs .back { font:13px/1.4 var(--ui); color:var(--muted); white-space:normal; }
+  .refs .back a { text-decoration:none; }
+  .refs .back a:hover { text-decoration:underline; }
+
+  footer { background:var(--night); color:#C9D1DD; font:15px/1.5 var(--ui); }
+  footer .wrap { padding:28px 24px 36px; display:flex; justify-content:space-between; align-items:center; gap:16px 28px; flex-wrap:wrap; }
+  footer .name { font:700 19px/1 var(--display); color:var(--sheet); }
+  footer ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px 22px; }
+  footer a { text-decoration:none; }
+  footer a:hover { color:#fff; text-decoration:underline; text-decoration-color:var(--ochre); }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="/">Volt egyszer egy város</a>
+    <nav aria-label="Menü">
+      <a href="/#filmek"><span class="hu" lang="hu">Filmek</span><span class="en" lang="en">Films</span></a>
+      <a href="/#keszits"><span class="hu" lang="hu">Készíts te is</span><span class="en" lang="en">Make one</span></a>
+      <a href="/#rolunk"><span class="hu" lang="hu">Rólunk</span><span class="en" lang="en">About</span></a>
+      <a href="/#kapcsolat"><span class="hu" lang="hu">Kapcsolat</span><span class="en" lang="en">Contact</span></a>
+    </nav>
+    <label class="lang">
+      <select id="lang" aria-label="Nyelv / Language">
+        <option value="hu">Magyar</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+  </div>
+</div>
+
+<main class="wrap page">
+  <h1><span class="hu" lang="hu">Források: Szentendre</span><span class="en" lang="en">Sources: Szentendre</span></h1>
+  <ul class="toc">
+    <li><a href="#allitasok"><span class="hu" lang="hu">Állítások</span><span class="en" lang="en">Claims</span></a></li>
+    <li><a href="#terkepek"><span class="hu" lang="hu">Térképek</span><span class="en" lang="en">Maps</span></a></li>
+    <li><a href="#fotok"><span class="hu" lang="hu">Fényképek</span><span class="en" lang="en">Photographs</span></a></li>
+    <li><a href="#szovegek"><span class="hu" lang="hu">Szöveges források</span><span class="en" lang="en">Written sources</span></a></li>
+    <li><a href="#adatok"><span class="hu" lang="hu">Adatok, zene, hangok</span><span class="en" lang="en">Data, music, sounds</span></a></li>
+  </ul>
+
+  <h2 id="allitasok"><span class="hu" lang="hu">Állítások</span><span class="en" lang="en">Claims</span></h2>
+  <ol class="claims">
+<li id="a1"><div class="year">100</div><div><h3><span class="hu" lang="hu">Római tábor őrzi a határt</span><span class="en" lang="en">A Roman fort guards the border</span></h3><p><span class="hu" lang="hu">Ulcisia Castra, a 205 × 134 méteres kőtábor a Bükkös-pataktól délre állt, a Duna menti határ védelmére.</span><span class="en" lang="en">Ulcisia Castra, a stone fort of 205 × 134 metres, stood south of the Bükkös stream to protect the Danube frontier.</span><sup><a href="#f1">[1]</a><a href="#f2">[2]</a><a href="#f3">[3]</a></sup></p><p class="note"><span class="hu" lang="hu">A fából és földből épült tábor 81 és 117 közötti, a kőtábor a 2. században készült el. A pontos évről a források eltérnek.</span><span class="en" lang="en">The timber and earth fort dates from between 81 and 117, the stone fort from the 2nd century. The sources differ on the exact year.</span></p></div></li>
+<li id="a2"><div class="year">1146</div><div><h3><span class="hu" lang="hu">Először említik Szentendrét</span><span class="en" lang="en">Szentendre is first mentioned</span></h3><p><span class="hu" lang="hu">A település neve egy 1146-ban kelt végrendeletben szerepel először, Sanctus Andreas alakban.</span><span class="en" lang="en">The name first appears in a will dated 1146, as Sanctus Andreas.</span><sup><a href="#f4">[4]</a></sup></p><p class="note"><span class="hu" lang="hu">A középkori falu házainak száma és helye becslés.</span><span class="en" lang="en">The number and position of the medieval houses are estimates.</span></p></div></li>
+<li id="a3"><div class="year">1690</div><div><h3><span class="hu" lang="hu">Szerbek telepednek le</span><span class="en" lang="en">Serbs settle here</span></h3><p><span class="hu" lang="hu">III. Csernojevics Arzén pátriárkával mintegy 6000 szerb érkezett a szinte üres városba.</span><span class="en" lang="en">About 6,000 Serbs arrived in the almost empty town with Patriarch Arsenije III Čarnojević.</span><sup><a href="#f5">[5]</a><a href="#f6">[6]</a></sup></p></div></li>
+<li id="a4"><div class="year">1710</div><div><h3><span class="hu" lang="hu">Templomok épülnek</span><span class="en" lang="en">Churches are built</span></h3><p><span class="hu" lang="hu">A Szent János-templomot 1710-ben állították helyre. Az Opovacska 1746-ban, a Blagovesztenszka 1752–1754-ben épült, a Belgrád-székesegyházat 1764-ben szentelték fel, a Péter-Pál-templom 1791-re készült el.</span><span class="en" lang="en">Saint John’s Church was restored in 1710. The Opovačka was built in 1746 and the Blagoveštenska in 1752–1754, the Belgrade Cathedral was consecrated in 1764, and Saints Peter and Paul was finished by 1791.</span><sup><a href="#f7">[7]</a><a href="#f5">[5]</a><a href="#f8">[8]</a><a href="#f9">[9]</a></sup></p><p class="note"><span class="hu" lang="hu">A székesegyház építésének kezdetére a források 1756-ot, 1758-at és 1762-t is írnak.</span><span class="en" lang="en">The sources give 1756, 1758 and 1762 for the start of work on the cathedral.</span><sup><a href="#f5">[5]</a><a href="#f10">[10]</a><a href="#f7">[7]</a></sup></p></div></li>
+<li id="a5"><div class="year">1763</div><div><h3><span class="hu" lang="hu">A szerb kereskedők keresztet emelnek</span><span class="en" lang="en">The Serbian merchants put up a cross</span></h3><p><span class="hu" lang="hu">A Fő téri keresztet a szerb kalmárok társasága állíttatta, hálából, mert a pestis elkerülte a várost.</span><span class="en" lang="en">The cross on the main square was put up by the Serbian merchants’ association, in thanks that the plague had spared the town.</span><sup><a href="#f5">[5]</a><a href="#f6">[6]</a><a href="#f4">[4]</a></sup></p></div></li>
+<li id="a6"><div class="year">1800</div><div><h3><span class="hu" lang="hu">Tűzvész pusztít</span><span class="en" lang="en">Fire strikes the town</span></h3><p><span class="hu" lang="hu">Július 25-én leégett a Péter-Pál-templom, a harangjai megolvadtak, és leégett az iskola teteje is.</span><span class="en" lang="en">On 25 July Saints Peter and Paul burned down, its bells melted, and the school lost its roof.</span><sup><a href="#f5">[5]</a><a href="#f7">[7]</a><a href="#f4">[4]</a></sup></p><p class="note"><span class="hu" lang="hu">A tűz pontos kiterjedését nem ismerjük.</span><span class="en" lang="en">The exact extent of the fire is not known.</span></p></div></li>
+<li id="a7"><div class="year">1838</div><div><h3><span class="hu" lang="hu">177 házat dönt le a Duna</span><span class="en" lang="en">The Danube knocks down 177 houses</span></h3><p><span class="hu" lang="hu">A március 13-i árvíz elöntötte az alsó városrészeket, és 177 házat döntött romba.</span><span class="en" lang="en">The flood of 13 March covered the lower parts of the town and brought down 177 houses.</span><sup><a href="#f5">[5]</a><a href="#f4">[4]</a></sup></p><p class="note"><span class="hu" lang="hu">Egy másik forrás 172 házat ír.</span><span class="en" lang="en">Another source says 172 houses.</span><sup><a href="#f11">[11]</a></sup></p></div></li>
+<li id="a8"><div class="year">1888</div><div><h3><span class="hu" lang="hu">Megérkezik a HÉV</span><span class="en" lang="en">The suburban railway arrives</span></h3><p><span class="hu" lang="hu">A gőzvontatású vonal 1888. augusztus 17-én nyílt meg.</span><span class="en" lang="en">The steam-hauled line opened on 17 August 1888.</span><sup><a href="#f12">[12]</a><a href="#f5">[5]</a></sup></p><p class="note"><span class="hu" lang="hu">A mozdony a vonalon ekkor használt típust követi, a kocsik hossza és színe becslés.</span><span class="en" lang="en">The engine follows a type used on the line at the time; the length and colour of the carriages are estimates.</span><sup><a href="#f13">[13]</a></sup></p></div></li>
+<li id="a9"><div class="year">1926</div><div><h3><span class="hu" lang="hu">Megalakul a művésztelep</span><span class="en" lang="en">The artists’ colony is founded</span></h3><p><span class="hu" lang="hu">Nyolc fiatal festő nyári telepet alapított a Duna-parton.</span><span class="en" lang="en">Eight young painters founded a summer colony by the Danube.</span><sup><a href="#f14">[14]</a><a href="#f15">[15]</a><a href="#f16">[16]</a></sup></p><p class="note"><span class="hu" lang="hu">A Wikipédia várostörténete 1929-et ír.</span><span class="en" lang="en">The town’s history on Wikipedia gives 1929.</span><sup><a href="#f4">[4]</a></sup></p></div></li>
+<li id="a10"><div class="year">1935</div><div><h3><span class="hu" lang="hu">Gátat épít a város</span><span class="en" lang="en">The town builds a dyke</span></h3><p><span class="hu" lang="hu">A Duna-parti töltés az 1930-as években épült, 1965-ben megmagasították.</span><span class="en" lang="en">The dyke along the Danube was built in the 1930s and raised in 1965.</span><sup><a href="#f17">[17]</a><a href="#f18">[18]</a></sup></p><p class="note"><span class="hu" lang="hu">Az építés pontos évét nem ismerjük, az 1935 becslés.</span><span class="en" lang="en">The exact year is not known; 1935 is an estimate.</span></p></div></li>
+<li id="a11"><div class="year">1944</div><div><h3><span class="hu" lang="hu">Eléri a várost a front</span><span class="en" lang="en">The front reaches the town</span></h3><p><span class="hu" lang="hu">A szovjet csapatok december 26-án Pomáz felől érték el Szentendrét és a Dunát.</span><span class="en" lang="en">Soviet troops reached Szentendre and the Danube from the direction of Pomáz on 26 December.</span><sup><a href="#f19">[19]</a><a href="#f20">[20]</a></sup></p></div></li>
+<li id="a12"><div class="year">1970</div><div><h3><span class="hu" lang="hu">Felépül az első lakótelep</span><span class="en" lang="en">The first housing estate is built</span></h3><p><span class="hu" lang="hu">A Rózsakert első 90 lakását 1969 júniusában kezdték építeni, és 1970 decemberében adták át.</span><span class="en" lang="en">Work on the first 90 flats of the Rózsakert estate began in June 1969, and they were handed over in December 1970.</span><sup><a href="#f21">[21]</a><a href="#f4">[4]</a></sup></p></div></li>
+<li id="a13"><div class="year">1974</div><div><h3><span class="hu" lang="hu">Épül a püspökmajori lakótelep</span><span class="en" lang="en">The Püspökmajor estate is being built</span></h3><p><span class="hu" lang="hu">A lakótelep nagy része 1974 és 1984 között épült.</span><span class="en" lang="en">Most of the estate was built between 1974 and 1984.</span><sup><a href="#f22">[22]</a><a href="#f4">[4]</a></sup></p><p class="note"><span class="hu" lang="hu">Egy 1972-es újságcikk szerint az első lakások építése már akkor folyt.</span><span class="en" lang="en">According to a 1972 newspaper article, work on the first flats was already under way.</span><sup><a href="#f23">[23]</a></sup></p></div></li>
+<li id="a14"><div class="year">1978</div><div><h3><span class="hu" lang="hu">Megépül az elkerülő út</span><span class="en" lang="en">The bypass is built</span></h3><p><span class="hu" lang="hu">A 11-es út új szakasza a Szentlászlói útig 1978-ra, az Ady Endre útig nagyjából 1982-ig készült el.</span><span class="en" lang="en">The new section of Road 11 was finished as far as Szentlászlói út by 1978, and to Ady Endre út by about 1982.</span><sup><a href="#f24">[24]</a></sup></p></div></li>
+<li id="a15"><div class="year">2012</div><div><h3><span class="hu" lang="hu">Mobilgát épül</span><span class="en" lang="en">A mobile flood wall is built</span></h3><p><span class="hu" lang="hu">A Péter Pál utca és a Bem utca között 333 méteren elbontották a régi töltést, a helyére 2013-ra 1,8 méter magas, szükség esetén felállítható fal került.</span><span class="en" lang="en">Between Péter Pál utca and Bem utca 333 metres of the old dyke were removed, and by 2013 a 1.8-metre wall that can be put up when needed took its place.</span><sup><a href="#f25">[25]</a><a href="#f26">[26]</a><a href="#f27">[27]</a></sup></p></div></li>
+<li id="a16"><div class="year"><span class="hu" lang="hu">Lakosság</span><span class="en" lang="en">Population</span></div><div><p><span class="hu" lang="hu">A film összeírások és népszámlálások adatait mutatja, közöttük számított értékekkel. Néhány adat a forrásokból: 3186 fő (1832), 4683 (1870), 12 839 (1970), 25 310 (2011).</span><span class="en" lang="en">The film shows survey and census figures, with calculated values in between. Some figures from the sources: 3,186 (1832), 4,683 (1870), 12,839 (1970), 25,310 (2011).</span><sup><a href="#f4">[4]</a><a href="#f28">[28]</a></sup></p><p class="note"><span class="hu" lang="hu">Az 1690 és 1773 közötti számok korabeli összeírásokon alapuló becslések.</span><span class="en" lang="en">Figures between 1690 and 1773 are estimates from surveys of the time.</span><sup><a href="#f29">[29]</a><a href="#f30">[30]</a></sup></p></div></li>
+<li id="a17"><div class="year"><span class="hu" lang="hu">Házak</span><span class="en" lang="en">Houses</span></div><div><p><span class="hu" lang="hu">A mai épületek alaprajzából indultunk ki. Azt, hogy melyik városrész mikor épült be, régi térképekből és helytörténeti munkákból vettük.</span><span class="en" lang="en">We started from today’s building footprints. When each district was built up comes from old maps and local histories.</span><sup><a href="#f31">[31]</a><a href="#f32">[32]</a><a href="#f33">[33]</a><a href="#f34">[34]</a></sup></p><p class="note"><span class="hu" lang="hu">A legtöbb régi ház kora és helye becslés.</span><span class="en" lang="en">The age and position of most old houses are estimates.</span></p></div></li>
+  </ol>
+
+  <h2 id="terkepek"><span class="hu" lang="hu">Térképek és látképek</span><span class="en" lang="en">Maps and views</span></h2>
+  <ul class="list maps">
+<li><span class="when"><span class="hu" lang="hu">Római kor</span><span class="en" lang="en">Roman era</span></span> <span><a href="https://commons.wikimedia.org/wiki/File:Kastell_Szentendre_Lageplan.png"><span class="hu" lang="hu">A tábor alaprajza</span><span class="en" lang="en">Plan of the fort</span></a>, Wikimedia Commons</span></li>
+<li><span class="when">1806–69</span> <span><a href="https://commons.wikimedia.org/wiki/File:Szentendre_t%C3%A9rk%C3%A9p_2.jpg"><span class="hu" lang="hu">Második katonai felmérés</span><span class="en" lang="en">Second Military Survey</span></a>, Wikimedia Commons</span></li>
+<li><span class="when">1884</span> <span><a href="https://commons.wikimedia.org/wiki/File:Szentendre_t%C3%A9rk%C3%A9p_3.jpg"><span class="hu" lang="hu">Harmadik katonai felmérés</span><span class="en" lang="en">Third Military Survey</span></a>, Wikimedia Commons</span></li>
+  </ul>
+
+  <h2 id="fotok"><span class="hu" lang="hu">Fényképek</span><span class="en" lang="en">Photographs</span></h2>
+  <p class="lead"><span class="hu" lang="hu">Az első négy a filmben is látszik, a többi alapján az épületek és a gát készült.</span><span class="en" lang="en">The first four appear in the film; the buildings and the dyke were modelled on the others.</span></p>
+  <ul class="list photos">
+<li><b><span class="hu" lang="hu">Pestiskereszt, 1968</span><span class="en" lang="en">Plague Cross, 1968</span></b> <a href="https://commons.wikimedia.org/wiki/File:Szentendre,_Pestis_kereszt,_m%C3%B6g%C3%B6tte_F%C5%91_t%C3%A9r_2-5._Fortepan_16477.jpg">Fortepan / Tóth Károly dr</a> (CC BY-SA 3.0)</li>
+<li><b><span class="hu" lang="hu">HÉV-végállomás, 1957</span><span class="en" lang="en">Railway terminus, 1957</span></b> <a href="https://commons.wikimedia.org/wiki/File:Szentendre,_H%C3%89V_v%C3%A9g%C3%A1llom%C3%A1s._Fortepan_528.jpg">Fortepan / UVATERV</a> (CC BY-SA 3.0)</li>
+<li><b><span class="hu" lang="hu">Pirk János festő, 1978</span><span class="en" lang="en">The painter János Pirk, 1978</span></b> <a href="https://commons.wikimedia.org/wiki/File:Szam%C3%A1r_hegy,_Bart%C3%B3k_B%C3%A9la_utca,_Pirk_J%C3%A1nos_fest%C5%91m%C5%B1v%C3%A9sz._Fortepan_23524.jpg">Fortepan / Déri György</a> (CC BY-SA 3.0)</li>
+<li><b><span class="hu" lang="hu">Árvíz a Dunakorzón, 2013</span><span class="en" lang="en">Flood on the Danube promenade, 2013</span></b> <a href="https://commons.wikimedia.org/wiki/File:Szentendre_Dunakorz%C3%B3_%C3%A1rv%C3%ADz_2013-06-08.jpg">Tomcsy</a> (CC BY-SA 3.0)</li>
+<li><b><span class="hu" lang="hu">Belgrád-székesegyház</span><span class="en" lang="en">Belgrade Cathedral</span></b> <a href="https://commons.wikimedia.org/wiki/File:G%C3%B6r%C3%B6gkeleti_p%C3%BCsp%C3%B6ki_sz%C3%A9kesegyh%C3%A1z_(Belgr%C3%A1d-templom)_(7388._sz%C3%A1m%C3%BA_m%C5%B1eml%C3%A9k)_4.jpg">Szvitek Péter</a> (CC BY 2.5 hu), <a href="https://commons.wikimedia.org/wiki/File:Szentendrei_szerb_ortodox_sz%C3%A9kesegyh%C3%A1z.jpg">Petru suciu</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:20190502_Cerkiew_Belgradzka_w_Szentendre_1423_2099_DxO.jpg">Jakub Hałun</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Belgrade_Church_2010,_Szentendre_-_panoramio_-_77csoda_(2).jpg">77csoda</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Belgrade_Church_in_Szentendre_IMG_0371.JPG">Bjoertvedt</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Szentendrei-Duna_partja_a_szerb_ortodox_templommal.jpg">Rimanóczy Jenő</a> (CC BY-SA 3.0)</li>
+<li><b><span class="hu" lang="hu">Blagovesztenszka</span><span class="en" lang="en">Blagoveštenska Church</span></b> <a href="https://commons.wikimedia.org/wiki/File:G%C3%B6mbak%C3%A1cokkal_k%C3%B6r%C3%BCl%C3%BCltetett_kereszt_Szentendre_F%C5%91_ter%C3%A9n.jpg">Pusztella</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:20190502_Cerkiew_Zwiastowania_w_Szentendre_1426_2110_DxO.jpg">Jakub Hałun</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Blagovestenska_Church_II_(34902082372).jpg">Andrew Moore from Johannesburg, South Africa</a> (CC BY-SA 2.0), <a href="https://commons.wikimedia.org/wiki/File:Blagove%C5%A1tenski_church_(Szentendre)_IMG_0503.JPG">Bjoertvedt</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:20190502_Annunciation_Church,_Szentendre_1426_2111_DxO.jpg">Jakub Hałun</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Blagovestenska_Church,_Szentendre-34902037052.jpg">Andrew Moore</a> (CC BY-SA 2.0)</li>
+<li><b><span class="hu" lang="hu">Preobrazsenszka</span><span class="en" lang="en">Preobraženska Church</span></b> <a href="https://commons.wikimedia.org/wiki/File:View_from_Bart%C3%B3k_B%C3%A9la_street._Preobrazsenszka_church_-_Szentendre.JPG">Globetrotter19</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Szentendre_a_dombok_fel%C5%91l.jpg">Kapeter77</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Preobrazsenszka-templom_nyugati_homlokzat.jpg">Zello</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Preobrazsenszka-templom_Szentendre.JPG">Wikimedia Commons</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Szentendre_IMG_3513.jpg">Imoti95</a> (CC0)</li>
+<li><b><span class="hu" lang="hu">Pozsarevacska</span><span class="en" lang="en">Požarevačka Church</span></b> <a href="https://commons.wikimedia.org/wiki/File:Pozsarevacska_Church,_Szentendre_IMG_0526.JPG">Bjoertvedt</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Pozsarevacska_Church,_Szentendre_IMG_0299.JPG">Bjoertvedt</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Szentendre,_hlavn%C3%AD_ulice_a_kostel_Po%C5%BEareva%C4%8Dka.jpg">Aktron</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Szentendre_city_view_02.jpg">MOs810</a> (CC BY 4.0), <a href="https://commons.wikimedia.org/wiki/File:Szentendre,_Hungary_-_panoramio_(114).jpg">Mister No</a> (CC BY 3.0)</li>
+<li><b><span class="hu" lang="hu">Szent János-templom</span><span class="en" lang="en">Saint John’s Church</span></b> <a href="https://commons.wikimedia.org/wiki/File:20190502_Castle_church_in_Szentendre_1416_2084_DxO.jpg">Jakub Hałun</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Saint_John_the_Baptist_church_in_Visegr%C3%A1d_2023_(3).jpg">MOs810</a> (CC BY 4.0), <a href="https://commons.wikimedia.org/wiki/File:Szentendre,_kostel_svat%C3%A9ho_Jana_K%C5%99titele_02.jpg">Aktron</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Szentendre_IMG_0321_Saint_J%C3%A1nos_Roman_Catholic_Parish_Church.JPG">Bjoertvedt</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:20190502Ko%C5%9Bci%C3%B3%C5%82_parafialny_%C5%9Bw._Jana_Chrzciciela_w_Szentendre_1418_2091_DxO.jpg">Jakub Hałun</a> (CC BY-SA 4.0)</li>
+<li><b><span class="hu" lang="hu">Péter-Pál-templom</span><span class="en" lang="en">Saints Peter and Paul Church</span></b> <a href="https://commons.wikimedia.org/wiki/File:20190502_ko%C5%9Bci%C3%B3%C5%82_%C5%9Awi%C4%99tych_Piotra_i_Paw%C5%82a_w_Szentendre_1419_2094_DxO.jpg">Jakub Hałun</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Saints_Peter_and_Paul_Church,_2011_Szentendre,_Hungary_-_panoramio_(104).jpg">Mister No</a> (CC BY 3.0), <a href="https://commons.wikimedia.org/wiki/File:20190502_Kucsera_Street,_Szentendre_1248_2065_DxO.jpg">Jakub Hałun</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Szentendre_IMG_0327.JPG">Bjoertvedt</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Szentendre_peter_paul_caht_church_IMG_0306.JPG">Bjoertvedt</a> (CC BY-SA 4.0)</li>
+<li><b><span class="hu" lang="hu">Református templom (Opovacska)</span><span class="en" lang="en">Reformed church (Opovačka)</span></b> <a href="https://commons.wikimedia.org/wiki/File:Former_Opovacska_Church._Monument_ID_7394_Baroque,_1746-1777._Now_Protestant_church._Single_nave._Mid-tower._-_Szentendre,_R%C3%A1k%C3%B3czi_street_14.JPG">Globetrotter19</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Szentendrei_reform%C3%A1tus_templom_01.jpg">Zello</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:R%C3%A1k%C3%B3czi_Ferenc_Street,_Szentendre_01.jpg">Antissimo</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:R%C3%A1k%C3%B3czi_utca,_Szentendre,_2006_(01).jpg">Bahnfrend</a> (CC BY-SA 4.0)</li>
+<li><b><span class="hu" lang="hu">Városháza</span><span class="en" lang="en">Town hall</span></b> <a href="https://commons.wikimedia.org/wiki/File:Szentendre_town_hall_IMG_0313.JPG">Bjoertvedt</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Szentendre_town_hall_IMG_0328.JPG">Bjoertvedt</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Szentendre_City_Hall.jpg">Antissimo</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:V%C3%A1rosh%C3%A1z_Square,_Szentendre.jpg">Antissimo</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Szentendre_V%C3%A1rosh%C3%A1za.JPG">Wikimedia Commons</a> (CC0)</li>
+<li><b><span class="hu" lang="hu">Pestiskereszt</span><span class="en" lang="en">Plague Cross</span></b> <a href="https://commons.wikimedia.org/wiki/File:20190502_Black_Death_Cross,_Szentendre_1413_2081_DxO.jpg">Jakub Hałun</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Szerb_(kalm%C3%A1r)_kereszt._Pestis_kereszt,_barokk_(1763.)._F%C5%91_t%C3%A9r,_2011_Szentendre,_Hungary_-_panoramio_(102).jpg">Mister No</a> (CC BY 3.0), <a href="https://commons.wikimedia.org/wiki/File:Szentenre_f%C5%91_t%C3%A9r_IMG_0502.jpg">Bjoertvedt</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:G%C3%B6mbak%C3%A1cokkal_k%C3%B6r%C3%BCl%C3%BCltetett_kereszt_Szentendre_F%C5%91_ter%C3%A9n.jpg">Pusztella</a> (CC BY-SA 4.0)</li>
+<li><b><span class="hu" lang="hu">Ferenczy Múzeum</span><span class="en" lang="en">Ferenczy Museum</span></b> <a href="https://commons.wikimedia.org/wiki/File:Pajor-h%C3%A1z,_Szentendre.JPG">Kempelen</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Szentendre_kossuth_lajos_utca_IMG_0295_Ferenczy_museum.JPG">Bjoertvedt</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Kossuth_Lajos_street,_Szentendre_02.jpg">Antissimo</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:F%C5%91_t%C3%A9r_(Szentendre),_2006_(01).jpg">Bahnfrend</a> (CC BY-SA 4.0)</li>
+<li><b><span class="hu" lang="hu">Duna-parti töltés</span><span class="en" lang="en">Danube dyke</span></b> <a href="https://commons.wikimedia.org/wiki/File:Belv%C3%A1rosi_Duna-part._Fortepan_50785.jpg">Fortepan / Nagy Gyula</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Duna_korz%C3%B3_a_G%C3%B6r%C3%B6g_utca_k%C3%B6rny%C3%A9k%C3%A9n._Fortepan_23539.jpg">Fortepan / Déri György</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:P%C3%A1ros_portr%C3%A9_1958,_Szentendre,_Belv%C3%A1rosi_Duna-part._Fortepan_19154.jpg">Fortepan / Umann Kornél</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Szentendre,_Dunakorz%C3%B3_(Somogyi-Bacs%C3%B3_part)_a_R%C3%A9v_utc%C3%A1n%C3%A1l_a_belv%C3%A1ros_fel%C3%A9_n%C3%A9zve._Fortepan_529.jpg">Fortepan / UVATERV</a> (CC BY-SA 3.0)</li>
+  </ul>
+
+  <h2 id="szovegek"><span class="hu" lang="hu">Szöveges források</span><span class="en" lang="en">Written sources</span></h2>
+  <ol class="refs">
+<li id="f1"><a href="https://library.hungaricana.hu/hu/view/MEGY_PEST_PMMIK_2008_036/?pg=76">Maróti Éva: A Roman auxiliary fort at Szentendre (1st–4th centuries AD). Perspectives on the Past, 2008, 75–78. o.</a> <span class="back">↑ <a href="#a1">100</a></span></li>
+<li id="f2"><a href="https://de.wikipedia.org/wiki/Kastell_Szentendre">Kastell Szentendre. Wikipedia</a> <span class="back">↑ <a href="#a1">100</a></span></li>
+<li id="f3"><a href="https://hu.wikipedia.org/wiki/Ulcisia">Ulcisia. Wikipédia</a> <span class="back">↑ <a href="#a1">100</a></span></li>
+<li id="f4"><a href="https://hu.wikipedia.org/wiki/Szentendre">Szentendre. Wikipédia</a> <span class="back">↑ <a href="#a2">1146</a> <a href="#a5">1763</a> <a href="#a6">1800</a> <a href="#a7">1838</a> <a href="#a9">1926</a> <a href="#a12">1970</a> <a href="#a13">1974</a> <a href="#a16"><span class="hu" lang="hu">Lakosság</span><span class="en" lang="en">Population</span></a></span></li>
+<li id="f5"><a href="https://lexikon.katolikus.hu/S/Szentendre.html">Szentendre. Magyar Katolikus Lexikon</a> <span class="back">↑ <a href="#a3">1690</a> <a href="#a4">1710</a> <a href="#a5">1763</a> <a href="#a6">1800</a> <a href="#a7">1838</a> <a href="#a8">1888</a></span></li>
+<li id="f6"><a href="https://iranyszentendre.hu/en/tortenelmunk/szveti-ondrej/">Szveti Ondrej. Irány Szentendre</a> <span class="back">↑ <a href="#a3">1690</a> <a href="#a5">1763</a></span></li>
+<li id="f7"><a href="https://iranyszentendre.hu/app/uploads/2018/06/templomok_HUN_ENG_online.pdf">Templomok / Churches. Szentendre és Térsége TDM</a> <span class="back">↑ <a href="#a4">1710</a> <a href="#a6">1800</a></span></li>
+<li id="f8"><a href="https://hu.wikipedia.org/wiki/Blagovestenszka_g%C3%B6r%C3%B6gkeleti_templom_(Szentendre)">Blagovestenszka görögkeleti templom (Szentendre). Wikipédia</a> <span class="back">↑ <a href="#a4">1710</a></span></li>
+<li id="f9"><a href="https://www.semu.hu/en/churches-and-monasteries/cathedral-szentendre/">Cathedral, Szentendre. Szerb Egyházi Múzeum</a> <span class="back">↑ <a href="#a4">1710</a></span></li>
+<li id="f10"><a href="https://hu.wikipedia.org/wiki/Belgr%C3%A1d-sz%C3%A9kesegyh%C3%A1z_(Szentendre)">Belgrád-székesegyház (Szentendre). Wikipédia</a> <span class="back">↑ <a href="#a4">1710</a></span></li>
+<li id="f11"><a href="https://iranyszentendre.hu/en/tortenelmunk/szent-endre/">Szent Endre. Irány Szentendre</a> <span class="back">↑ <a href="#a7">1838</a></span></li>
+<li id="f12"><a href="https://hu.wikipedia.org/wiki/H5-%C3%B6s_H%C3%89V">H5-ös HÉV. Wikipédia</a> <span class="back">↑ <a href="#a8">1888</a></span></li>
+<li id="f13"><a href="https://villamosok.hu/bhev/jarmuvek/goz/">A BHÉV gőzmozdonyai. villamosok.hu</a> <span class="back">↑ <a href="#a8">1888</a></span></li>
+<li id="f14"><a href="https://iranyszentendre.hu/en/iranytu/the-short-history-of-szentendre/">The short history of Szentendre. Irány Szentendre</a> <span class="back">↑ <a href="#a9">1926</a></span></li>
+<li id="f15"><a href="https://welovebudapest.com/cikk/2025/09/14/szentendrei-regi-muvesztelep-tortenete/">A Szentendrei Régi Művésztelep története. We Love Budapest, 2025</a> <span class="back">↑ <a href="#a9">1926</a></span></li>
+<li id="f16"><a href="https://welovebudapest.com/cikk/2026/07/31/szentendrei-regi-muvesztelep-100-kiallitas/">Szentendrei Régi Művésztelep 100. We Love Budapest, 2026</a> <span class="back">↑ <a href="#a9">1926</a></span></li>
+<li id="f17"><a href="https://library.hungaricana.hu/hu/view/VizugyiKonyvek_008/?pg=79">Árvízvédelem, folyó- és tószabályozás, víziutak Magyarországon. OVH, 1978, 78. o.</a> <span class="back">↑ <a href="#a10">1935</a></span></li>
+<li id="f18"><a href="https://library.hungaricana.hu/hu/view/PestMegyeiHirlap_1965_08/?pg=250">Ismét szép lesz a Duna-part! Pest Megyei Hírlap, 1965. augusztus 29.</a> <span class="back">↑ <a href="#a10">1935</a></span></li>
+<li id="f19"><a href="https://www.origo.hu/karacsony/2014/11/budapest-ostroma-1944-karacsony">Szovjet katonákat kapott karácsonyra Budapest. Origo, 2014</a> <span class="back">↑ <a href="#a11">1944</a></span></li>
+<li id="f20"><a href="https://telex.hu/belfold/2024/12/26/1944-masodik-vilaghaboru-karacsony-budapest-ostroma-oroszok-szemelyes-emlek-naplo">Háborús karácsony 80 évvel ezelőtt. Telex, 2024</a> <span class="back">↑ <a href="#a11">1944</a></span></li>
+<li id="f21"><a href="https://library.hungaricana.hu/hu/view/PestMegyeiHirlap_1971_12/?pg=30">Építkezés – gondokkal! Pest Megyei Hírlap, 1971. december 3.</a> <span class="back">↑ <a href="#a12">1970</a></span></li>
+<li id="f22"><a href="https://hu.wikipedia.org/wiki/P%C3%BCsp%C3%B6kmajor">Püspökmajor. Wikipédia</a> <span class="back">↑ <a href="#a13">1974</a></span></li>
+<li id="f23"><a href="https://library.hungaricana.hu/hu/view/PestMegyeiHirlap_1972_09/?pg=196">Új lakótelep épül Szentendrén. Pest Megyei Hírlap, 1972. szeptember 19.</a> <span class="back">↑ <a href="#a13">1974</a></span></li>
+<li id="f24"><a href="https://hu.wikipedia.org/wiki/11-es_f%C5%91%C3%BAt_(Magyarorsz%C3%A1g)">11-es főút (Magyarország). Wikipédia</a> <span class="back">↑ <a href="#a14">1978</a></span></li>
+<li id="f25"><a href="https://library.hungaricana.hu/hu/view/HidrologiaiVandorgyules_2021/?pg=792">Tóth László és mások: Szentendre árvízvédelmi védmű megerősítése és átalakítása. Magyar Hidrológiai Társaság vándorgyűlése, 2021</a> <span class="back">↑ <a href="#a15">2012</a></span></li>
+<li id="f26"><a href="https://infostart.hu/gazdasag/2012/08/24/megujul-a-gat-mobil-arvizvedelmi-fal-epul-szentendren-514831">Megújul a gát, mobil árvízvédelmi fal épül Szentendrén. Infostart, 2012</a> <span class="back">↑ <a href="#a15">2012</a></span></li>
+<li id="f27"><a href="https://444.hu/2013/06/03/mar-epitik-a-mobilgatat-szentendren">Már építik a mobilgátat Szentendrén. 444, 2013</a> <span class="back">↑ <a href="#a15">2012</a></span></li>
+<li id="f28"><a href="https://en.wikipedia.org/wiki/Szentendre">Szentendre. Wikipedia</a> <span class="back">↑ <a href="#a16"><span class="hu" lang="hu">Lakosság</span><span class="en" lang="en">Population</span></a></span></li>
+<li id="f29"><a href="https://library.hungaricana.hu/hu/view/MEGY_PEST_Pmmf_00/">Dóka Klára: Szentendre története írásos emlékekben. Pest Megyei Múzeumi Füzetek XIII., 1981</a> <span class="back">↑ <a href="#a16"><span class="hu" lang="hu">Lakosság</span><span class="en" lang="en">Population</span></a></span></li>
+<li id="f30"><a href="https://real.mtak.hu/29078/1/103-126_helytort_abraham_m1.pdf">Ábrahám Barna: Nyelvek, hitek, ítéletek: Szentendre etnikai képe a 19–20. század fordulóján</a> <span class="back">↑ <a href="#a16"><span class="hu" lang="hu">Lakosság</span><span class="en" lang="en">Population</span></a></span></li>
+<li id="f31"><a href="https://library.hungaricana.hu/hu/view/MEGY_PEST_Pmmf_rs_09/?pg=54">G. Sin Edit: Szentendre 30 éve. Pest Megyei Múzeumi Füzetek 9., 1975</a> <span class="back">↑ <a href="#a17"><span class="hu" lang="hu">Házak</span><span class="en" lang="en">Houses</span></a></span></li>
+<li id="f32"><a href="https://vgi.krtk.hu/~tfleisch/~humanokologia/dolgozatok/erdey-szentendre.pdf">Erdey Judit: Szentendre funkcionális egységeinek, tagolódásának kialakulása, változása. ELTE, egyetemi dolgozat</a> <span class="back">↑ <a href="#a17"><span class="hu" lang="hu">Házak</span><span class="en" lang="en">Houses</span></a></span></li>
+<li id="f33"><a href="https://hu.wikipedia.org/wiki/Pism%C3%A1ny">Pismány. Wikipédia</a> <span class="back">↑ <a href="#a17"><span class="hu" lang="hu">Házak</span><span class="en" lang="en">Houses</span></a></span></li>
+<li id="f34"><a href="https://hu.wikipedia.org/wiki/Izb%C3%A9g">Izbég. Wikipédia</a> <span class="back">↑ <a href="#a17"><span class="hu" lang="hu">Házak</span><span class="en" lang="en">Houses</span></a></span></li>
+  </ol>
+
+  <h2 id="adatok"><span class="hu" lang="hu">Adatok, zene, hangok</span><span class="en" lang="en">Data, music, sounds</span></h2>
+  <ul class="list">
+<li><a href="https://www.openstreetmap.org/copyright"><span class="hu" lang="hu">Mai térkép, épületek, utak: © OpenStreetMap közreműködői (ODbL)</span><span class="en" lang="en">Present-day map, buildings and roads: © OpenStreetMap contributors (ODbL)</span></a></li>
+<li><a href="https://registry.opendata.aws/terrain-tiles/"><span class="hu" lang="hu">Domborzat: AWS Terrain Tiles (Mapzen)</span><span class="en" lang="en">Terrain: AWS Terrain Tiles (Mapzen)</span></a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Canon_in_D_Major.ogg"><span class="hu" lang="hu">Zene: Kevin MacLeod – Canon in D Major (CC BY 3.0), vágva, keverve</span><span class="en" lang="en">Music: Kevin MacLeod – Canon in D Major (CC BY 3.0), edited and mixed</span></a></li>
+<li><a href="https://freesound.org/"><span class="hu" lang="hu">Hangok: freesound.org (CC0)</span><span class="en" lang="en">Sounds: freesound.org (CC0)</span></a></li>
+  </ul>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="name">Volt egyszer egy város</span>
+    <ul>
+      <li><a href="https://www.youtube.com/@voltegyszeregyvaros">YouTube</a></li>
+      <li><a href="https://www.tiktok.com/@voltegyszeregyvar">TikTok</a></li>
+      <li><a href="https://www.instagram.com/voltegyszeregyvaros">Instagram</a></li>
+      <li><a href="https://www.facebook.com/voltegyszeregyvaros">Facebook</a></li>
+      <li><a href="https://www.facebook.com/groups/3123947821287075"><span class="hu" lang="hu">Facebook-csoport</span><span class="en" lang="en">Facebook group</span></a></li>
+      <li><a href="https://voltegyszeregyvaros.substack.com">Substack</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+const TITLE = { hu:"Források: Szentendre – Volt egyszer egy város", en:"Sources: Szentendre – Volt egyszer egy város" };
+let lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang") || (navigator.language || "hu").slice(0, 2);
+if (!TITLE[lang]) lang = "en";
+function applyLang(l) {
+  document.documentElement.lang = l;
+  document.title = TITLE[l];
+  document.getElementById("lang").value = l;
+}
+document.getElementById("lang").addEventListener("change", e => {
+  localStorage.setItem("lang", e.target.value);
+  const u = new URL(location); u.searchParams.set("lang", e.target.value); history.replaceState(null, "", u);
+  applyLang(e.target.value);
+});
+applyLang(lang);
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior:"instant" });
+</script>
+</body>
+</html>

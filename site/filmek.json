@@ -1,5 +1,5 @@
 {
-  "_leiras": "A voltegyszeregyvaros.com filmlistája. Új filmet Andris vesz fel, miután a készítő írt neki (andris@voltegyszeregyvaros.com). Egy városhoz több film is tartozhat. A youtube mező a fekvő, a youtube_allo az álló (Shorts) változat azonosítója (a watch?v= vagy shorts/ utáni rész); ha egyik sincs, a film 'hamarosan' kártyaként jelenik meg. A cim_en az angol cím (ha üres, a magyar jelenik meg).",
+  "_leiras": "A voltegyszeregyvaros.com filmlistája. Új filmet Andris vesz fel, miután a készítő írt neki (andris@voltegyszeregyvaros.com). Egy városhoz több film is tartozhat. A youtube mező a fekvő, a youtube_allo az álló (Shorts) változat azonosítója (a watch?v= vagy shorts/ utáni rész); ha egyik sincs, a film 'hamarosan' kártyaként jelenik meg. A cim_en az angol cím (ha üres, a magyar jelenik meg). A forrasok a film forrásoldala: az adata site/forrasok/<város>.json, az oldalt a tools/forras_oldalak.py írja.",
   "filmek": [
     {
       "varos": "Szentendre",
@@ -10,7 +10,8 @@
       "linkedin": "https://www.linkedin.com/in/ptothandras/",
       "youtube": "OfDIzbupviE",
       "youtube_allo": "hNuUoEUcBvY",
-      "datum": "2026-11-07"
+      "datum": "2026-11-07",
+      "forrasok": "forrasok/szentendre/"
     },
     {
       "varos": "Székesfehérvár",
@@ -21,7 +22,8 @@
       "linkedin": "https://www.linkedin.com/in/ptothandras/",
       "youtube": "Eb2YABrmdD0",
       "youtube_allo": "tnaGapVFtHE",
-      "datum": "2026-12-21"
+      "datum": "2026-12-21",
+      "forrasok": "forrasok/szekesfehervar/"
     }
   ]
 }
