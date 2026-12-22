@@ -82,6 +82,9 @@
   .switch { display:inline-flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
   .switch button { border:0; background:transparent; padding:7px 13px; font:600 14px/1 var(--ui); color:var(--muted); cursor:pointer; }
   .switch button[aria-pressed="true"] { background:var(--ink); color:var(--sheet); }
+  .controls { display:flex; flex-wrap:wrap; align-items:stretch; gap:8px; }
+  .row .source-btn { display:inline-flex; align-items:center; border:1px solid var(--line); border-radius:6px; padding:7px 13px; font:600 14px/1 var(--ui); text-decoration:none; }
+  .row .source-btn:hover { border-color:var(--ink); }
 
   /* join */
   .join { margin:88px 0 0; display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:start; }
@@ -256,7 +259,7 @@ function filmKartya(f) {
   const by = el("span", {}, `${t.by}: `);
   by.append(f.linkedin ? el("a", { href: f.linkedin, rel: "noopener", target: "_blank" }, f.keszito) : f.keszito);
   const row = el("div", { class: "row" }, by);
-  if (f.forrasok) row.append(el("a", { href: f.forrasok + "?lang=" + lang }, t.sources));
+  const gombok = el("div", { class: "controls" });
   if (valtozatok.length > 1) {
     const sw = el("div", { class: "switch", role: "group", "aria-label": t.version });
     for (const [nev, id, allo] of valtozatok) {
@@ -267,8 +270,10 @@ function filmKartya(f) {
       });
       sw.append(b);
     }
-    row.append(sw);
+    gombok.append(sw);
   }
+  if (f.forrasok) gombok.append(el("a", { class: "source-btn", href: f.forrasok + "?lang=" + lang }, t.sources));
+  if (gombok.children.length) row.append(gombok);
   const meta = el("div", { class: "meta" }, el("h3", {}, cim));
   if (f.idotav) meta.append(el("div", { class: "span" }, f.idotav));
   meta.append(row);
