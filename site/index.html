@@ -12,8 +12,8 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="alternate" hreflang="hu" href="https://voltegyszeregyvaros.com/?lang=hu">
-<link rel="alternate" hreflang="en" href="https://voltegyszeregyvaros.com/?lang=en">
+<link rel="alternate" hreflang="hu" href="https://voltegyszeregyvaros.com/">
+<link rel="alternate" hreflang="en" href="https://oncetherewasacity.com/">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G2TTLKJHE0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G2TTLKJHE0');</script>
 <link rel="preconnect" href="https://fonts.bunny.net">
@@ -76,6 +76,9 @@
   .soon { position:absolute; inset:0; display:grid; place-items:center; color:#AEB8C6; font:600 1.4rem/1 var(--display); letter-spacing:.02em; cursor:default; }
   .meta { padding:16px 18px 18px; }
   .meta h3 { font:700 1.45rem/1.15 var(--display); margin:0 0 6px; }
+  .zaszlo { display:inline-block; width:24px; height:16px; margin-left:10px; border-radius:2px; box-shadow:0 0 0 1px var(--line); background:center/cover no-repeat; }
+  .zaszlo.hu { background-image:linear-gradient(#CE2939 33.3%, #fff 33.3% 66.6%, #477050 66.6%); }
+  .zaszlo.en { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath fill='%23012169' d='M0 0h60v40H0z'/%3E%3Cpath stroke='%23fff' stroke-width='8' d='M0 0l60 40M60 0L0 40'/%3E%3Cpath stroke='%23C8102E' stroke-width='3' d='M0 0l60 40M60 0L0 40'/%3E%3Cpath stroke='%23fff' stroke-width='13' d='M30 0v40M0 20h60'/%3E%3Cpath stroke='%23C8102E' stroke-width='8' d='M30 0v40M0 20h60'/%3E%3C/svg%3E"); }
   .meta .span { color:var(--muted); font:15px/1.4 var(--ui); }
   .row { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:12px; font:15px/1.4 var(--ui); color:var(--muted); }
   .row a { color:var(--ink); font-weight:600; text-decoration-color:var(--ochre); text-decoration-thickness:2px; text-underline-offset:3px; }
@@ -202,29 +205,29 @@ const T = {
     about_title:"Rólunk",
     about:'A Volt egyszer egy város 3D timelapse filmeket gyűjt arról, hogyan épültek be a településeink, régi térképek, fényképek és helytörténeti források alapján. <a href="https://ptothandras.com/">P. Tóth András</a> egyik nonprofit projektje.',
     contact_title:"Kapcsolat", contact_group:"Facebook-csoport",
-    films:n => `${n} film`, by:"Készítette", soon:"Hamarosan", landscape:"Fekvő", portrait:"Álló", version:"Változat", play:"Lejátszás", sources:"Források",
+    films:n => `${n} film`, by:"Készítette", soon:"Hamarosan", landscape:"Fekvő", portrait:"Álló", version:"Változat", play:"Lejátszás", sources:"Források", film_nyelve:{ hu:"Magyar nyelvű film", en:"Angol nyelvű film" },
     desc:"3D timelapse filmek magyar városokról: így épültek be a településeink, régi térképek, fényképek és helytörténeti források alapján."
   },
   en: {
-    title:"Volt egyszer egy város – 3D city timelapse films of Hungarian towns",
+    title:"Once There Was a City – 3D timelapse films of how cities grew",
     nav_films:"Films", nav_make:"Make one", nav_about:"About", nav_contact:"Contact",
-    hero:"3D city timelapse films showing how Hungarian towns grew, from the first houses to today, built from old maps, photographs and local history.",
+    hero:"3D timelapse films showing how cities and towns grew, from the first houses to today, built from old maps, photographs and local history.",
     join_title:"Make a film about a town",
     join_lead:"No film skills needed. Tell your AI (Claude Code or ChatGPT Codex):",
     prompt:"Make a film about Kiskunlacháza based on github.com/frkandris/voltegyszeregyvaros.",
-    join_done:'When your film is ready, write to <a href="mailto:andris@voltegyszeregyvaros.com">andris@voltegyszeregyvaros.com</a> and it can appear here with your name.',
+    join_done:'When your film is ready, write to <a href="mailto:andris@oncetherewasacity.com">andris@oncetherewasacity.com</a> and it can appear here with your name.',
     btn_group:"Join the Facebook group", btn_guide:"Guide on GitHub",
     about_title:"About",
-    about:'Volt egyszer egy város (Once upon a town) collects 3D city timelapse films showing how Hungarian towns grew, built from old maps, photographs and local history. It is one of <a href="https://ptothandras.com/">András P. Tóth</a>’s nonprofit projects.',
+    about:'Once There Was a City is one of <a href="https://ptothandras.com/">András P. Tóth</a>’s nonprofit projects.',
     contact_title:"Contact", contact_group:"Facebook group",
-    films:n => n === 1 ? "1 film" : `${n} films`, by:"Made by", soon:"Coming soon", landscape:"Landscape", portrait:"Portrait", version:"Version", play:"Play", sources:"Sources",
-    desc:"3D city timelapse films: watch Hungarian towns and their landscape grow, built from old maps, photographs and local history."
+    films:n => n === 1 ? "1 film" : `${n} films`, by:"Made by", soon:"Coming soon", landscape:"Landscape", portrait:"Portrait", version:"Version", play:"Play", sources:"Sources", film_nyelve:{ hu:"Film in Hungarian", en:"Film in English" },
+    desc:"3D timelapse films: watch cities and towns grow, from the first houses to today, built from old maps, photographs and local history."
   }
 };
 
-const params = new URLSearchParams(location.search);
-let lang = params.get("lang") || localStorage.getItem("lang") || (navigator.language || "hu").slice(0, 2);
-if (!T[lang]) lang = "en";
+// Egy oldal, egy nyelv: a voltegyszeregyvaros.com magyar, az oncetherewasacity.com (site/angol.sed) angol.
+const OLDALAK = { hu:"https://voltegyszeregyvaros.com", en:"https://oncetherewasacity.com" };
+const lang = document.documentElement.lang;
 let FILMS = [];
 
 function el(tag, attrs = {}, ...kids) {
@@ -254,10 +257,11 @@ function player(id, cim, allo) {
 function filmKartya(f) {
   const t = T[lang];
   const cim = (lang === "en" && f.cim_en) || f.cim;
+  const keszito = (lang === "en" && f.keszito_en) || f.keszito;
   const valtozatok = [[t.landscape, f.youtube, false], [t.portrait, f.youtube_allo, true]].filter(v => v[1]);
   let p = player(valtozatok[0]?.[1], cim, valtozatok[0]?.[2]);
   const by = el("span", {}, `${t.by}: `);
-  by.append(f.linkedin ? el("a", { href: f.linkedin, rel: "noopener", target: "_blank" }, f.keszito) : f.keszito);
+  by.append(f.linkedin ? el("a", { href: f.linkedin, rel: "noopener", target: "_blank" }, keszito) : keszito);
   const row = el("div", { class: "row" }, by);
   const gombok = el("div", { class: "controls" });
   if (valtozatok.length > 1) {
@@ -272,9 +276,11 @@ function filmKartya(f) {
     }
     gombok.append(sw);
   }
-  if (f.forrasok) gombok.append(el("a", { class: "source-btn", href: f.forrasok + "?lang=" + lang }, t.sources));
+  if (f.forrasok) gombok.append(el("a", { class: "source-btn", href: f.forrasok }, t.sources));
   if (gombok.children.length) row.append(gombok);
-  const meta = el("div", { class: "meta" }, el("h3", {}, cim));
+  const h3 = el("h3", {}, cim);
+  if (f.nyelv) h3.append(el("span", { class: `zaszlo ${f.nyelv}`, role: "img", "aria-label": t.film_nyelve[f.nyelv], title: t.film_nyelve[f.nyelv] }));
+  const meta = el("div", { class: "meta" }, h3);
   if (f.idotav) meta.append(el("div", { class: "span" }, f.idotav));
   meta.append(row);
   return el("article", { class: "film" }, p, meta);
@@ -295,9 +301,7 @@ function renderFilms() {
 }
 
 function applyLang(l) {
-  lang = l;
   const t = T[l];
-  document.documentElement.lang = l;
   document.title = t.title;
   document.getElementById("lang").value = l;
   document.querySelectorAll("[data-i18n]").forEach(e => { e.textContent = t[e.dataset.i18n]; });
@@ -307,9 +311,7 @@ function applyLang(l) {
 }
 
 document.getElementById("lang").addEventListener("change", e => {
-  localStorage.setItem("lang", e.target.value);
-  const u = new URL(location); u.searchParams.set("lang", e.target.value); history.replaceState(null, "", u);
-  applyLang(e.target.value);
+  location.href = OLDALAK[e.target.value] + location.pathname + location.hash;
 });
 
 applyLang(lang);

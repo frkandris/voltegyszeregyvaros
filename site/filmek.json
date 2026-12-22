@@ -1,12 +1,14 @@
 {
-  "_leiras": "A voltegyszeregyvaros.com filmlistája. Új filmet Andris vesz fel, miután a készítő írt neki (andris@voltegyszeregyvaros.com). Egy városhoz több film is tartozhat. A youtube mező a fekvő, a youtube_allo az álló (Shorts) változat azonosítója (a watch?v= vagy shorts/ utáni rész); ha egyik sincs, a film 'hamarosan' kártyaként jelenik meg. A cim_en az angol cím (ha üres, a magyar jelenik meg). A forrasok a film forrásoldala: az adata site/forrasok/<város>.json, az oldalt a tools/forras_oldalak.py írja.",
+  "_leiras": "A voltegyszeregyvaros.com filmlistája. Új filmet Andris vesz fel, miután a készítő írt neki (andris@voltegyszeregyvaros.com). Egy városhoz több film is tartozhat. A youtube mező a fekvő, a youtube_allo az álló (Shorts) változat azonosítója (a watch?v= vagy shorts/ utáni rész); ha egyik sincs, a film 'hamarosan' kártyaként jelenik meg. A cim_en az angol cím (ha üres, a magyar jelenik meg). A nyelv a film feliratainak nyelve (hu vagy en), a kártyán zászló jelzi. Minden film mindkét oldalon (voltegyszeregyvaros.com, oncetherewasacity.com) megjelenik. A forrasok a film forrásoldala: az adata site/forrasok/<város>.json, az oldalt a tools/forras_oldalak.py írja.",
   "filmek": [
     {
       "varos": "Szentendre",
       "cim": "Szentendre a római tábortól máig",
       "cim_en": "Szentendre from Roman fort to today",
+      "nyelv": "hu",
       "idotav": "100–2026",
       "keszito": "P. Tóth András",
+      "keszito_en": "András P. Tóth",
       "linkedin": "https://www.linkedin.com/in/ptothandras/",
       "youtube": "OfDIzbupviE",
       "youtube_allo": "hNuUoEUcBvY",
@@ -17,8 +19,10 @@
       "varos": "Székesfehérvár",
       "cim": "Székesfehérvár Géza fejedelem várától máig",
       "cim_en": "Székesfehérvár from Prince Géza's castle to today",
+      "nyelv": "hu",
       "idotav": "972–2026",
       "keszito": "P. Tóth András",
+      "keszito_en": "András P. Tóth",
       "linkedin": "https://www.linkedin.com/in/ptothandras/",
       "youtube": "Eb2YABrmdD0",
       "youtube_allo": "tnaGapVFtHE",

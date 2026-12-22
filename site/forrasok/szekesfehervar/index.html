@@ -12,8 +12,8 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="alternate" hreflang="hu" href="https://voltegyszeregyvaros.com/forrasok/szekesfehervar/?lang=hu">
-<link rel="alternate" hreflang="en" href="https://voltegyszeregyvaros.com/forrasok/szekesfehervar/?lang=en">
+<link rel="alternate" hreflang="hu" href="https://voltegyszeregyvaros.com/forrasok/szekesfehervar/">
+<link rel="alternate" hreflang="en" href="https://oncetherewasacity.com/forrasok/szekesfehervar/">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G2TTLKJHE0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G2TTLKJHE0');</script>
 <link rel="preconnect" href="https://fonts.bunny.net">
@@ -246,18 +246,15 @@
 </footer>
 
 <script>
-const TITLE = { hu:"Források: Székesfehérvár – Volt egyszer egy város", en:"Sources: Székesfehérvár – Volt egyszer egy város" };
-let lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang") || (navigator.language || "hu").slice(0, 2);
-if (!TITLE[lang]) lang = "en";
+const TITLE = { hu:"Források: Székesfehérvár – Volt egyszer egy város", en:"Sources: Székesfehérvár – Once There Was a City" };
+const OLDALAK = { hu:"https://voltegyszeregyvaros.com", en:"https://oncetherewasacity.com" };
+const lang = document.documentElement.lang;
 function applyLang(l) {
-  document.documentElement.lang = l;
   document.title = TITLE[l];
   document.getElementById("lang").value = l;
 }
 document.getElementById("lang").addEventListener("change", e => {
-  localStorage.setItem("lang", e.target.value);
-  const u = new URL(location); u.searchParams.set("lang", e.target.value); history.replaceState(null, "", u);
-  applyLang(e.target.value);
+  location.href = OLDALAK[e.target.value] + location.pathname + location.hash;
 });
 applyLang(lang);
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior:"instant" });
