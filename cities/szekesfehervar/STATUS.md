@@ -1,6 +1,6 @@
 # Székesfehérvár
 
-**Állapot: kész.** A film megjelent: [YouTube](https://www.youtube.com/watch?v=Eb2YABrmdD0).
+**Állapot: kész.** A film megjelent: [YouTube](https://www.youtube.com/watch?v=3VkN_3PGaAM).
 
 **Mit mutat?** A mocsár szigetein épült fejedelmi székhely növekedését a honfoglalás kori kezdetektől a mai városig, 3D időgyorsító felvételen: a Sárvíz szigetei, a koronázótemplom, a török ostrom, a barokk újjáépítés, a vasút, az ipar és a lakótelepek. A film a teljes mai városhatárt (kb. 170 km²) mutatja, a Belvárosban részletesebben.
 
