@@ -6,4 +6,6 @@ COPY forrasok /usr/share/nginx/html/forrasok
 COPY angol.sed /tmp/angol.sed
 RUN cp -r /usr/share/nginx/html /usr/share/nginx/en \
  && find /usr/share/nginx/en -name index.html -exec sed -i -f /tmp/angol.sed {} +
+# Hibás nginx.conf az építést buktassa el, ne az élő oldalt.
+RUN nginx -t
 EXPOSE 80
