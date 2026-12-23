@@ -1,11 +1,12 @@
 # Sydney
 
-**Állapot: fejlesztés alatt.** A kutatás és a filmterv elkészült, a film még nem jelent meg.
+**Állapot: kész.** A film megjelent: [YouTube](https://www.youtube.com/watch?v=OIGwpPqA-kA), álló változat: [YouTube Shorts](https://youtube.com/shorts/QhVJ9gsb0-M).
 
-**Mit mutat?** Sydney növekedését az első flotta érkezésétől a mai nagyvárosig, 3D időgyorsító felvételen: a Warrane-nak nevezett Sydney Cove tábora, a Macquarie-korszak épületei, az aranyláz, a terraszházas városrészek, a Harbour Bridge, az Operaház és az olimpiai város. A film a teljes mai nagyvárost mutatja (Palm Beach – Richmond – Penrith – Campbelltown – Cronulla), nem csak a belvárost.
+**Mit mutat?** Sydney növekedését az első flotta érkezésétől a mai nagyvárosig, 3D időgyorsító felvételen: a Warrane-nak nevezett Sydney Cove első tábora, a Szent Jakab-templom, az első vasút, a Queen Victoria Building, a Harbour Bridge, a háború utáni külvárosok, az Operaház, a Sydney Tower és az olimpiai stadion. A film a teljes mai nagyvárost mutatja (Palm Beach – Richmond – Penrith – Campbelltown – Cronulla), nem csak a belvárost.
 
 - **Időtáv:** 1788–2026
-- **Nyelv:** angol (YouTube-közönségre)
+- **Nyelv:** angol (fekvő és álló változat)
+- **Hossz:** kb. 3,5 perc (fekvő), 2,5 perc (álló)
 - **Készítő:** P. Tóth András
 
 **Mi van a mappában?**

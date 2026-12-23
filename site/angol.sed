@@ -5,7 +5,7 @@ s|content="Források: \(.*\) – Volt egyszer egy város"|content="Sources: \1 �
 s|content="Milyen térképek, fényképek és szövegek alapján készült a \(.*\) történetét bemutató 3D timelapse film\."|content="The maps, photographs and texts behind the 3D timelapse film about \1."|
 s|<title>Volt egyszer egy város – [^<]*</title>|<title>Once There Was a City – 3D timelapse films of how cities grew</title>|
 s|\(og:title" content="\)Volt egyszer egy város – [^"]*"|\1Once There Was a City – 3D timelapse films of how cities grew"|
-s|content="3D timelapse filmek magyar városokról: [^"]*"|content="3D timelapse films: watch cities and towns grow, from the first houses to today, built from old maps, photographs and local history."|
+s|content="3D timelapse filmek városokról: [^"]*"|content="3D timelapse films: watch cities and towns grow, from the first houses to today, built from old maps, photographs and local history."|
 s|\(property="og:[a-z]*" content="https://\)voltegyszeregyvaros\.com|\1oncetherewasacity.com|
 s|\(class="brand" href="[^"]*">\)Volt egyszer egy város|\1Once There Was a City|
 s|<h1>Volt egyszer egy város</h1>|<h1>Once There Was a City</h1>|
