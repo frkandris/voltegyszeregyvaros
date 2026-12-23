@@ -144,9 +144,7 @@ def render(slug, data, meta):
     for k in nums:
         s = data["szovegek"][k]
         claims_of = [(i, data["allitasok"][i - 1]) for i in uses[k]]
-        back = " ".join(
-            f'<a href="#a{i}">{ket(a["ev"], a.get("ev_en"))}</a>' for i, a in claims_of
-        )
+        back = " ".join(f'<a href="#a{i}">{ket(a["ev"], a.get("ev_en"))}</a>' for i, a in claims_of)
         refs.append(
             f'<li id="f{nums[k]}">{link(s["url"], esc(s["cim"]))} '
             f'<span class="back">↑ {back}</span></li>'
@@ -154,9 +152,16 @@ def render(slug, data, meta):
 
     extra = [f"<li>{link(e['url'], ket(e['hu'], e['en']))}</li>" for e in data["adatok"]]
     v = data["varos"]
+    if missing := [k for k in ("keszito", "ai_hu", "ai_en") if not data.get(k)]:
+        raise SystemExit(f"{v}: hiányzó készítő vagy AI: {missing}")
+    maker = ket(data["keszito"], data.get("keszito_en"))
+    if data.get("linkedin"):
+        maker = link(data["linkedin"], maker)
     parts = {
         "VAROS": esc(v),
         "SLUG": slug,
+        "KESZITO": maker,
+        "AI": ket(data["ai_hu"], data["ai_en"]),
         "ALLITASOK": "\n".join(claims),
         "TERKEPEK": "\n".join(maps),
         "FOTOK_BEV": ket(data["fotok_bev_hu"], data["fotok_bev_en"]),

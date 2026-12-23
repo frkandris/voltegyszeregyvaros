@@ -1,5 +1,10 @@
 {
   "varos": "Székesfehérvár",
+  "keszito": "P. Tóth András",
+  "keszito_en": "András P. Tóth",
+  "linkedin": "https://www.linkedin.com/in/ptothandras/",
+  "ai_hu": "Claude Code (Claude Opus 5.5 és 5.6) és ChatGPT Codex",
+  "ai_en": "Claude Code (Claude Opus 5.5 and 5.6) and ChatGPT Codex",
   "allitasok": [
     {"ev": "972", "felirat": "Géza fejedelem földvárat épít a szigeten", "caption": "Prince Géza builds an earthwork fort on the island",
      "hu": "Géza fejedelem 972 körül várat építtetett a mocsár legnagyobb szigetén, a mai Belváros déli kétharmadán.", "en": "Around 972 Prince Géza had a fort built on the largest island in the marsh, on the southern two thirds of today’s old town.",

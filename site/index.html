@@ -59,11 +59,7 @@
 
   /* films */
   main { padding-bottom:24px; }
-  .city { margin-top:64px; }
-  .city-head { display:flex; align-items:baseline; gap:14px; border-bottom:2px solid var(--ink); padding-bottom:10px; margin-bottom:24px; }
-  .city-head h2 { font:700 2.4rem/1 var(--display); margin:0; }
-  .city-head span { font:15px/1 var(--ui); color:var(--muted); }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap:28px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap:28px; align-items:start; margin-top:64px; }
   .film { background:var(--sheet); border:1px solid var(--line); border-radius:4px; }
   .player { position:relative; aspect-ratio:16/9; background:#0F1828; cursor:pointer; border-radius:4px 4px 0 0; overflow:hidden; }
   .player.allo { aspect-ratio:9/16; max-height:620px; margin:0 auto; border-radius:0; }
@@ -74,20 +70,15 @@
   .player:hover .play span { transform:scale(1.06); }
   .player .play span::after { content:""; border-left:20px solid var(--ink); border-top:12px solid transparent; border-bottom:12px solid transparent; margin-left:5px; }
   .soon { position:absolute; inset:0; display:grid; place-items:center; color:#AEB8C6; font:600 1.4rem/1 var(--display); letter-spacing:.02em; cursor:default; }
-  .meta { padding:16px 18px 18px; }
-  .meta h3 { font:700 1.45rem/1.15 var(--display); margin:0 0 6px; }
-  .zaszlo { display:inline-block; width:24px; height:16px; margin-left:10px; border-radius:2px; box-shadow:0 0 0 1px var(--line); background:center/cover no-repeat; }
+  .zaszlo { position:absolute; top:8px; right:8px; width:24px; height:16px; border-radius:2px; box-shadow:0 0 0 1px rgba(15,24,40,.35), 0 1px 4px rgba(15,24,40,.45); background:center/cover no-repeat; }
   .zaszlo.hu { background-image:linear-gradient(#CE2939 33.3%, #fff 33.3% 66.6%, #477050 66.6%); }
   .zaszlo.en { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath fill='%23012169' d='M0 0h60v40H0z'/%3E%3Cpath stroke='%23fff' stroke-width='8' d='M0 0l60 40M60 0L0 40'/%3E%3Cpath stroke='%23C8102E' stroke-width='3' d='M0 0l60 40M60 0L0 40'/%3E%3Cpath stroke='%23fff' stroke-width='13' d='M30 0v40M0 20h60'/%3E%3Cpath stroke='%23C8102E' stroke-width='8' d='M30 0v40M0 20h60'/%3E%3C/svg%3E"); }
-  .meta .span { color:var(--muted); font:15px/1.4 var(--ui); }
-  .row { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:12px; font:15px/1.4 var(--ui); color:var(--muted); }
-  .row a { color:var(--ink); font-weight:600; text-decoration-color:var(--ochre); text-decoration-thickness:2px; text-underline-offset:3px; }
   .switch { display:inline-flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
   .switch button { border:0; background:transparent; padding:7px 13px; font:600 14px/1 var(--ui); color:var(--muted); cursor:pointer; }
   .switch button[aria-pressed="true"] { background:var(--ink); color:var(--sheet); }
-  .controls { display:flex; flex-wrap:wrap; align-items:stretch; gap:8px; }
-  .row .source-btn { display:inline-flex; align-items:center; border:1px solid var(--line); border-radius:6px; padding:7px 13px; font:600 14px/1 var(--ui); text-decoration:none; }
-  .row .source-btn:hover { border-color:var(--ink); }
+  .controls { display:flex; flex-wrap:wrap; align-items:stretch; gap:8px; padding:14px 16px; }
+  .source-btn { display:inline-flex; margin-left:auto; color:var(--ink); align-items:center; border:1px solid var(--line); border-radius:6px; padding:7px 13px; font:600 14px/1 var(--ui); text-decoration:none; }
+  .source-btn:hover { border-color:var(--ink); }
 
   /* join */
   .join { margin:88px 0 0; display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:start; }
@@ -145,7 +136,7 @@
 </div></section>
 
 <main class="wrap">
-  <div id="filmek"></div>
+  <div class="grid" id="filmek"></div>
 
   <section class="join" id="keszits">
     <div>
@@ -205,7 +196,7 @@ const T = {
     about_title:"Rólunk",
     about:'A Volt egyszer egy város 3D timelapse filmeket gyűjt arról, hogyan épültek be a településeink, régi térképek, fényképek és helytörténeti források alapján. <a href="https://ptothandras.com/">P. Tóth András</a> egyik nonprofit projektje.',
     contact_title:"Kapcsolat", contact_group:"Facebook-csoport",
-    films:n => `${n} film`, by:"Készítette", soon:"Hamarosan", landscape:"Fekvő", portrait:"Álló", version:"Változat", play:"Lejátszás", sources:"Források", film_nyelve:{ hu:"Magyar nyelvű film", en:"Angol nyelvű film" },
+    soon:"hamarosan", landscape:"Fekvő", portrait:"Álló", version:"Változat", play:"Lejátszás", sources:"Források", film_nyelve:{ hu:"Magyar nyelvű film", en:"Angol nyelvű film" },
     desc:"3D timelapse filmek magyar városokról: így épültek be a településeink, régi térképek, fényképek és helytörténeti források alapján."
   },
   en: {
@@ -220,7 +211,7 @@ const T = {
     about_title:"About",
     about:'Once There Was a City is one of <a href="https://ptothandras.com/">András P. Tóth</a>’s nonprofit projects.',
     contact_title:"Contact", contact_group:"Facebook group",
-    films:n => n === 1 ? "1 film" : `${n} films`, by:"Made by", soon:"Coming soon", landscape:"Landscape", portrait:"Portrait", version:"Version", play:"Play", sources:"Sources", film_nyelve:{ hu:"Film in Hungarian", en:"Film in English" },
+    soon:"coming soon", landscape:"Landscape", portrait:"Portrait", version:"Version", play:"Play", sources:"Sources", film_nyelve:{ hu:"Film in Hungarian", en:"Film in English" },
     desc:"3D timelapse films: watch cities and towns grow, from the first houses to today, built from old maps, photographs and local history."
   }
 };
@@ -240,7 +231,7 @@ function el(tag, attrs = {}, ...kids) {
 function player(id, cim, allo) {
   const t = T[lang];
   const p = el("div", { class: allo ? "player allo" : "player" });
-  if (!id) { p.append(el("div", { class: "soon" }, t.soon)); return p; }
+  if (!id) { p.append(el("div", { class: "soon" }, `${cim}: ${t.soon}`)); return p; }
   const img = el("img", { src: `https://i.ytimg.com/vi/${id}/${allo ? "oar2" : "hqdefault"}.jpg`, alt: "", loading: "lazy" });
   img.addEventListener("error", () => { img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; }, { once: true });
   const btn = el("button", { class: "play", type: "button", "aria-label": `${t.play}: ${cim}` }, el("span"));
@@ -257,12 +248,13 @@ function player(id, cim, allo) {
 function filmKartya(f) {
   const t = T[lang];
   const cim = (lang === "en" && f.cim_en) || f.cim;
-  const keszito = (lang === "en" && f.keszito_en) || f.keszito;
   const valtozatok = [[t.landscape, f.youtube, false], [t.portrait, f.youtube_allo, true]].filter(v => v[1]);
-  let p = player(valtozatok[0]?.[1], cim, valtozatok[0]?.[2]);
-  const by = el("span", {}, `${t.by}: `);
-  by.append(f.linkedin ? el("a", { href: f.linkedin, rel: "noopener", target: "_blank" }, keszito) : keszito);
-  const row = el("div", { class: "row" }, by);
+  const lejatszo = (id, allo) => {
+    const uj = player(id, cim, allo);
+    if (f.nyelv) uj.append(el("span", { class: `zaszlo ${f.nyelv}`, role: "img", "aria-label": t.film_nyelve[f.nyelv], title: t.film_nyelve[f.nyelv] }));
+    return uj;
+  };
+  let p = lejatszo(valtozatok[0]?.[1], valtozatok[0]?.[2]);
   const gombok = el("div", { class: "controls" });
   if (valtozatok.length > 1) {
     const sw = el("div", { class: "switch", role: "group", "aria-label": t.version });
@@ -270,34 +262,20 @@ function filmKartya(f) {
       const b = el("button", { type: "button", "aria-pressed": String(!allo) }, nev);
       b.addEventListener("click", () => {
         for (const x of sw.children) x.setAttribute("aria-pressed", String(x === b));
-        const uj = player(id, cim, allo); p.replaceWith(uj); p = uj;
+        const uj = lejatszo(id, allo); p.replaceWith(uj); p = uj;
       });
       sw.append(b);
     }
     gombok.append(sw);
   }
   if (f.forrasok) gombok.append(el("a", { class: "source-btn", href: f.forrasok }, t.sources));
-  if (gombok.children.length) row.append(gombok);
-  const h3 = el("h3", {}, cim);
-  if (f.nyelv) h3.append(el("span", { class: `zaszlo ${f.nyelv}`, role: "img", "aria-label": t.film_nyelve[f.nyelv], title: t.film_nyelve[f.nyelv] }));
-  const meta = el("div", { class: "meta" }, h3);
-  if (f.idotav) meta.append(el("div", { class: "span" }, f.idotav));
-  meta.append(row);
-  return el("article", { class: "film" }, p, meta);
+  const kartya = el("article", { class: "film", "aria-label": cim }, p);
+  if (gombok.children.length) kartya.append(gombok);
+  return kartya;
 }
 
 function renderFilms() {
-  const root = document.getElementById("filmek");
-  root.replaceChildren();
-  for (const v of [...new Set(FILMS.map(f => f.varos))]) {
-    const fs = FILMS.filter(f => f.varos === v);
-    const sec = el("section", { class: "city" },
-      el("div", { class: "city-head" }, el("h2", {}, v), el("span", {}, T[lang].films(fs.length))));
-    const grid = el("div", { class: "grid" });
-    fs.forEach(f => grid.append(filmKartya(f)));
-    sec.append(grid);
-    root.append(sec);
-  }
+  document.getElementById("filmek").replaceChildren(...FILMS.map(filmKartya));
 }
 
 function applyLang(l) {

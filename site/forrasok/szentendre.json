@@ -1,5 +1,10 @@
 {
   "varos": "Szentendre",
+  "keszito": "P. Tóth András",
+  "keszito_en": "András P. Tóth",
+  "linkedin": "https://www.linkedin.com/in/ptothandras/",
+  "ai_hu": "Claude Code (Claude Opus 5.5), az ellenőrzésben ChatGPT Codex",
+  "ai_en": "Claude Code (Claude Opus 5.5), with ChatGPT Codex for review",
   "allitasok": [
     {"ev": "100", "felirat": "Római tábor őrzi a határt", "caption": "A Roman fort guards the border",
      "hu": "Ulcisia Castra, a 205 × 134 méteres kőtábor a Bükkös-pataktól délre állt, a Duna menti határ védelmére.", "en": "Ulcisia Castra, a stone fort of 205 × 134 metres, stood south of the Bükkös stream to protect the Danube frontier.",

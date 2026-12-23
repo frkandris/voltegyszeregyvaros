@@ -58,6 +58,11 @@
   .page ul, .page ol { margin:0; padding:0; }
   .page li { overflow-wrap:anywhere; }
   .page li:target { background:#F3E7C4; box-shadow:0 0 0 8px #F3E7C4; }
+  .made { margin:0 0 24px; }
+  .made div { display:grid; grid-template-columns:7.5rem 1fr; gap:20px; }
+  .made dt { color:var(--muted); }
+  .made dd { margin:0; }
+  @media (max-width:600px) { .made div { grid-template-columns:5.2rem 1fr; gap:12px; } }
   .toc { list-style:none; display:flex; flex-wrap:wrap; gap:8px 22px; font:600 15px/1.4 var(--ui); }
 
   .claims { list-style:none; }
@@ -115,6 +120,10 @@
 
 <main class="wrap page">
   <h1><span class="hu" lang="hu">Források: Szentendre</span><span class="en" lang="en">Sources: Szentendre</span></h1>
+  <dl class="made">
+    <div><dt><span class="hu" lang="hu">Készítette</span><span class="en" lang="en">Made by</span></dt><dd><a href="https://www.linkedin.com/in/ptothandras/"><span class="hu" lang="hu">P. Tóth András</span><span class="en" lang="en">András P. Tóth</span></a></dd></div>
+    <div><dt>AI</dt><dd><span class="hu" lang="hu">Claude Code (Claude Opus 5.5), az ellenőrzésben ChatGPT Codex</span><span class="en" lang="en">Claude Code (Claude Opus 5.5), with ChatGPT Codex for review</span></dd></div>
+  </dl>
   <ul class="toc">
     <li><a href="#allitasok"><span class="hu" lang="hu">Állítások</span><span class="en" lang="en">Claims</span></a></li>
     <li><a href="#terkepek"><span class="hu" lang="hu">Térképek</span><span class="en" lang="en">Maps</span></a></li>

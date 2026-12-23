@@ -34,3 +34,10 @@ def test_claim_without_source_is_rejected():
     d = {"varos": "X", "szovegek": {}, "allitasok": [{"hu": "a", "forras": []}]}
     with pytest.raises(SystemExit):
         fo.number_sources(d)
+
+
+@pytest.mark.parametrize("field", ["keszito", "ai_hu", "ai_en"])
+def test_page_without_maker_or_ai_is_rejected(field):
+    d = {**fo.cities()["szentendre"], field: ""}
+    with pytest.raises(SystemExit, match=field):
+        fo.render("szentendre", d, json.loads(fo.CACHE.read_text()))
