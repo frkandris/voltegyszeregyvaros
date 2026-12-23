@@ -196,7 +196,7 @@ const T = {
     about_title:"Rólunk",
     about:'A Volt egyszer egy város 3D timelapse filmeket gyűjt arról, hogyan épültek be a városok, régi térképek, fényképek és helytörténeti források alapján. <a href="https://ptothandras.com/">P. Tóth András</a> egyik nonprofit projektje.',
     contact_title:"Kapcsolat", contact_group:"Facebook-csoport",
-    soon:"hamarosan", landscape:"Fekvő", portrait:"Álló", version:"Változat", play:"Lejátszás", sources:"Források", film_nyelve:{ hu:"Magyar nyelvű film", en:"Angol nyelvű film" },
+    soon:"hamarosan", landscape:"Fekvő", portrait:"Álló", version:"Változat", play:"Lejátszás", details:"Részletek", film_nyelve:{ hu:"Magyar nyelvű film", en:"Angol nyelvű film" },
     desc:"3D timelapse filmek városokról: így épültek be a városok, régi térképek, fényképek és helytörténeti források alapján."
   },
   en: {
@@ -211,7 +211,7 @@ const T = {
     about_title:"About",
     about:'Once There Was a City is one of <a href="https://ptothandras.com/">András P. Tóth</a>’s nonprofit projects.',
     contact_title:"Contact", contact_group:"Facebook group",
-    soon:"coming soon", landscape:"Landscape", portrait:"Portrait", version:"Version", play:"Play", sources:"Sources", film_nyelve:{ hu:"Film in Hungarian", en:"Film in English" },
+    soon:"coming soon", landscape:"Landscape", portrait:"Portrait", version:"Version", play:"Play", details:"Details", film_nyelve:{ hu:"Film in Hungarian", en:"Film in English" },
     desc:"3D timelapse films: watch cities and towns grow, from the first houses to today, built from old maps, photographs and local history."
   }
 };
@@ -268,7 +268,7 @@ function filmKartya(f) {
     }
     gombok.append(sw);
   }
-  if (f.forrasok) gombok.append(el("a", { class: "source-btn", href: f.forrasok }, t.sources));
+  if (f.reszletek) gombok.append(el("a", { class: "source-btn", href: f.reszletek }, t.details));
   const kartya = el("article", { class: "film", "aria-label": cim }, p);
   if (gombok.children.length) kartya.append(gombok);
   return kartya;
@@ -289,7 +289,7 @@ function applyLang(l) {
 }
 
 document.getElementById("lang").addEventListener("change", e => {
-  location.href = OLDALAK[e.target.value] + location.pathname.replace(/^\/(forrasok|sources)\//, e.target.value === "en" ? "/sources/" : "/forrasok/") + location.hash;
+  location.href = OLDALAK[e.target.value] + location.pathname.replace(/^\/(reszletek|details)\//, e.target.value === "en" ? "/details/" : "/reszletek/") + location.hash;
 });
 
 applyLang(lang);

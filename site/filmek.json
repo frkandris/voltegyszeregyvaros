@@ -1,5 +1,5 @@
 {
-  "_leiras": "A voltegyszeregyvaros.com filmlistája. Új filmet Andris vesz fel, miután a készítő írt neki (andris@voltegyszeregyvaros.com). Egy városhoz több film is tartozhat. A youtube mező a fekvő, a youtube_allo az álló (Shorts) változat azonosítója (a watch?v= vagy shorts/ utáni rész); ha egyik sincs, a film 'hamarosan' kártyaként jelenik meg. A cim_en az angol cím (ha üres, a magyar jelenik meg). A nyelv a film feliratainak nyelve (hu vagy en), a kártyán zászló jelzi. Minden film mindkét oldalon (voltegyszeregyvaros.com, oncetherewasacity.com) megjelenik. A forrasok a film forrásoldala: az adata site/forrasok/<város>.json (itt van a készítő és a használt AI is), az oldalt a tools/forras_oldalak.py írja.",
+  "_leiras": "A voltegyszeregyvaros.com filmlistája. Új filmet Andris vesz fel, miután a készítő írt neki (andris@voltegyszeregyvaros.com). Egy városhoz több film is tartozhat. A youtube mező a fekvő, a youtube_allo az álló (Shorts) változat azonosítója (a watch?v= vagy shorts/ utáni rész); ha egyik sincs, a film 'hamarosan' kártyaként jelenik meg. A cim_en az angol cím (ha üres, a magyar jelenik meg). A nyelv a film feliratainak nyelve (hu vagy en), a kártyán zászló jelzi. Minden film mindkét oldalon (voltegyszeregyvaros.com, oncetherewasacity.com) megjelenik. A linkek a film posztjai a többi platformon (tiktok, instagram, facebook, substack), a részletek oldalán jelennek meg. A reszletek a film részletes oldala: az adata site/reszletek/<város>.json (itt van a készítő és a használt AI is), az oldalt a tools/forras_oldalak.py írja.",
   "filmek": [
     {
       "varos": "Szentendre",
@@ -9,7 +9,13 @@
       "youtube": "OfDIzbupviE",
       "youtube_allo": "hNuUoEUcBvY",
       "datum": "2026-11-07",
-      "forrasok": "forrasok/szentendre/"
+      "linkek": {
+        "tiktok": "https://www.tiktok.com/@voltegyszeregyvar/video/7705865799151471894",
+        "instagram": "https://www.instagram.com/reel/DhOqUyvzOlB/",
+        "facebook": "https://www.facebook.com/reel/2612305972604036",
+        "substack": "https://voltegyszeregyvaros.substack.com/p/szentendre-1002026"
+      },
+      "reszletek": "reszletek/szentendre/"
     },
     {
       "varos": "Székesfehérvár",
@@ -19,7 +25,13 @@
       "youtube": "3VkN_3PGaAM",
       "youtube_allo": "tnaGapVFtHE",
       "datum": "2026-12-21",
-      "forrasok": "forrasok/szekesfehervar/"
+      "linkek": {
+        "tiktok": "https://www.tiktok.com/@voltegyszeregyvar/video/7721908968410369302",
+        "instagram": "https://www.instagram.com/reel/DhOphX6zMlL/",
+        "facebook": "https://www.facebook.com/reel/1413214010762428",
+        "substack": "https://voltegyszeregyvaros.substack.com/p/szekesfehervar-9722026"
+      },
+      "reszletek": "reszletek/szekesfehervar/"
     },
     {
       "varos": "Sydney",
@@ -29,7 +41,13 @@
       "youtube": "OIGwpPqA-kA",
       "youtube_allo": "QhVJ9gsb0-M",
       "datum": "2026-12-23",
-      "forrasok": "forrasok/sydney/"
+      "linkek": {
+        "tiktok": "https://www.tiktok.com/@oncetherewasacity/video/7722614450343218454",
+        "instagram": "https://www.instagram.com/reel/DhTnRkThEkh/",
+        "facebook": "https://www.facebook.com/reel/1200419722564350",
+        "substack": "https://oncetherewasacity.substack.com/p/sydney-17882026"
+      },
+      "reszletek": "reszletek/sydney/"
     }
   ]
 }

@@ -26,8 +26,8 @@ def test_page_is_current_and_links_resolve(slug):
 
 def test_every_film_with_source_link_has_a_page():
     for f in json.loads((fo.SITE / "filmek.json").read_text())["filmek"]:
-        if f.get("forrasok"):
-            assert (fo.SITE / f["forrasok"] / "index.html").exists()
+        if f.get("reszletek"):
+            assert (fo.SITE / f["reszletek"] / "index.html").exists()
 
 
 def test_claim_without_source_is_rejected():

@@ -1,4 +1,6 @@
-"""A honlap forrásoldalai: site/forrasok/<város>.json → site/forrasok/<város>/index.html.
+"""A filmek részletes oldalai: site/reszletek/<város>.json → site/reszletek/<város>/index.html.
+
+A „Hol nézhető meg” lista a site/filmek.json-ból jön (youtube, youtube_allo, linkek).
 
     uv run python tools/forras_oldalak.py             # oldalak újraírása
     uv run python tools/forras_oldalak.py --commons   # előbb a fotók szerzője és licence is
@@ -18,7 +20,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
-DIR = SITE / "forrasok"
+DIR = SITE / "reszletek"
 CACHE = DIR / "commons.json"
 AGENT = {"User-Agent": "Mozilla/5.0 (compatible; source-page-builder/1.0)"}
 
@@ -102,6 +104,35 @@ def number_sources(data):
     return nums, uses
 
 
+PLATFORMS = {
+    "tiktok": "TikTok",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "substack": "Substack",
+}
+
+
+def watch_links(slug):
+    """A film összes nyilvános helye a filmek.json szerint; ismeretlen platform hiba."""
+    items = []
+    for f in json.loads((SITE / "filmek.json").read_text())["filmek"]:
+        if f.get("reszletek") != f"reszletek/{slug}/":
+            continue
+        if f.get("youtube"):
+            url = f"https://www.youtube.com/watch?v={f['youtube']}"
+            items.append(link(url, "YouTube") + f" ({ket('fekvő', 'landscape')})")
+        if f.get("youtube_allo"):
+            url = f"https://www.youtube.com/shorts/{f['youtube_allo']}"
+            items.append(link(url, "YouTube Shorts") + f" ({ket('álló', 'portrait')})")
+        links = f.get("linkek", {})
+        if unknown := set(links) - set(PLATFORMS):
+            raise SystemExit(f"{slug}: ismeretlen platform: {sorted(unknown)}")
+        items += [link(links[k], name) for k, name in PLATFORMS.items() if links.get(k)]
+    if not items:
+        raise SystemExit(f"{slug}: nincs nézhető film a filmek.json-ban")
+    return "\n".join(f"<li>{i}</li>" for i in items)
+
+
 def render(slug, data, meta):
     nums, uses = number_sources(data)
 
@@ -162,6 +193,7 @@ def render(slug, data, meta):
         "SLUG": slug,
         "KESZITO": maker,
         "AI": ket(data["ai_hu"], data["ai_en"]),
+        "LINKEK": watch_links(slug),
         "ALLITASOK": "\n".join(claims),
         "TERKEPEK": "\n".join(maps),
         "FOTOK_BEV": ket(data["fotok_bev_hu"], data["fotok_bev_en"]),

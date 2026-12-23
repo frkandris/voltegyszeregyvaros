@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Források: {{VAROS}} – Volt egyszer egy város</title>
-<meta name="description" content="Milyen térképek, fényképek és szövegek alapján készült a {{VAROS}} történetét bemutató 3D timelapse film.">
-<meta property="og:title" content="Források: {{VAROS}} – Volt egyszer egy város">
+<title>Részletek: {{VAROS}} – Volt egyszer egy város</title>
+<meta name="description" content="{{VAROS}} története 3D timelapse filmen: hol nézhető meg, és milyen térképek, fényképek és szövegek alapján készült.">
+<meta property="og:title" content="Részletek: {{VAROS}} – Volt egyszer egy város">
 <meta property="og:image" content="https://voltegyszeregyvaros.com/hero.jpg">
-<meta property="og:url" content="https://voltegyszeregyvaros.com/forrasok/{{SLUG}}/">
-<meta property="og:description" content="Milyen térképek, fényképek és szövegek alapján készült a {{VAROS}} történetét bemutató 3D timelapse film.">
+<meta property="og:url" content="https://voltegyszeregyvaros.com/reszletek/{{SLUG}}/">
+<meta property="og:description" content="{{VAROS}} története 3D timelapse filmen: hol nézhető meg, és milyen térképek, fényképek és szövegek alapján készült.">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="alternate" hreflang="hu" href="https://voltegyszeregyvaros.com/forrasok/{{SLUG}}/">
-<link rel="alternate" hreflang="en" href="https://oncetherewasacity.com/sources/{{SLUG}}/">
+<link rel="alternate" hreflang="hu" href="https://voltegyszeregyvaros.com/reszletek/{{SLUG}}/">
+<link rel="alternate" hreflang="en" href="https://oncetherewasacity.com/details/{{SLUG}}/">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G2TTLKJHE0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G2TTLKJHE0');</script>
 <link rel="preconnect" href="https://fonts.bunny.net">
@@ -119,17 +119,23 @@
 </div>
 
 <main class="wrap page">
-  <h1><span class="hu" lang="hu">Források: {{VAROS}}</span><span class="en" lang="en">Sources: {{VAROS}}</span></h1>
+  <h1><span class="hu" lang="hu">Részletek: {{VAROS}}</span><span class="en" lang="en">Details: {{VAROS}}</span></h1>
   <dl class="made">
     <div><dt><span class="hu" lang="hu">Készítette</span><span class="en" lang="en">Made by</span></dt><dd>{{KESZITO}}</dd></div>
     <div><dt>AI</dt><dd>{{AI}}</dd></div>
   </dl>
   <ul class="toc">
+    <li><a href="#nezd"><span class="hu" lang="hu">Hol nézhető meg</span><span class="en" lang="en">Where to watch</span></a></li>
     <li><a href="#allitasok"><span class="hu" lang="hu">Állítások</span><span class="en" lang="en">Claims</span></a></li>
     <li><a href="#terkepek"><span class="hu" lang="hu">Térképek</span><span class="en" lang="en">Maps</span></a></li>
     <li><a href="#fotok"><span class="hu" lang="hu">Fényképek</span><span class="en" lang="en">Photographs</span></a></li>
     <li><a href="#szovegek"><span class="hu" lang="hu">Szöveges források</span><span class="en" lang="en">Written sources</span></a></li>
     <li><a href="#adatok"><span class="hu" lang="hu">Adatok, zene, hangok</span><span class="en" lang="en">Data, music, sounds</span></a></li>
+  </ul>
+
+  <h2 id="nezd"><span class="hu" lang="hu">Hol nézhető meg</span><span class="en" lang="en">Where to watch</span></h2>
+  <ul class="list watch">
+{{LINKEK}}
   </ul>
 
   <h2 id="allitasok"><span class="hu" lang="hu">Állítások</span><span class="en" lang="en">Claims</span></h2>
@@ -174,7 +180,7 @@
 </footer>
 
 <script>
-const TITLE = { hu:"Források: {{VAROS}} – Volt egyszer egy város", en:"Sources: {{VAROS}} – Once There Was a City" };
+const TITLE = { hu:"Részletek: {{VAROS}} – Volt egyszer egy város", en:"Details: {{VAROS}} – Once There Was a City" };
 const OLDALAK = { hu:"https://voltegyszeregyvaros.com", en:"https://oncetherewasacity.com" };
 const lang = document.documentElement.lang;
 function applyLang(l) {
@@ -182,7 +188,7 @@ function applyLang(l) {
   document.getElementById("lang").value = l;
 }
 document.getElementById("lang").addEventListener("change", e => {
-  location.href = OLDALAK[e.target.value] + location.pathname.replace(/^\/(forrasok|sources)\//, e.target.value === "en" ? "/sources/" : "/forrasok/") + location.hash;
+  location.href = OLDALAK[e.target.value] + location.pathname.replace(/^\/(reszletek|details)\//, e.target.value === "en" ? "/details/" : "/reszletek/") + location.hash;
 });
 applyLang(lang);
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior:"instant" });
