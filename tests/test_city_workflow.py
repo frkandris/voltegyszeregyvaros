@@ -29,6 +29,14 @@ def test_city_from_scratch(tmp_path, monkeypatch):
     research_gate.require(cfg)
 
 
+def test_growth_starts_from_the_old_town(tmp_path):
+    area = ("Próba", [47, 19, 47.05, 19.05], [1800, 2020], 95, tmp_path)
+    cfg = load_config(create("proba", *area, core=[47.02, 19.01]) / "film.json")
+    assert cfg["core"] == {"lat": 47.02, "lon": 19.01} != cfg["center"]
+    with pytest.raises(ValueError, match="--core"):
+        create("masik", *area, core=[48, 19.01])
+
+
 @pytest.mark.parametrize("slug", ["../x", "raw", "", "Név", "a/b"])
 def test_invalid_slug(slug, tmp_path):
     with pytest.raises(ValueError):

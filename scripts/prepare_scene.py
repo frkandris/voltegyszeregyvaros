@@ -40,6 +40,7 @@ from citylapse.boundary import edge_treatment  # noqa: E402
 from citylapse.boundary import scene_layer as boundary_layer  # noqa: E402
 from citylapse.cards import end_card_lines, hook_card_lines, title_card_lines  # noqa: E402
 from citylapse.config import load_config  # noqa: E402
+from citylapse.extra_buildings import FILE as EXTRA_FILE  # noqa: E402
 from citylapse.far import far_roof_palette, year_points  # noqa: E402
 from citylapse.fetch import fetch_commons_photo  # noqa: E402
 from citylapse.fileio import write_atomic  # noqa: E402
@@ -300,7 +301,9 @@ def main() -> None:
     water_png = mask.to_png() if mask is not None else None
     # kétszintű LOD (#347): a belvároson kívüli közeli zónák körvonalai az Overture-ből
     # (tools/metro_inputs.py --near-out), ahová az OSM-letöltés nem ér el
-    near_path = near_file_path(cfg)
+    near_path = raw / EXTRA_FILE if cfg.get("extra_buildings") else near_file_path(cfg)
+    if cfg.get("extra_buildings") and not near_path.exists():
+        raise SystemExit(f"hiányzik a {near_path}: futtasd a scripts/fetch_data.py-t")
 
     @cache
     def water():

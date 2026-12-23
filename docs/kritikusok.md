@@ -16,7 +16,7 @@ Az adott változatot, a képarányt és a célközönséget. Az első néző ne 
 
 ### Vágó és operatőr
 
-> Nézd meg a be- és kilépést minden fontos jelenetnél. Mikor ránt a kép, fordul vissza fölöslegesen, takarja felirat a tárgyat, tűnik el idő előtt a főszereplő? Hangos verziónál hallgasd végig a vágásokat is. Mutasd meg, melyik másodpercben mit láttál vagy hallottál.
+> Olvasd el a [Mitől jó a film?](jo-film.md) oldalt. Nézd meg a be- és kilépést minden fontos jelenetnél. Mikor ránt a kép, fordul vissza fölöslegesen, takarja felirat a tárgyat, tűnik el idő előtt a főszereplő? Hangos verziónál hallgasd végig a vágásokat is. Mutasd meg, melyik másodpercben mit láttál vagy hallottál.
 
 ## A javítás menete
 

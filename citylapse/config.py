@@ -573,6 +573,11 @@ def validate_config(cfg: dict) -> dict:
     _check_proxy_extras(cfg["proxy_years"])
     if "far_buildings" in cfg:
         _check_far(cfg["far_buildings"])
+    if "extra_buildings" in cfg:
+        if cfg["extra_buildings"] not in ("microsoft",):
+            raise ConfigError(f"hibás extra_buildings: {cfg['extra_buildings']!r} (microsoft)")
+        if "far_buildings" in cfg:
+            raise ConfigError("az extra_buildings és a far_buildings együtt nem használható")
     if "city_boundary" in cfg:
         _check_city_boundary(cfg["city_boundary"])
     if "ground_colors" in cfg:

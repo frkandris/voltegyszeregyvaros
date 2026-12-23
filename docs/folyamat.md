@@ -8,10 +8,10 @@ Ha ennyit kapsz, hogy „Szeretnék egy filmet Taljándörögdről”, először
 |---|---|---|
 | 1. Azonosítás | Hivatalos név, régi névalakok, terület, domborzat, mai és történeti központ. Ellenőrizd a gépen a szükséges eszközöket. | Meg tudod mutatni, hol és milyen időszakban játszódik a film. |
 | 2. [Kutatás](kutatas.md) | Szövegek, térképek, fotók, helyi épületek, népesség és mai téradatok. | A fontos jelenetekhez van megnyitott forrás és hely. A hiányok látszanak. |
-| 3. Történet | Válassz 3–6 felismerhető változást. Adj minden jelenetnek időt, helyet, képi cselekvést és rövid címet. | Felirat nélkül is elmondható, mi változik a képen. |
-| 4. [JS-vázlat](film.md) | Előbb a terület és az idő, utána a kamera, épületek, feliratok, majd a hang. | A teljes vázlat lejátszható, a kezdés, közép és vég ténylegesen ellenőrzött. |
+| 3. Történet | Válassz 3–6 [látványos változást](jo-film.md). Adj minden jelenetnek időt, helyet, képi cselekvést és rövid címet. | Felirat nélkül is elmondható, mi változik a képen. |
+| 4. [JS-vázlat](film.md) | Előbb a terület és az idő, utána a kamera, épületek, feliratok, majd a hang. A részletek a [receptekben](filmterv.md). | A teljes vázlat lejátszható, a kezdés, közép és vég ténylegesen ellenőrzött. |
 | 5. [Kritika és javítás](kritikusok.md) | Kérj független kritikát, reprodukáld, javítsd a fontos hibát, vesd össze az előzővel. | A változat nézhető, a nyilvánvaló hibákat már te kezelted. |
-| 6. Nézői kör | Küldd a vázlatot, a rövid kutatási összefoglalót és egy konkrét kérdést. | Visszajelzésnél térj vissza az érintett szakaszhoz. Elfogadásnál készítsd el a videót. |
+| 6. Nézői kör | Küldd a vázlatot, a rövid kutatási összefoglalót és egy konkrét kérdést. Az első alkalommal a [visszajelzési tanácsokat](visszajelzes.md) is. | Visszajelzésnél térj vissza az érintett szakaszhoz. Elfogadásnál készítsd el a videót. |
 | 7. Átadás | MP4, forrásjegyzék, becslések és szerkeszthető terv. | Visszanézted a kész kimenetet és a hangot, megadtad a fájlokat. |
 
 **Iterációnéző.** Minden új változat után: `uv run python tools/iteraciok.py <id>`. Az out/<id>/iteraciok.html egy egyszerű megjelenítő: a változatok egymás alatt, a legfrissebb felül. A visszajelzést a néző a beszélgetésben írja meg; ehhez ne építs külön felületet.

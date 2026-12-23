@@ -8,6 +8,7 @@ A projekt saját kódjának és útmutatójának [MIT-licence](../LICENSE) melle
 | Betűk | [Barlow Condensed](../assets/fonts/OFL-BarlowCondensed.txt), [Cinzel](../assets/fonts/OFL-Cinzel.txt), SIL Open Font License |
 | Kész modellek | [A modellek és alkotók jegyzéke](../assets/models/CREDITS.md), CC0 |
 | Épületek, úthálózat, felszín | [© OpenStreetMap közreműködők](https://www.openstreetmap.org/copyright), ODbL |
+| Pótolt épületek (ha be van kapcsolva) | [Microsoft Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints), ODbL |
 | Magasság | [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), Mapzen Terrarium. Ellenőrizd a területhez tartozó eredeti adatforrást is. |
 
 ## A saját filmhez

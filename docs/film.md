@@ -19,12 +19,12 @@ A [hálózat nélküli próba](../tests/test_offline_sketch.py) egy kitalált é
 Nézd meg a [budapesti mintát](../cities/budapest/film.json). Új városnál előbb ellenőrizd a terület és a vízszint adatait. A következő parancs csak alakminta, a számok kitalált próbaértékek. Ne futtasd a néző városaként.
 
 ```bash
-uv run python scripts/new_city.py mintavaros Mintaváros --bbox 47.00 19.00 47.02 19.03 --years 1800 2025 --water 95
+uv run python scripts/new_city.py mintavaros Mintaváros --bbox 47.00 19.00 47.02 19.03 --years 1800 2025 --core 47.01 19.012 --water 95
 ```
 
-A határoló téglalap sorrendje dél, nyugat, észak, kelet, tizedes fokban. A vízszint méterben értendő. Víz nélküli területen ellenőrizd, hogy a vízsík a legalacsonyabb talaj alatt marad. A segéd létrehozza az üres kutatási táblákat, az állapotfájlt és egy kezdeti filmtervet. Meglévő mappánál állj át a folytatásra.
+A határoló téglalap sorrendje dél, nyugat, észak, kelet, tizedes fokban. A `--core` a legrégebbi rész, többnyire a régi templom vagy a főtér: innen nő a település. A vízszint méterben értendő. Víz nélküli területen ellenőrizd, hogy a vízsík a legalacsonyabb talaj alatt marad. A segéd létrehozza az üres kutatási táblákat, az állapotfájlt és egy kezdeti filmtervet. Meglévő mappánál állj át a folytatásra.
 
-Végezd el a [kutatást](kutatas.md). A film.json kitöltésekor kövesd ezt a sorrendet.
+Végezd el a [kutatást](kutatas.md). A jeleneteket a [Mitől jó a film?](jo-film.md) szerint válaszd ki. A film.json kitöltéséhez a [receptekből](filmterv.md) indulj, ezt a sorrendet követve.
 
 - A center a vetület közepe, a core a történelmi mag. A két pont gyakran eltér. A terrain.margin_m adja a háttér ráhagyását. Nagy területnél előbb mérd fel a letöltés méretét és a gép kapacitását.
 - A year_range és a timeline.captions a történetet követi. A proxy_years.stops egy távolságot méterben egy becsült évhez rendel. Térképekkel kalibráld, többközpontú településen használj helyi szabályokat. A biztos épületéveket a year_overrides mezőben rögzítsd. Egyetlen OSM-név több objektumot is jelölhet.

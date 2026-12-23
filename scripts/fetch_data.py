@@ -10,12 +10,14 @@ próbarender csendben újratöltötte a land.json-t). A `--force` mindent újrat
 
 import argparse
 import http.client
+import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from citylapse.config import load_config, terrain_bbox  # noqa: E402
+from citylapse.extra_buildings import FILE, fetch_extra, few_houses_hint  # noqa: E402
 from citylapse.fetch import (  # noqa: E402
     FetchError,
     fetch_commons_photo,
@@ -43,6 +45,14 @@ def main() -> None:
         osm_bbox = cfg.get("far_buildings", {}).get("osm_bbox", cfg["bbox"])
         n = fetch_osm(osm_bbox, base / "osm.json", force=args.force, refresh=args.refresh)
         print("OSM: gyorsítótárból" if n is None else f"OSM: {n} elem letöltve")
+        houses = len(json.loads((base / "osm.json").read_bytes())["elements"])
+        if cfg.get("extra_buildings"):
+            added = fetch_extra(cfg["bbox"], base, force=args.force)
+            count = len(json.loads((base / FILE).read_bytes())["elements"])
+            print(f"Pótolt házak: {count}" + (" (gyorsítótárból)" if added is None else ""))
+            houses += count
+        if hint := few_houses_hint(houses, cfg["timeline"].get("population")):
+            print(f"FIGYELEM: {hint}", file=sys.stderr)
         t = fetch_tiles(terrain_bbox(cfg), cfg["terrain"]["zoom"], base / "tiles",
                         force=args.force)
         if cfg.get("land_source") == "overture":  # nagyváros: az Overpass ekkora területre nem bír

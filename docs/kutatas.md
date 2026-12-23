@@ -21,14 +21,35 @@ A [Hungaricana térképei](https://maps.hungaricana.hu/), katonai felmérések, 
 2. Igazítsd mai helyéhez legalább három, egymástól távoli, stabil ponttal. Ellenőrizd egy negyediken. Ahol a hiba egy utcaszélességnél nagyobb, csak városrészt azonosíts.
 3. Vigyél át minden fontos területet a growth.csv-be. Ha az első térképen üres a telek, a következőn már ház áll, az időablakot ismered. A kettő közé sorsolt építési év vizuális becslés.
 4. A mai épületkörvonalakat ellenőrizd az egykori utcahálózattal. A régi malmot, eltűnt tavat vagy lebontott várat külön kell rekonstruálni. A mai épületet ne vetítsd vissza automatikusan az elődjére.
+5. Számold meg a letöltött épületeket. Ha a lakossághoz képest kevés, a házak hiányoznak a térképről, és [pótolni kell őket](filmterv.md).
+
+A növekedést egy ilyen táblázat viszi át a [filmtervbe](filmterv.md). A számok kitaláltak:
+
+| Térkép éve | Meddig értek a házak a templomtól? | Mi volt még üres? |
+|---|---|---|
+| 1784 | 300 m, csak a főutca mentén | a vasúttól délre minden |
+| 1883 | 600 m minden irányban | az északi szőlők |
+| 1965 | 1200 m, a mai határig | a lakótelep helye |
 
 ## 4. Fotók és jellegzetes épületek
 
 Keress a [Wikimedia Commonson](https://commons.wikimedia.org/), helyi gyűjteményekben és a [Fortepanon](https://fortepan.hu/). Készíts áttekintő képlapot az elérhető példányokból, majd nyisd meg a kiválasztott képeket nagyban. Hasonlíts össze két nézőpontot. Jegyezd fel a tornyok számát, a tető alakját, az emeleteket, az épület színét és az átépítéseket. A fotós helye eltérhet a lefotózott épületétől. A helyet térképi objektumhoz vagy két egyező forráshoz kösd.
 
+Minden templomnak, iskolának, gyárnak és középületnek keress építési évet. Amelyiknek nincs, az a filmben becsült évben jelenik meg, akár száz évvel túl korán.
+
 A photos.csv-ben külön jelöld a csak tájékozódásra szolgáló és a filmbe beilleszthető képet. Ismeretlen felhasználási feltételnél maradj a hivatkozásnál. Ha nincs kép, a bizonytalan részletet egyszerűsítsd.
 
-## 5. Segédparancsok az AI számára
+## 5. Amit a helyiek szóvá fognak tenni
+
+Ezeket a kommentelők az első nap megírják, ezért előbb nézz utánuk.
+
+- Hiányzik a gyár, a laktanya, a malom vagy a tó, amiről mindenki tud.
+- Rossz templom ég le, vagy a torony régebbi az épületnél.
+- A felirat pontatlan: az első írásos említés nem alapítás, az állomás megnyitása nem a vonal építése.
+- Rossz az államforma vagy a korszak neve az adott évben.
+- Kimaradt egy mára beolvadt falu vagy egy külső városrész.
+
+## 6. Segédparancsok az AI számára
 
 A példa a budapesti mintához tartozik. Új városnál cseréld a nevet, az azonosítót és a spec.json kereséseit. A katalógus találati listát ad, minden térképet külön vizsgálj meg.
 
