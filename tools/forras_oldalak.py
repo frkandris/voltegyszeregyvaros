@@ -109,6 +109,7 @@ PLATFORMS = {
     "instagram": "Instagram",
     "facebook": "Facebook",
     "substack": "Substack",
+    "reddit": "Reddit",
 }
 
 
