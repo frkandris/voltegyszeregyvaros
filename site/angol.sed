@@ -17,3 +17,6 @@ s|instagram\.com/voltegyszeregyvaros|instagram.com/oncetherewasacity|
 s|facebook\.com/voltegyszeregyvaros|facebook.com/oncetherewasacity|
 s|https://voltegyszeregyvaros\.substack\.com|https://oncetherewasacity.substack.com|
 /facebook\.com\/groups\//d
+# Az angol oldalon a forrásoldalak útja /sources/ (a régi /forrasok/ linkek átirányítással élnek, nginx.conf).
+s|oncetherewasacity\.com/forrasok/|oncetherewasacity.com/sources/|g
+s|href: f\.forrasok }|href: f.forrasok.replace("forrasok/", "sources/") }|

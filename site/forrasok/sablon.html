@@ -13,7 +13,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" hreflang="hu" href="https://voltegyszeregyvaros.com/forrasok/{{SLUG}}/">
-<link rel="alternate" hreflang="en" href="https://oncetherewasacity.com/forrasok/{{SLUG}}/">
+<link rel="alternate" hreflang="en" href="https://oncetherewasacity.com/sources/{{SLUG}}/">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G2TTLKJHE0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G2TTLKJHE0');</script>
 <link rel="preconnect" href="https://fonts.bunny.net">
@@ -182,7 +182,7 @@ function applyLang(l) {
   document.getElementById("lang").value = l;
 }
 document.getElementById("lang").addEventListener("change", e => {
-  location.href = OLDALAK[e.target.value] + location.pathname + location.hash;
+  location.href = OLDALAK[e.target.value] + location.pathname.replace(/^\/(forrasok|sources)\//, e.target.value === "en" ? "/sources/" : "/forrasok/") + location.hash;
 });
 applyLang(lang);
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior:"instant" });
